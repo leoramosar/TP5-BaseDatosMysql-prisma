@@ -408,7 +408,11 @@ export const ModelName = {
   pedidos: 'pedidos',
   productos: 'productos',
   proveedores: 'proveedores',
-  user: 'user'
+  user: 'user',
+  auditoria: 'auditoria',
+  movimientos_stock: 'movimientos_stock',
+  compras: 'compras',
+  detalle_compra: 'detalle_compra'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "pais" | "localidad" | "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "envios" | "pedidos" | "productos" | "proveedores" | "user"
+    modelProps: "pais" | "localidad" | "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "envios" | "pedidos" | "productos" | "proveedores" | "user" | "auditoria" | "movimientos_stock" | "compras" | "detalle_compra"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1320,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    auditoria: {
+      payload: Prisma.$auditoriaPayload<ExtArgs>
+      fields: Prisma.auditoriaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.auditoriaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.auditoriaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        findFirst: {
+          args: Prisma.auditoriaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.auditoriaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        findMany: {
+          args: Prisma.auditoriaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>[]
+        }
+        create: {
+          args: Prisma.auditoriaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        createMany: {
+          args: Prisma.auditoriaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.auditoriaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>[]
+        }
+        delete: {
+          args: Prisma.auditoriaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        update: {
+          args: Prisma.auditoriaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        deleteMany: {
+          args: Prisma.auditoriaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.auditoriaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.auditoriaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>[]
+        }
+        upsert: {
+          args: Prisma.auditoriaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$auditoriaPayload>
+        }
+        aggregate: {
+          args: Prisma.AuditoriaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAuditoria>
+        }
+        groupBy: {
+          args: Prisma.auditoriaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditoriaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.auditoriaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AuditoriaCountAggregateOutputType> | number
+        }
+      }
+    }
+    movimientos_stock: {
+      payload: Prisma.$movimientos_stockPayload<ExtArgs>
+      fields: Prisma.movimientos_stockFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.movimientos_stockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.movimientos_stockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        findFirst: {
+          args: Prisma.movimientos_stockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.movimientos_stockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        findMany: {
+          args: Prisma.movimientos_stockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>[]
+        }
+        create: {
+          args: Prisma.movimientos_stockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        createMany: {
+          args: Prisma.movimientos_stockCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.movimientos_stockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>[]
+        }
+        delete: {
+          args: Prisma.movimientos_stockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        update: {
+          args: Prisma.movimientos_stockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        deleteMany: {
+          args: Prisma.movimientos_stockDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.movimientos_stockUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.movimientos_stockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>[]
+        }
+        upsert: {
+          args: Prisma.movimientos_stockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$movimientos_stockPayload>
+        }
+        aggregate: {
+          args: Prisma.Movimientos_stockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMovimientos_stock>
+        }
+        groupBy: {
+          args: Prisma.movimientos_stockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Movimientos_stockGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.movimientos_stockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Movimientos_stockCountAggregateOutputType> | number
+        }
+      }
+    }
+    compras: {
+      payload: Prisma.$comprasPayload<ExtArgs>
+      fields: Prisma.comprasFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.comprasFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.comprasFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        findFirst: {
+          args: Prisma.comprasFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.comprasFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        findMany: {
+          args: Prisma.comprasFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>[]
+        }
+        create: {
+          args: Prisma.comprasCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        createMany: {
+          args: Prisma.comprasCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.comprasCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>[]
+        }
+        delete: {
+          args: Prisma.comprasDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        update: {
+          args: Prisma.comprasUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        deleteMany: {
+          args: Prisma.comprasDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.comprasUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.comprasUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>[]
+        }
+        upsert: {
+          args: Prisma.comprasUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$comprasPayload>
+        }
+        aggregate: {
+          args: Prisma.ComprasAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCompras>
+        }
+        groupBy: {
+          args: Prisma.comprasGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ComprasGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.comprasCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ComprasCountAggregateOutputType> | number
+        }
+      }
+    }
+    detalle_compra: {
+      payload: Prisma.$detalle_compraPayload<ExtArgs>
+      fields: Prisma.detalle_compraFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.detalle_compraFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.detalle_compraFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        findFirst: {
+          args: Prisma.detalle_compraFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.detalle_compraFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        findMany: {
+          args: Prisma.detalle_compraFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>[]
+        }
+        create: {
+          args: Prisma.detalle_compraCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        createMany: {
+          args: Prisma.detalle_compraCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.detalle_compraCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>[]
+        }
+        delete: {
+          args: Prisma.detalle_compraDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        update: {
+          args: Prisma.detalle_compraUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        deleteMany: {
+          args: Prisma.detalle_compraDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.detalle_compraUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.detalle_compraUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>[]
+        }
+        upsert: {
+          args: Prisma.detalle_compraUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$detalle_compraPayload>
+        }
+        aggregate: {
+          args: Prisma.Detalle_compraAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDetalle_compra>
+        }
+        groupBy: {
+          args: Prisma.detalle_compraGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detalle_compraGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.detalle_compraCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Detalle_compraCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1358,6 +1658,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const PaisScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1369,6 +1670,7 @@ export const LocalidadScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   id_pais: 'id_pais',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1380,6 +1682,7 @@ export const CategoriasScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   descripcion: 'descripcion',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1409,6 +1712,7 @@ export const Companias_enviosScalarFieldEnum = {
   telefono: 'telefono',
   costo_base: 'costo_base',
   id_localidad: 'id_localidad',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1457,6 +1761,7 @@ export const EnviosScalarFieldEnum = {
   fecha_envio: 'fecha_envio',
   tipo_envio: 'tipo_envio',
   estado: 'estado',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1470,11 +1775,13 @@ export const PedidosScalarFieldEnum = {
   id_cliente: 'id_cliente',
   id_empleado: 'id_empleado',
   estado: 'estado',
+  stock_descontado: 'stock_descontado',
   numero_factura: 'numero_factura',
   fecha_factura: 'fecha_factura',
   subtotal: 'subtotal',
   iva: 'iva',
   total: 'total',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1487,6 +1794,7 @@ export const ProductosScalarFieldEnum = {
   nombre: 'nombre',
   precio: 'precio',
   stock: 'stock',
+  stock_minimo: 'stock_minimo',
   id_categoria: 'id_categoria',
   id_proveedor: 'id_proveedor',
   tiene_serie: 'tiene_serie',
@@ -1528,6 +1836,63 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AuditoriaScalarFieldEnum = {
+  id: 'id',
+  entidad: 'entidad',
+  id_registro: 'id_registro',
+  accion: 'accion',
+  usuario_id: 'usuario_id',
+  usuario_email: 'usuario_email',
+  datos_antes: 'datos_antes',
+  datos_despues: 'datos_despues',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditoriaScalarFieldEnum = (typeof AuditoriaScalarFieldEnum)[keyof typeof AuditoriaScalarFieldEnum]
+
+
+export const Movimientos_stockScalarFieldEnum = {
+  id: 'id',
+  id_producto: 'id_producto',
+  tipo: 'tipo',
+  cantidad: 'cantidad',
+  stock_antes: 'stock_antes',
+  stock_despues: 'stock_despues',
+  motivo: 'motivo',
+  id_pedido: 'id_pedido',
+  id_compra: 'id_compra',
+  createdAt: 'createdAt'
+} as const
+
+export type Movimientos_stockScalarFieldEnum = (typeof Movimientos_stockScalarFieldEnum)[keyof typeof Movimientos_stockScalarFieldEnum]
+
+
+export const ComprasScalarFieldEnum = {
+  id: 'id',
+  fecha: 'fecha',
+  id_proveedor: 'id_proveedor',
+  estado: 'estado',
+  total: 'total',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ComprasScalarFieldEnum = (typeof ComprasScalarFieldEnum)[keyof typeof ComprasScalarFieldEnum]
+
+
+export const Detalle_compraScalarFieldEnum = {
+  id_compra: 'id_compra',
+  id_producto: 'id_producto',
+  cantidad: 'cantidad',
+  precio_unitario: 'precio_unitario',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type Detalle_compraScalarFieldEnum = (typeof Detalle_compraScalarFieldEnum)[keyof typeof Detalle_compraScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1589,6 +1954,13 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1599,13 +1971,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1690,6 +2055,34 @@ export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Role[]'
  */
 export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+/**
+ * Reference to a field of type 'movimiento_stock_tipo'
+ */
+export type Enummovimiento_stock_tipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'movimiento_stock_tipo'>
+    
+
+
+/**
+ * Reference to a field of type 'movimiento_stock_tipo[]'
+ */
+export type ListEnummovimiento_stock_tipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'movimiento_stock_tipo[]'>
+    
+
+
+/**
+ * Reference to a field of type 'compras_estado'
+ */
+export type Enumcompras_estadoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'compras_estado'>
+    
+
+
+/**
+ * Reference to a field of type 'compras_estado[]'
+ */
+export type ListEnumcompras_estadoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'compras_estado[]'>
     
 
 
@@ -1869,6 +2262,10 @@ export type GlobalOmitConfig = {
   productos?: Prisma.productosOmit
   proveedores?: Prisma.proveedoresOmit
   user?: Prisma.userOmit
+  auditoria?: Prisma.auditoriaOmit
+  movimientos_stock?: Prisma.movimientos_stockOmit
+  compras?: Prisma.comprasOmit
+  detalle_compra?: Prisma.detalle_compraOmit
 }
 
 /* Types for Logging */

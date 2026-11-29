@@ -54,3 +54,22 @@ export const tipo_contrato_empleado = {
 } as const
 
 export type tipo_contrato_empleado = (typeof tipo_contrato_empleado)[keyof typeof tipo_contrato_empleado]
+
+
+export const movimiento_stock_tipo = {
+  entrada: 'entrada',
+  salida: 'salida',
+  ajuste: 'ajuste',
+  devolucion: 'devolucion'
+} as const
+
+export type movimiento_stock_tipo = (typeof movimiento_stock_tipo)[keyof typeof movimiento_stock_tipo]
+
+
+export const compras_estado = {
+  pendiente: 'pendiente',
+  recibida: 'recibida',
+  cancelada: 'cancelada'
+} as const
+
+export type compras_estado = (typeof compras_estado)[keyof typeof compras_estado]

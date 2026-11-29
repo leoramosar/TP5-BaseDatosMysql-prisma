@@ -40,6 +40,7 @@ export type LocalidadMinAggregateOutputType = {
   id: number | null
   nombre: string | null
   id_pais: number | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +49,7 @@ export type LocalidadMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
   id_pais: number | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +58,7 @@ export type LocalidadCountAggregateOutputType = {
   id: number
   nombre: number
   id_pais: number
+  activo: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -76,6 +79,7 @@ export type LocalidadMinAggregateInputType = {
   id?: true
   nombre?: true
   id_pais?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -84,6 +88,7 @@ export type LocalidadMaxAggregateInputType = {
   id?: true
   nombre?: true
   id_pais?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +97,7 @@ export type LocalidadCountAggregateInputType = {
   id?: true
   nombre?: true
   id_pais?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -187,6 +193,7 @@ export type LocalidadGroupByOutputType = {
   id: number
   nombre: string
   id_pais: number
+  activo: boolean
   createdAt: Date
   updatedAt: Date
   _count: LocalidadCountAggregateOutputType | null
@@ -218,6 +225,7 @@ export type localidadWhereInput = {
   id?: Prisma.IntFilter<"localidad"> | number
   nombre?: Prisma.StringFilter<"localidad"> | string
   id_pais?: Prisma.IntFilter<"localidad"> | number
+  activo?: Prisma.BoolFilter<"localidad"> | boolean
   createdAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
   pais?: Prisma.XOR<Prisma.PaisScalarRelationFilter, Prisma.paisWhereInput>
@@ -232,6 +240,7 @@ export type localidadOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   id_pais?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pais?: Prisma.paisOrderByWithRelationInput
@@ -250,6 +259,7 @@ export type localidadWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.localidadWhereInput | Prisma.localidadWhereInput[]
   nombre?: Prisma.StringFilter<"localidad"> | string
   id_pais?: Prisma.IntFilter<"localidad"> | number
+  activo?: Prisma.BoolFilter<"localidad"> | boolean
   createdAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
   pais?: Prisma.XOR<Prisma.PaisScalarRelationFilter, Prisma.paisWhereInput>
@@ -264,6 +274,7 @@ export type localidadOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   id_pais?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.localidadCountOrderByAggregateInput
@@ -280,12 +291,14 @@ export type localidadScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"localidad"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"localidad"> | string
   id_pais?: Prisma.IntWithAggregatesFilter<"localidad"> | number
+  activo?: Prisma.BoolWithAggregatesFilter<"localidad"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"localidad"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"localidad"> | Date | string
 }
 
 export type localidadCreateInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -300,6 +313,7 @@ export type localidadUncheckedCreateInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -311,6 +325,7 @@ export type localidadUncheckedCreateInput = {
 
 export type localidadUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -325,6 +340,7 @@ export type localidadUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -338,12 +354,14 @@ export type localidadCreateManyInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type localidadUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +370,7 @@ export type localidadUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -375,6 +394,7 @@ export type localidadCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   id_pais?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -388,6 +408,7 @@ export type localidadMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   id_pais?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -396,6 +417,7 @@ export type localidadMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   id_pais?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -534,6 +556,7 @@ export type localidadUpdateOneWithoutProveedoresNestedInput = {
 
 export type localidadCreateWithoutPaisInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesCreateNestedManyWithoutLocalidadInput
@@ -546,6 +569,7 @@ export type localidadCreateWithoutPaisInput = {
 export type localidadUncheckedCreateWithoutPaisInput = {
   id?: number
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -588,12 +612,14 @@ export type localidadScalarWhereInput = {
   id?: Prisma.IntFilter<"localidad"> | number
   nombre?: Prisma.StringFilter<"localidad"> | string
   id_pais?: Prisma.IntFilter<"localidad"> | number
+  activo?: Prisma.BoolFilter<"localidad"> | boolean
   createdAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
 }
 
 export type localidadCreateWithoutClientesInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -607,6 +633,7 @@ export type localidadUncheckedCreateWithoutClientesInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   empleados?: Prisma.empleadosUncheckedCreateNestedManyWithoutLocalidadInput
@@ -633,6 +660,7 @@ export type localidadUpdateToOneWithWhereWithoutClientesInput = {
 
 export type localidadUpdateWithoutClientesInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -646,6 +674,7 @@ export type localidadUncheckedUpdateWithoutClientesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   empleados?: Prisma.empleadosUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -656,6 +685,7 @@ export type localidadUncheckedUpdateWithoutClientesInput = {
 
 export type localidadCreateWithoutCompanias_enviosInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -669,6 +699,7 @@ export type localidadUncheckedCreateWithoutCompanias_enviosInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -695,6 +726,7 @@ export type localidadUpdateToOneWithWhereWithoutCompanias_enviosInput = {
 
 export type localidadUpdateWithoutCompanias_enviosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -708,6 +740,7 @@ export type localidadUncheckedUpdateWithoutCompanias_enviosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -718,6 +751,7 @@ export type localidadUncheckedUpdateWithoutCompanias_enviosInput = {
 
 export type localidadCreateWithoutEmpleadosInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -731,6 +765,7 @@ export type localidadUncheckedCreateWithoutEmpleadosInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -757,6 +792,7 @@ export type localidadUpdateToOneWithWhereWithoutEmpleadosInput = {
 
 export type localidadUpdateWithoutEmpleadosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -770,6 +806,7 @@ export type localidadUncheckedUpdateWithoutEmpleadosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -780,6 +817,7 @@ export type localidadUncheckedUpdateWithoutEmpleadosInput = {
 
 export type localidadCreateWithoutEnviosInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -793,6 +831,7 @@ export type localidadUncheckedCreateWithoutEnviosInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -819,6 +858,7 @@ export type localidadUpdateToOneWithWhereWithoutEnviosInput = {
 
 export type localidadUpdateWithoutEnviosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -832,6 +872,7 @@ export type localidadUncheckedUpdateWithoutEnviosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -842,6 +883,7 @@ export type localidadUncheckedUpdateWithoutEnviosInput = {
 
 export type localidadCreateWithoutProveedoresInput = {
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
@@ -855,6 +897,7 @@ export type localidadUncheckedCreateWithoutProveedoresInput = {
   id?: number
   nombre: string
   id_pais: number
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
@@ -881,6 +924,7 @@ export type localidadUpdateToOneWithWhereWithoutProveedoresInput = {
 
 export type localidadUpdateWithoutProveedoresInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
@@ -894,6 +938,7 @@ export type localidadUncheckedUpdateWithoutProveedoresInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -905,12 +950,14 @@ export type localidadUncheckedUpdateWithoutProveedoresInput = {
 export type localidadCreateManyPaisInput = {
   id?: number
   nombre: string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type localidadUpdateWithoutPaisInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUpdateManyWithoutLocalidadNestedInput
@@ -923,6 +970,7 @@ export type localidadUpdateWithoutPaisInput = {
 export type localidadUncheckedUpdateWithoutPaisInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
@@ -935,6 +983,7 @@ export type localidadUncheckedUpdateWithoutPaisInput = {
 export type localidadUncheckedUpdateManyWithoutPaisInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1010,6 +1059,7 @@ export type localidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id?: boolean
   nombre?: boolean
   id_pais?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
@@ -1025,6 +1075,7 @@ export type localidadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   nombre?: boolean
   id_pais?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
@@ -1034,6 +1085,7 @@ export type localidadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   nombre?: boolean
   id_pais?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
@@ -1043,11 +1095,12 @@ export type localidadSelectScalar = {
   id?: boolean
   nombre?: boolean
   id_pais?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type localidadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "id_pais" | "createdAt" | "updatedAt", ExtArgs["result"]["localidad"]>
+export type localidadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "id_pais" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["localidad"]>
 export type localidadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
   clientes?: boolean | Prisma.localidad$clientesArgs<ExtArgs>
@@ -1078,6 +1131,7 @@ export type $localidadPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     id: number
     nombre: string
     id_pais: number
+    activo: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["localidad"]>
@@ -1512,6 +1566,7 @@ export interface localidadFieldRefs {
   readonly id: Prisma.FieldRef<"localidad", 'Int'>
   readonly nombre: Prisma.FieldRef<"localidad", 'String'>
   readonly id_pais: Prisma.FieldRef<"localidad", 'Int'>
+  readonly activo: Prisma.FieldRef<"localidad", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"localidad", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"localidad", 'DateTime'>
 }

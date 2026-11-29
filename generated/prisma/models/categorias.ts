@@ -38,6 +38,7 @@ export type CategoriasMinAggregateOutputType = {
   id: number | null
   nombre: string | null
   descripcion: string | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type CategoriasMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
   descripcion: string | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +56,7 @@ export type CategoriasCountAggregateOutputType = {
   id: number
   nombre: number
   descripcion: number
+  activo: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -72,6 +75,7 @@ export type CategoriasMinAggregateInputType = {
   id?: true
   nombre?: true
   descripcion?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -80,6 +84,7 @@ export type CategoriasMaxAggregateInputType = {
   id?: true
   nombre?: true
   descripcion?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type CategoriasCountAggregateInputType = {
   id?: true
   nombre?: true
   descripcion?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -183,6 +189,7 @@ export type CategoriasGroupByOutputType = {
   id: number
   nombre: string
   descripcion: string | null
+  activo: boolean
   createdAt: Date
   updatedAt: Date
   _count: CategoriasCountAggregateOutputType | null
@@ -214,6 +221,7 @@ export type categoriasWhereInput = {
   id?: Prisma.IntFilter<"categorias"> | number
   nombre?: Prisma.StringFilter<"categorias"> | string
   descripcion?: Prisma.StringNullableFilter<"categorias"> | string | null
+  activo?: Prisma.BoolFilter<"categorias"> | boolean
   createdAt?: Prisma.DateTimeFilter<"categorias"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"categorias"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
@@ -223,6 +231,7 @@ export type categoriasOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   descripcion?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   productos?: Prisma.productosOrderByRelationAggregateInput
@@ -235,6 +244,7 @@ export type categoriasWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.categoriasWhereInput[]
   NOT?: Prisma.categoriasWhereInput | Prisma.categoriasWhereInput[]
   descripcion?: Prisma.StringNullableFilter<"categorias"> | string | null
+  activo?: Prisma.BoolFilter<"categorias"> | boolean
   createdAt?: Prisma.DateTimeFilter<"categorias"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"categorias"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
@@ -244,6 +254,7 @@ export type categoriasOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   descripcion?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.categoriasCountOrderByAggregateInput
@@ -260,6 +271,7 @@ export type categoriasScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"categorias"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"categorias"> | string
   descripcion?: Prisma.StringNullableWithAggregatesFilter<"categorias"> | string | null
+  activo?: Prisma.BoolWithAggregatesFilter<"categorias"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"categorias"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"categorias"> | Date | string
 }
@@ -267,6 +279,7 @@ export type categoriasScalarWhereWithAggregatesInput = {
 export type categoriasCreateInput = {
   nombre: string
   descripcion?: string | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosCreateNestedManyWithoutCategoriasInput
@@ -276,6 +289,7 @@ export type categoriasUncheckedCreateInput = {
   id?: number
   nombre: string
   descripcion?: string | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosUncheckedCreateNestedManyWithoutCategoriasInput
@@ -284,6 +298,7 @@ export type categoriasUncheckedCreateInput = {
 export type categoriasUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUpdateManyWithoutCategoriasNestedInput
@@ -293,6 +308,7 @@ export type categoriasUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUncheckedUpdateManyWithoutCategoriasNestedInput
@@ -302,6 +318,7 @@ export type categoriasCreateManyInput = {
   id?: number
   nombre: string
   descripcion?: string | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -309,6 +326,7 @@ export type categoriasCreateManyInput = {
 export type categoriasUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +335,7 @@ export type categoriasUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -325,6 +344,7 @@ export type categoriasCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -337,6 +357,7 @@ export type categoriasMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -345,6 +366,7 @@ export type categoriasMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -381,6 +403,7 @@ export type categoriasUpdateOneWithoutProductosNestedInput = {
 export type categoriasCreateWithoutProductosInput = {
   nombre: string
   descripcion?: string | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -389,6 +412,7 @@ export type categoriasUncheckedCreateWithoutProductosInput = {
   id?: number
   nombre: string
   descripcion?: string | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -412,6 +436,7 @@ export type categoriasUpdateToOneWithWhereWithoutProductosInput = {
 export type categoriasUpdateWithoutProductosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -420,6 +445,7 @@ export type categoriasUncheckedUpdateWithoutProductosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -459,6 +485,7 @@ export type categoriasSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   nombre?: boolean
   descripcion?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   productos?: boolean | Prisma.categorias$productosArgs<ExtArgs>
@@ -469,6 +496,7 @@ export type categoriasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   nombre?: boolean
   descripcion?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["categorias"]>
@@ -477,6 +505,7 @@ export type categoriasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   nombre?: boolean
   descripcion?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["categorias"]>
@@ -485,11 +514,12 @@ export type categoriasSelectScalar = {
   id?: boolean
   nombre?: boolean
   descripcion?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type categoriasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "descripcion" | "createdAt" | "updatedAt", ExtArgs["result"]["categorias"]>
+export type categoriasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "descripcion" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["categorias"]>
 export type categoriasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productos?: boolean | Prisma.categorias$productosArgs<ExtArgs>
   _count?: boolean | Prisma.CategoriasCountOutputTypeDefaultArgs<ExtArgs>
@@ -506,6 +536,7 @@ export type $categoriasPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: number
     nombre: string
     descripcion: string | null
+    activo: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["categorias"]>
@@ -935,6 +966,7 @@ export interface categoriasFieldRefs {
   readonly id: Prisma.FieldRef<"categorias", 'Int'>
   readonly nombre: Prisma.FieldRef<"categorias", 'String'>
   readonly descripcion: Prisma.FieldRef<"categorias", 'String'>
+  readonly activo: Prisma.FieldRef<"categorias", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"categorias", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"categorias", 'DateTime'>
 }

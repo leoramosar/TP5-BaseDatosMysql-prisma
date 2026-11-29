@@ -16,6 +16,9 @@ import enviosRoutes from './routes/envios.routes.js';
 import usuariosRoutes from './routes/usuarios.routes.js';
 import paisesRoutes from './routes/paises.routes.js';
 import localidadesRoutes from './routes/localidades.routes.js';
+import comprasRoutes from './routes/compras.routes.js';
+import auditoriaRoutes from './routes/auditoria.routes.js';
+import movimientosRoutes from './routes/movimientos.routes.js';
 import { authMiddleware } from './middlewares/auth.middleware.js';
 import cors from 'cors';
 
@@ -46,6 +49,9 @@ app.use('/empleados', authMiddleware, empleadosRoutes);
 app.use('/pedidos', authMiddleware, pedidosRoutes);
 app.use('/companias', authMiddleware, companiasRoutes);
 app.use('/envios', authMiddleware, enviosRoutes);
+app.use('/compras', authMiddleware, comprasRoutes);
+app.use('/auditoria', authMiddleware, auditoriaRoutes);
+app.use('/movimientos-stock', authMiddleware, movimientosRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });

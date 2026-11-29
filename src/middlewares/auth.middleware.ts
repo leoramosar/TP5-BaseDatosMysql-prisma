@@ -15,10 +15,10 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction) 
 
   try {
     // 3. Verificamos que el token sea válido y no esté expirado
-    jsonwebtoken.verify(token, process.env.JWT_TOKEN_SECRET as string);
-    
-    // 4. Si todo está bien, dejamos pasar la petición
-    next(); 
+    const decoded = jsonwebtoken.verify(token, process.env.JWT_TOKEN_SECRET as string) as any;
+    // Guardamos datos del usuario para auditoría
+    (req as any).user = decoded;
+    next();
   } catch (error) {
     return res.status(401).json({ error: "Token inválido o expirado" });
   }

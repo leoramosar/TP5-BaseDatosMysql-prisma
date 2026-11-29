@@ -261,6 +261,7 @@ export type proveedoresWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
+  compras?: Prisma.ComprasListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }
 
@@ -276,6 +277,7 @@ export type proveedoresOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   productos?: Prisma.productosOrderByRelationAggregateInput
+  compras?: Prisma.comprasOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
 }
 
@@ -294,6 +296,7 @@ export type proveedoresWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
+  compras?: Prisma.ComprasListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }, "id" | "cuit" | "email">
 
@@ -341,6 +344,7 @@ export type proveedoresCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosCreateNestedManyWithoutProveedoresInput
+  compras?: Prisma.comprasCreateNestedManyWithoutProveedoresInput
   localidad?: Prisma.localidadCreateNestedOneWithoutProveedoresInput
 }
 
@@ -356,6 +360,7 @@ export type proveedoresUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosUncheckedCreateNestedManyWithoutProveedoresInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutProveedoresInput
 }
 
 export type proveedoresUpdateInput = {
@@ -368,6 +373,7 @@ export type proveedoresUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUpdateManyWithoutProveedoresNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutProveedoresNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutProveedoresNestedInput
 }
 
@@ -383,6 +389,7 @@ export type proveedoresUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUncheckedUpdateManyWithoutProveedoresNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutProveedoresNestedInput
 }
 
 export type proveedoresCreateManyInput = {
@@ -486,6 +493,11 @@ export type proveedoresSumOrderByAggregateInput = {
   id_localidad?: Prisma.SortOrder
 }
 
+export type ProveedoresScalarRelationFilter = {
+  is?: Prisma.proveedoresWhereInput
+  isNot?: Prisma.proveedoresWhereInput
+}
+
 export type proveedoresCreateNestedManyWithoutLocalidadInput = {
   create?: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput> | Prisma.proveedoresCreateWithoutLocalidadInput[] | Prisma.proveedoresUncheckedCreateWithoutLocalidadInput[]
   connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutLocalidadInput | Prisma.proveedoresCreateOrConnectWithoutLocalidadInput[]
@@ -544,6 +556,20 @@ export type proveedoresUpdateOneWithoutProductosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.proveedoresUpdateToOneWithWhereWithoutProductosInput, Prisma.proveedoresUpdateWithoutProductosInput>, Prisma.proveedoresUncheckedUpdateWithoutProductosInput>
 }
 
+export type proveedoresCreateNestedOneWithoutComprasInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutComprasInput, Prisma.proveedoresUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutComprasInput
+  connect?: Prisma.proveedoresWhereUniqueInput
+}
+
+export type proveedoresUpdateOneRequiredWithoutComprasNestedInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutComprasInput, Prisma.proveedoresUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutComprasInput
+  upsert?: Prisma.proveedoresUpsertWithoutComprasInput
+  connect?: Prisma.proveedoresWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.proveedoresUpdateToOneWithWhereWithoutComprasInput, Prisma.proveedoresUpdateWithoutComprasInput>, Prisma.proveedoresUncheckedUpdateWithoutComprasInput>
+}
+
 export type proveedoresCreateWithoutLocalidadInput = {
   nombre: string
   cuit: string
@@ -554,6 +580,7 @@ export type proveedoresCreateWithoutLocalidadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosCreateNestedManyWithoutProveedoresInput
+  compras?: Prisma.comprasCreateNestedManyWithoutProveedoresInput
 }
 
 export type proveedoresUncheckedCreateWithoutLocalidadInput = {
@@ -567,6 +594,7 @@ export type proveedoresUncheckedCreateWithoutLocalidadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosUncheckedCreateNestedManyWithoutProveedoresInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutProveedoresInput
 }
 
 export type proveedoresCreateOrConnectWithoutLocalidadInput = {
@@ -620,6 +648,7 @@ export type proveedoresCreateWithoutProductosInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  compras?: Prisma.comprasCreateNestedManyWithoutProveedoresInput
   localidad?: Prisma.localidadCreateNestedOneWithoutProveedoresInput
 }
 
@@ -634,6 +663,7 @@ export type proveedoresUncheckedCreateWithoutProductosInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutProveedoresInput
 }
 
 export type proveedoresCreateOrConnectWithoutProductosInput = {
@@ -661,6 +691,7 @@ export type proveedoresUpdateWithoutProductosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  compras?: Prisma.comprasUpdateManyWithoutProveedoresNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutProveedoresNestedInput
 }
 
@@ -675,6 +706,77 @@ export type proveedoresUncheckedUpdateWithoutProductosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutProveedoresNestedInput
+}
+
+export type proveedoresCreateWithoutComprasInput = {
+  nombre: string
+  cuit: string
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  productos?: Prisma.productosCreateNestedManyWithoutProveedoresInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutProveedoresInput
+}
+
+export type proveedoresUncheckedCreateWithoutComprasInput = {
+  id?: number
+  nombre: string
+  cuit: string
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  id_localidad?: number | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  productos?: Prisma.productosUncheckedCreateNestedManyWithoutProveedoresInput
+}
+
+export type proveedoresCreateOrConnectWithoutComprasInput = {
+  where: Prisma.proveedoresWhereUniqueInput
+  create: Prisma.XOR<Prisma.proveedoresCreateWithoutComprasInput, Prisma.proveedoresUncheckedCreateWithoutComprasInput>
+}
+
+export type proveedoresUpsertWithoutComprasInput = {
+  update: Prisma.XOR<Prisma.proveedoresUpdateWithoutComprasInput, Prisma.proveedoresUncheckedUpdateWithoutComprasInput>
+  create: Prisma.XOR<Prisma.proveedoresCreateWithoutComprasInput, Prisma.proveedoresUncheckedCreateWithoutComprasInput>
+  where?: Prisma.proveedoresWhereInput
+}
+
+export type proveedoresUpdateToOneWithWhereWithoutComprasInput = {
+  where?: Prisma.proveedoresWhereInput
+  data: Prisma.XOR<Prisma.proveedoresUpdateWithoutComprasInput, Prisma.proveedoresUncheckedUpdateWithoutComprasInput>
+}
+
+export type proveedoresUpdateWithoutComprasInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productos?: Prisma.productosUpdateManyWithoutProveedoresNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutProveedoresNestedInput
+}
+
+export type proveedoresUncheckedUpdateWithoutComprasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productos?: Prisma.productosUncheckedUpdateManyWithoutProveedoresNestedInput
 }
 
 export type proveedoresCreateManyLocalidadInput = {
@@ -699,6 +801,7 @@ export type proveedoresUpdateWithoutLocalidadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUpdateManyWithoutProveedoresNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutProveedoresNestedInput
 }
 
 export type proveedoresUncheckedUpdateWithoutLocalidadInput = {
@@ -712,6 +815,7 @@ export type proveedoresUncheckedUpdateWithoutLocalidadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUncheckedUpdateManyWithoutProveedoresNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutProveedoresNestedInput
 }
 
 export type proveedoresUncheckedUpdateManyWithoutLocalidadInput = {
@@ -733,10 +837,12 @@ export type proveedoresUncheckedUpdateManyWithoutLocalidadInput = {
 
 export type ProveedoresCountOutputType = {
   productos: number
+  compras: number
 }
 
 export type ProveedoresCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productos?: boolean | ProveedoresCountOutputTypeCountProductosArgs
+  compras?: boolean | ProveedoresCountOutputTypeCountComprasArgs
 }
 
 /**
@@ -756,6 +862,13 @@ export type ProveedoresCountOutputTypeCountProductosArgs<ExtArgs extends runtime
   where?: Prisma.productosWhereInput
 }
 
+/**
+ * ProveedoresCountOutputType without action
+ */
+export type ProveedoresCountOutputTypeCountComprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.comprasWhereInput
+}
+
 
 export type proveedoresSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -769,6 +882,7 @@ export type proveedoresSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   productos?: boolean | Prisma.proveedores$productosArgs<ExtArgs>
+  compras?: boolean | Prisma.proveedores$comprasArgs<ExtArgs>
   localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["proveedores"]>
@@ -817,6 +931,7 @@ export type proveedoresSelectScalar = {
 export type proveedoresOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["proveedores"]>
 export type proveedoresInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productos?: boolean | Prisma.proveedores$productosArgs<ExtArgs>
+  compras?: boolean | Prisma.proveedores$comprasArgs<ExtArgs>
   localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -831,6 +946,7 @@ export type $proveedoresPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "proveedores"
   objects: {
     productos: Prisma.$productosPayload<ExtArgs>[]
+    compras: Prisma.$comprasPayload<ExtArgs>[]
     localidad: Prisma.$localidadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1239,6 +1355,7 @@ readonly fields: proveedoresFieldRefs;
 export interface Prisma__proveedoresClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   productos<T extends Prisma.proveedores$productosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedores$productosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$productosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  compras<T extends Prisma.proveedores$comprasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedores$comprasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$comprasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   localidad<T extends Prisma.proveedores$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedores$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1701,6 +1818,30 @@ export type proveedores$productosArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ProductosScalarFieldEnum | Prisma.ProductosScalarFieldEnum[]
+}
+
+/**
+ * proveedores.compras
+ */
+export type proveedores$comprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the compras
+   */
+  select?: Prisma.comprasSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the compras
+   */
+  omit?: Prisma.comprasOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.comprasInclude<ExtArgs> | null
+  where?: Prisma.comprasWhereInput
+  orderBy?: Prisma.comprasOrderByWithRelationInput | Prisma.comprasOrderByWithRelationInput[]
+  cursor?: Prisma.comprasWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ComprasScalarFieldEnum | Prisma.ComprasScalarFieldEnum[]
 }
 
 /**

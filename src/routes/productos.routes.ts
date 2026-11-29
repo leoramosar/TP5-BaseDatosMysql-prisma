@@ -35,8 +35,10 @@ router.get("/:id", ctrl.getOne);
 router.post(
   "/",
   validate([
+    body('nombre').notEmpty().withMessage('nombre es obligatorio'),
     body('precio').isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
     body('stock').isInt({ min: 0 }).withMessage('El stock no puede ser negativo'),
+    body('stock_minimo').optional().isInt({ min: 0 }).withMessage('stock_minimo no puede ser negativo'),
     body('tiene_serie').optional().isBoolean().withMessage('tiene_serie debe ser true o false'),
     body('caducidad').optional().isBoolean().withMessage('caducidad debe ser true o false'),
     body('fecha_vencimiento').optional({ nullable: true, checkFalsy: true }).isISO8601().withMessage('fecha_vencimiento inválida'),
@@ -48,8 +50,10 @@ router.post(
 router.put(
   "/:id",
   validate([
+    body('nombre').optional().notEmpty().withMessage('nombre no puede estar vacío'),
     body('precio').optional().isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
     body('stock').optional().isInt({ min: 0 }).withMessage('El stock no puede ser negativo'),
+    body('stock_minimo').optional().isInt({ min: 0 }).withMessage('stock_minimo no puede ser negativo'),
     body('tiene_serie').optional().isBoolean().withMessage('tiene_serie debe ser true o false'),
     body('caducidad').optional().isBoolean().withMessage('caducidad debe ser true o false'),
     body('fecha_vencimiento').optional({ nullable: true, checkFalsy: true }).isISO8601().withMessage('fecha_vencimiento inválida'),

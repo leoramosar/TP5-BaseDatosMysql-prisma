@@ -726,6 +726,101 @@
         "responses": { "200": { "description": "ok" } }
       }
     },
+    "/compras": {
+      "get": {
+        "tags": ["Compras"],
+        "summary": "Listar compras a proveedores",
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": {
+        "tags": ["Compras"],
+        "summary": "Crear compra (pendiente)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fecha": { "type": "string", "format": "date" },
+                  "id_proveedor": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "creada" } }
+      }
+    },
+    "/compras/{id}/detalle": {
+      "post": {
+        "tags": ["Compras"],
+        "summary": "Agregar detalle a compra",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id_producto": { "type": "integer" },
+                  "cantidad": { "type": "integer" },
+                  "precio_unitario": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "ok" } }
+      }
+    },
+    "/compras/{id}/recibir": {
+      "post": {
+        "tags": ["Compras"],
+        "summary": "Recibir compra (entrada de stock)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/compras/{id}": {
+      "delete": {
+        "tags": ["Compras"],
+        "summary": "Anular compra (baja logica, no recibida)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/auditoria": {
+      "get": {
+        "tags": ["Auditoria"],
+        "summary": "Historial de cambios",
+        "parameters": [
+          { "name": "entidad", "in": "query", "schema": { "type": "string" } },
+          { "name": "id_registro", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/movimientos-stock": {
+      "get": {
+        "tags": ["Stock"],
+        "summary": "Listar movimientos de stock",
+        "parameters": [
+          { "name": "id_producto", "in": "query", "schema": { "type": "integer" } },
+          { "name": "tipo", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
     "/envios": {
       "get": {
         "tags": ["Envios"],

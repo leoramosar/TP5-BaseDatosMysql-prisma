@@ -101,3 +101,23 @@ export type proveedores = Prisma.proveedoresModel
  * 
  */
 export type user = Prisma.userModel
+/**
+ * Model auditoria
+ * Historial de cambios (auditoría)
+ */
+export type auditoria = Prisma.auditoriaModel
+/**
+ * Model movimientos_stock
+ * Movimientos de stock (entrada compra / salida venta / ajuste)
+ */
+export type movimientos_stock = Prisma.movimientos_stockModel
+/**
+ * Model compras
+ * Compras a proveedores (ingreso de mercadería)
+ */
+export type compras = Prisma.comprasModel
+/**
+ * Model detalle_compra
+ * 
+ */
+export type detalle_compra = Prisma.detalle_compraModel

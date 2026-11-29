@@ -44,6 +44,7 @@ export type Companias_enviosMinAggregateOutputType = {
   telefono: string | null
   costo_base: runtime.Decimal | null
   id_localidad: number | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +55,7 @@ export type Companias_enviosMaxAggregateOutputType = {
   telefono: string | null
   costo_base: runtime.Decimal | null
   id_localidad: number | null
+  activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -64,6 +66,7 @@ export type Companias_enviosCountAggregateOutputType = {
   telefono: number
   costo_base: number
   id_localidad: number
+  activo: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -88,6 +91,7 @@ export type Companias_enviosMinAggregateInputType = {
   telefono?: true
   costo_base?: true
   id_localidad?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -98,6 +102,7 @@ export type Companias_enviosMaxAggregateInputType = {
   telefono?: true
   costo_base?: true
   id_localidad?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -108,6 +113,7 @@ export type Companias_enviosCountAggregateInputType = {
   telefono?: true
   costo_base?: true
   id_localidad?: true
+  activo?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -205,6 +211,7 @@ export type Companias_enviosGroupByOutputType = {
   telefono: string | null
   costo_base: runtime.Decimal
   id_localidad: number | null
+  activo: boolean
   createdAt: Date
   updatedAt: Date
   _count: Companias_enviosCountAggregateOutputType | null
@@ -238,6 +245,7 @@ export type companias_enviosWhereInput = {
   telefono?: Prisma.StringNullableFilter<"companias_envios"> | string | null
   costo_base?: Prisma.DecimalFilter<"companias_envios"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.IntNullableFilter<"companias_envios"> | number | null
+  activo?: Prisma.BoolFilter<"companias_envios"> | boolean
   createdAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
   envios?: Prisma.EnviosListRelationFilter
@@ -250,6 +258,7 @@ export type companias_enviosOrderByWithRelationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   costo_base?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   envios?: Prisma.enviosOrderByRelationAggregateInput
@@ -265,6 +274,7 @@ export type companias_enviosWhereUniqueInput = Prisma.AtLeast<{
   telefono?: Prisma.StringNullableFilter<"companias_envios"> | string | null
   costo_base?: Prisma.DecimalFilter<"companias_envios"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.IntNullableFilter<"companias_envios"> | number | null
+  activo?: Prisma.BoolFilter<"companias_envios"> | boolean
   createdAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
   envios?: Prisma.EnviosListRelationFilter
@@ -277,6 +287,7 @@ export type companias_enviosOrderByWithAggregationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   costo_base?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.companias_enviosCountOrderByAggregateInput
@@ -295,6 +306,7 @@ export type companias_enviosScalarWhereWithAggregatesInput = {
   telefono?: Prisma.StringNullableWithAggregatesFilter<"companias_envios"> | string | null
   costo_base?: Prisma.DecimalWithAggregatesFilter<"companias_envios"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.IntNullableWithAggregatesFilter<"companias_envios"> | number | null
+  activo?: Prisma.BoolWithAggregatesFilter<"companias_envios"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"companias_envios"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"companias_envios"> | Date | string
 }
@@ -303,6 +315,7 @@ export type companias_enviosCreateInput = {
   nombre: string
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   envios?: Prisma.enviosCreateNestedManyWithoutCompanias_enviosInput
@@ -315,6 +328,7 @@ export type companias_enviosUncheckedCreateInput = {
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: number | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutCompanias_enviosInput
@@ -324,6 +338,7 @@ export type companias_enviosUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   envios?: Prisma.enviosUpdateManyWithoutCompanias_enviosNestedInput
@@ -336,6 +351,7 @@ export type companias_enviosUncheckedUpdateInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   envios?: Prisma.enviosUncheckedUpdateManyWithoutCompanias_enviosNestedInput
@@ -347,6 +363,7 @@ export type companias_enviosCreateManyInput = {
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: number | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -355,6 +372,7 @@ export type companias_enviosUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -365,6 +383,7 @@ export type companias_enviosUncheckedUpdateManyInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -385,6 +404,7 @@ export type companias_enviosCountOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   costo_base?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -401,6 +421,7 @@ export type companias_enviosMaxOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   costo_base?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -411,6 +432,7 @@ export type companias_enviosMinOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   costo_base?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -496,6 +518,7 @@ export type companias_enviosCreateWithoutLocalidadInput = {
   nombre: string
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   envios?: Prisma.enviosCreateNestedManyWithoutCompanias_enviosInput
@@ -506,6 +529,7 @@ export type companias_enviosUncheckedCreateWithoutLocalidadInput = {
   nombre: string
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutCompanias_enviosInput
@@ -546,6 +570,7 @@ export type companias_enviosScalarWhereInput = {
   telefono?: Prisma.StringNullableFilter<"companias_envios"> | string | null
   costo_base?: Prisma.DecimalFilter<"companias_envios"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.IntNullableFilter<"companias_envios"> | number | null
+  activo?: Prisma.BoolFilter<"companias_envios"> | boolean
   createdAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"companias_envios"> | Date | string
 }
@@ -554,6 +579,7 @@ export type companias_enviosCreateWithoutEnviosInput = {
   nombre: string
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   localidad?: Prisma.localidadCreateNestedOneWithoutCompanias_enviosInput
@@ -565,6 +591,7 @@ export type companias_enviosUncheckedCreateWithoutEnviosInput = {
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: number | null
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -589,6 +616,7 @@ export type companias_enviosUpdateWithoutEnviosInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   localidad?: Prisma.localidadUpdateOneWithoutCompanias_enviosNestedInput
@@ -600,6 +628,7 @@ export type companias_enviosUncheckedUpdateWithoutEnviosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -609,6 +638,7 @@ export type companias_enviosCreateManyLocalidadInput = {
   nombre: string
   telefono?: string | null
   costo_base: runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -617,6 +647,7 @@ export type companias_enviosUpdateWithoutLocalidadInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   envios?: Prisma.enviosUpdateManyWithoutCompanias_enviosNestedInput
@@ -627,6 +658,7 @@ export type companias_enviosUncheckedUpdateWithoutLocalidadInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   envios?: Prisma.enviosUncheckedUpdateManyWithoutCompanias_enviosNestedInput
@@ -637,6 +669,7 @@ export type companias_enviosUncheckedUpdateManyWithoutLocalidadInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costo_base?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -678,6 +711,7 @@ export type companias_enviosSelect<ExtArgs extends runtime.Types.Extensions.Inte
   telefono?: boolean
   costo_base?: boolean
   id_localidad?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   envios?: boolean | Prisma.companias_envios$enviosArgs<ExtArgs>
@@ -691,6 +725,7 @@ export type companias_enviosSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   telefono?: boolean
   costo_base?: boolean
   id_localidad?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
@@ -702,6 +737,7 @@ export type companias_enviosSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   telefono?: boolean
   costo_base?: boolean
   id_localidad?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
@@ -713,11 +749,12 @@ export type companias_enviosSelectScalar = {
   telefono?: boolean
   costo_base?: boolean
   id_localidad?: boolean
+  activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type companias_enviosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "costo_base" | "id_localidad" | "createdAt" | "updatedAt", ExtArgs["result"]["companias_envios"]>
+export type companias_enviosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "costo_base" | "id_localidad" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["companias_envios"]>
 export type companias_enviosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   envios?: boolean | Prisma.companias_envios$enviosArgs<ExtArgs>
   localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
@@ -742,6 +779,7 @@ export type $companias_enviosPayload<ExtArgs extends runtime.Types.Extensions.In
     telefono: string | null
     costo_base: runtime.Decimal
     id_localidad: number | null
+    activo: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["companias_envios"]>
@@ -1174,6 +1212,7 @@ export interface companias_enviosFieldRefs {
   readonly telefono: Prisma.FieldRef<"companias_envios", 'String'>
   readonly costo_base: Prisma.FieldRef<"companias_envios", 'Decimal'>
   readonly id_localidad: Prisma.FieldRef<"companias_envios", 'Int'>
+  readonly activo: Prisma.FieldRef<"companias_envios", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"companias_envios", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"companias_envios", 'DateTime'>
 }

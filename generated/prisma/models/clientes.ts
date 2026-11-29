@@ -528,10 +528,6 @@ export type clientesUncheckedUpdateManyWithoutLocalidadNestedInput = {
   deleteMany?: Prisma.clientesScalarWhereInput | Prisma.clientesScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number

@@ -62,7 +62,11 @@ export const ModelName = {
   pedidos: 'pedidos',
   productos: 'productos',
   proveedores: 'proveedores',
-  user: 'user'
+  user: 'user',
+  auditoria: 'auditoria',
+  movimientos_stock: 'movimientos_stock',
+  compras: 'compras',
+  detalle_compra: 'detalle_compra'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -84,6 +88,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const PaisScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -95,6 +100,7 @@ export const LocalidadScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   id_pais: 'id_pais',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -106,6 +112,7 @@ export const CategoriasScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
   descripcion: 'descripcion',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -135,6 +142,7 @@ export const Companias_enviosScalarFieldEnum = {
   telefono: 'telefono',
   costo_base: 'costo_base',
   id_localidad: 'id_localidad',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -183,6 +191,7 @@ export const EnviosScalarFieldEnum = {
   fecha_envio: 'fecha_envio',
   tipo_envio: 'tipo_envio',
   estado: 'estado',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -196,11 +205,13 @@ export const PedidosScalarFieldEnum = {
   id_cliente: 'id_cliente',
   id_empleado: 'id_empleado',
   estado: 'estado',
+  stock_descontado: 'stock_descontado',
   numero_factura: 'numero_factura',
   fecha_factura: 'fecha_factura',
   subtotal: 'subtotal',
   iva: 'iva',
   total: 'total',
+  activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -213,6 +224,7 @@ export const ProductosScalarFieldEnum = {
   nombre: 'nombre',
   precio: 'precio',
   stock: 'stock',
+  stock_minimo: 'stock_minimo',
   id_categoria: 'id_categoria',
   id_proveedor: 'id_proveedor',
   tiene_serie: 'tiene_serie',
@@ -254,6 +266,63 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AuditoriaScalarFieldEnum = {
+  id: 'id',
+  entidad: 'entidad',
+  id_registro: 'id_registro',
+  accion: 'accion',
+  usuario_id: 'usuario_id',
+  usuario_email: 'usuario_email',
+  datos_antes: 'datos_antes',
+  datos_despues: 'datos_despues',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditoriaScalarFieldEnum = (typeof AuditoriaScalarFieldEnum)[keyof typeof AuditoriaScalarFieldEnum]
+
+
+export const Movimientos_stockScalarFieldEnum = {
+  id: 'id',
+  id_producto: 'id_producto',
+  tipo: 'tipo',
+  cantidad: 'cantidad',
+  stock_antes: 'stock_antes',
+  stock_despues: 'stock_despues',
+  motivo: 'motivo',
+  id_pedido: 'id_pedido',
+  id_compra: 'id_compra',
+  createdAt: 'createdAt'
+} as const
+
+export type Movimientos_stockScalarFieldEnum = (typeof Movimientos_stockScalarFieldEnum)[keyof typeof Movimientos_stockScalarFieldEnum]
+
+
+export const ComprasScalarFieldEnum = {
+  id: 'id',
+  fecha: 'fecha',
+  id_proveedor: 'id_proveedor',
+  estado: 'estado',
+  total: 'total',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ComprasScalarFieldEnum = (typeof ComprasScalarFieldEnum)[keyof typeof ComprasScalarFieldEnum]
+
+
+export const Detalle_compraScalarFieldEnum = {
+  id_compra: 'id_compra',
+  id_producto: 'id_producto',
+  cantidad: 'cantidad',
+  precio_unitario: 'precio_unitario',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type Detalle_compraScalarFieldEnum = (typeof Detalle_compraScalarFieldEnum)[keyof typeof Detalle_compraScalarFieldEnum]
 
 
 export const SortOrder = {
