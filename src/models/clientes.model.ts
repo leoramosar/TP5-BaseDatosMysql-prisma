@@ -27,18 +27,23 @@ export const remove = async (id: number) => {
 
 // AGREGACIÓN: total facturado por cliente
 export const totalPorCliente = async () => {
-  return await prisma.clientes.findMany({
+  const clientes = await prisma.clientes.findMany({
     where: { activo: true },
     select: {
       id: true,
       nombre: true,
       pedidos: {
-        select: {
-          facturas: {
-            select: { total: true }
-          }
-        }
+        where: { numero_factura: { not: null } },
+        select: { total: true }
       }
     }
   });
+
+  return clientes.map((c) => ({
+    id: c.id,
+    nombre: c.nombre,
+    totalFacturado: c.pedidos.reduce((acc, p) => {
+      return acc + (p.total ? Number(p.total) : 0);
+    }, 0)
+  }));
 };

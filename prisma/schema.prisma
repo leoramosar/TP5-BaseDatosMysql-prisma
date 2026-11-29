@@ -1,6 +1,6 @@
 generator client {
-  provider           = "prisma-client"
-  output             = "../generated/prisma"
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
   importFileExtension = "ts"
 }
 
@@ -8,152 +8,203 @@ datasource db {
   provider = "mysql"
 }
 
+model pais {
+  id         Int         @id @default(autoincrement())
+  nombre     String      @unique @db.VarChar(100)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @default(now()) @updatedAt
+  localidades localidad[]
+}
+
+model localidad {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @db.VarChar(100)
+  id_pais   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  pais             pais               @relation(fields: [id_pais], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  clientes         clientes[]
+  empleados        empleados[]
+  proveedores      proveedores[]
+  companias_envios companias_envios[]
+  envios           envios[]
+
+  @@unique([nombre, id_pais])
+}
+
 model categorias {
   id          Int         @id @default(autoincrement())
   nombre      String      @unique(map: "nombre") @db.VarChar(80)
   descripcion String?     @db.VarChar(200)
   createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  updatedAt   DateTime    @default(now()) @updatedAt
   productos   productos[]
 }
 
 model clientes {
-  id        Int       @id @default(autoincrement())
-  nombre    String    @db.VarChar(100)
-  cuit      String?   @unique(map: "cuit") @db.VarChar(20)
-  telefono  String?   @db.VarChar(30)
-  email     String?   @unique(map: "email") @db.VarChar(100)
-  direccion String?   @db.VarChar(200)
-  activo    Boolean   @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  pedidos   pedidos[]
+  id           Int       @id @default(autoincrement())
+  nombre       String    @db.VarChar(100)
+  cuit         String?   @unique(map: "cuit") @db.VarChar(20)
+  telefono     String?   @db.VarChar(30)
+  email        String?   @unique(map: "email") @db.VarChar(100)
+  direccion    String?   @db.VarChar(200)
+  id_localidad Int?
+  activo       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now()) @updatedAt
+  pedidos      pedidos[]
+  localidad    localidad? @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([id_localidad])
 }
 
 model companias_envios {
-  id         Int      @id @default(autoincrement())
-  nombre     String   @db.VarChar(100)
-  telefono   String?  @db.VarChar(30)
-  costo_base Decimal  @db.Decimal(10, 2)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  envios     envios[]
+  id           Int      @id @default(autoincrement())
+  nombre       String   @db.VarChar(100)
+  telefono     String?  @db.VarChar(30)
+  costo_base   Decimal  @db.Decimal(10, 2)
+  id_localidad Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+  envios       envios[]
+  localidad    localidad? @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([id_localidad])
 }
 
+// clave compuesta: un producto no se repite en el mismo pedido
 model detalle_pedido {
-  id              Int       @id @default(autoincrement())
   id_pedido       Int
   id_producto     Int
   cantidad        Int
-  precio_unitario Decimal   @db.Decimal(10, 2)
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  pedidos         pedidos   @relation(fields: [id_pedido], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "detalle_pedido_ibfk_1")
-  productos       productos @relation(fields: [id_producto], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "detalle_pedido_ibfk_2")
+  precio_unitario Decimal  @db.Decimal(10, 2)
+  numero_serie    String?  @db.VarChar(100)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now()) @updatedAt
 
-  @@unique([id_pedido, id_producto], map: "uk_pedido_producto")
+  pedidos   pedidos   @relation(fields: [id_pedido], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "detalle_pedido_ibfk_1")
+  productos productos @relation(fields: [id_producto], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "detalle_pedido_ibfk_2")
+
+  @@id([id_pedido, id_producto])
   @@index([id_producto], map: "id_producto")
 }
 
 model empleados {
-  id            Int       @id @default(autoincrement())
-  nombre        String    @db.VarChar(100)
-  apellido      String    @db.VarChar(100)
-  puesto        String    @db.VarChar(60)
-  salario       Decimal   @db.Decimal(10, 2)
-  fecha_ingreso DateTime  @db.Date
-  activo        Boolean   @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  pedidos       pedidos[]
+  id               Int                 @id @default(autoincrement())
+  nombre           String              @db.VarChar(100)
+  apellido         String              @db.VarChar(100)
+  puesto           String              @db.VarChar(60)
+  salario          Decimal             @db.Decimal(10, 2)
+  fecha_ingreso    DateTime            @db.Date
+  fecha_nacimiento DateTime            @db.Date
+  edad             Int
+  tipo_contrato    tipo_contrato_empleado @default(efectivo)
+  id_localidad     Int?
+  activo           Boolean             @default(true)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @default(now()) @updatedAt
+  pedidos          pedidos[]
+  localidad        localidad?          @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([id_localidad])
 }
 
 model envios {
-  id               Int              @id @default(autoincrement())
-  id_pedido        Int              @unique(map: "id_pedido")
-  id_compania      Int
-  direccion        String           @db.VarChar(200)
-  fecha_envio      DateTime?        @db.Date
-  estado           envios_estado    @default(preparando)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  
-  pedidos          pedidos          @relation(fields: [id_pedido], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_1")
-  companias_envios companias_envios @relation(fields: [id_compania], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_2")
+  id           Int              @id @default(autoincrement())
+  id_pedido    Int              @unique(map: "id_pedido")
+  id_compania  Int?
+  direccion    String           @db.VarChar(200)
+  id_localidad Int?
+  fecha_envio  DateTime?        @db.Date
+  tipo_envio   tipo_envio       @default(despacho)
+  estado       envios_estado    @default(preparando)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @default(now()) @updatedAt
+
+  pedidos          pedidos           @relation(fields: [id_pedido], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_1")
+  companias_envios companias_envios? @relation(fields: [id_compania], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_2")
+  localidad        localidad?        @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([id_compania], map: "id_compania")
+  @@index([id_localidad])
 }
 
 model pedidos {
-  id             Int              @id @default(autoincrement())
-  fecha          DateTime         @db.Date
+  id             Int            @id @default(autoincrement())
+  fecha          DateTime       @db.Date
   id_cliente     Int
   id_empleado    Int
-  
-  estado         pedidos_estado   @default(pendiente)
-  
-  numero_factura String?          @unique
-  fecha_factura  DateTime?        @db.Date
-  subtotal       Decimal?         @db.Decimal(10, 2)
-  iva            Decimal?         @db.Decimal(10, 2)
-  total          Decimal?         @db.Decimal(10, 2)
+  estado         pedidos_estado @default(pendiente)
+
+  numero_factura String?   @unique @db.VarChar(191)
+  fecha_factura  DateTime? @db.Date
+  subtotal       Decimal?  @db.Decimal(10, 2)
+  iva            Decimal?  @db.Decimal(10, 2)
+  total          Decimal?  @db.Decimal(10, 2)
 
   detalle_pedido detalle_pedido[]
   envios         envios?
-  
-  clientes       clientes         @relation(fields: [id_cliente], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_1")
-  empleados      empleados        @relation(fields: [id_empleado], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_2")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+
+  clientes  clientes  @relation(fields: [id_cliente], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_1")
+  empleados empleados @relation(fields: [id_empleado], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_2")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
 
   @@index([id_cliente], map: "id_cliente")
   @@index([id_empleado], map: "id_empleado")
 }
 
 model productos {
-  id             Int              @id @default(autoincrement())
-  nombre         String           @db.VarChar(100)
-  precio         Decimal          @db.Decimal(10, 2)
-  stock          Int              @default(0)
-  id_categoria   Int?
-  id_proveedor   Int?
-  activo         Boolean          @default(true)
+  id                Int       @id @default(autoincrement())
+  nombre            String    @db.VarChar(100)
+  precio            Decimal   @db.Decimal(10, 2)
+  stock             Int       @default(0)
+  id_categoria      Int?
+  id_proveedor      Int?
+  tiene_serie       Boolean   @default(false)
+  fecha_vencimiento DateTime? @db.Date
+  activo            Boolean   @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @default(now()) @updatedAt
   detalle_pedido detalle_pedido[]
-  
-  categorias     categorias?      @relation(fields: [id_categoria], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "productos_ibfk_1")
-  proveedores    proveedores?     @relation(fields: [id_proveedor], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "productos_ibfk_2")
+
+  categorias  categorias?  @relation(fields: [id_categoria], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "productos_ibfk_1")
+  proveedores proveedores? @relation(fields: [id_proveedor], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "productos_ibfk_2")
 
   @@index([id_categoria], map: "id_categoria")
   @@index([id_proveedor], map: "id_proveedor")
 }
 
 model proveedores {
-  id        Int         @id @default(autoincrement())
-  nombre    String      @db.VarChar(100)
-  cuit      String      @unique(map: "cuit") @db.VarChar(20)
-  telefono  String?     @db.VarChar(30)
-  email     String?     @unique(map: "email") @db.VarChar(100)
-  direccion String?     @db.VarChar(200)
-  activo    Boolean     @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  productos productos[]
+  id           Int         @id @default(autoincrement())
+  nombre       String      @db.VarChar(100)
+  cuit         String      @unique(map: "cuit") @db.VarChar(20)
+  telefono     String?     @db.VarChar(30)
+  email        String?     @unique(map: "email") @db.VarChar(100)
+  direccion    String?     @db.VarChar(200)
+  id_localidad Int?
+  activo       Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @default(now()) @updatedAt
+  productos    productos[]
+  localidad    localidad?  @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([id_localidad])
 }
 
 model user {
-  id        Int         @id @default(autoincrement())
-  nombre    String      @db.VarChar(100)
-  email     String?     @unique(map: "email") @db.VarChar(150)
-  password  String?     @db.VarChar(255)
-  rol       Role        @default(USER)
-  activo    Boolean     @default(true)
+  id        Int      @id @default(autoincrement())
+  nombre    String   @db.VarChar(100)
+  email     String?  @unique(map: "email") @db.VarChar(150)
+  password  String?  @db.VarChar(255)
+  rol       Role     @default(USER)
+  activo    Boolean  @default(true)
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  
-  @@map ("users")
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@map("users")
 }
 
 enum Role {
@@ -165,13 +216,25 @@ enum envios_estado {
   preparando
   en_camino  @map("en camino")
   entregado
+  retirado
   cancelado
 }
 
-// estado del pedido (no del envio)
+enum tipo_envio {
+  despacho
+  retiro
+}
+
 enum pedidos_estado {
   pendiente
   confirmado
   facturado
   cancelado
+}
+
+enum tipo_contrato_empleado {
+  efectivo
+  contratado
+  temporal
+  pasante
 }

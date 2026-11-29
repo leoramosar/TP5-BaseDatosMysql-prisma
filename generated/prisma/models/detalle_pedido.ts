@@ -27,7 +27,6 @@ export type AggregateDetalle_pedido = {
 }
 
 export type Detalle_pedidoAvgAggregateOutputType = {
-  id: number | null
   id_pedido: number | null
   id_producto: number | null
   cantidad: number | null
@@ -35,7 +34,6 @@ export type Detalle_pedidoAvgAggregateOutputType = {
 }
 
 export type Detalle_pedidoSumAggregateOutputType = {
-  id: number | null
   id_pedido: number | null
   id_producto: number | null
   cantidad: number | null
@@ -43,31 +41,31 @@ export type Detalle_pedidoSumAggregateOutputType = {
 }
 
 export type Detalle_pedidoMinAggregateOutputType = {
-  id: number | null
   id_pedido: number | null
   id_producto: number | null
   cantidad: number | null
   precio_unitario: runtime.Decimal | null
+  numero_serie: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type Detalle_pedidoMaxAggregateOutputType = {
-  id: number | null
   id_pedido: number | null
   id_producto: number | null
   cantidad: number | null
   precio_unitario: runtime.Decimal | null
+  numero_serie: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type Detalle_pedidoCountAggregateOutputType = {
-  id: number
   id_pedido: number
   id_producto: number
   cantidad: number
   precio_unitario: number
+  numero_serie: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -75,7 +73,6 @@ export type Detalle_pedidoCountAggregateOutputType = {
 
 
 export type Detalle_pedidoAvgAggregateInputType = {
-  id?: true
   id_pedido?: true
   id_producto?: true
   cantidad?: true
@@ -83,7 +80,6 @@ export type Detalle_pedidoAvgAggregateInputType = {
 }
 
 export type Detalle_pedidoSumAggregateInputType = {
-  id?: true
   id_pedido?: true
   id_producto?: true
   cantidad?: true
@@ -91,31 +87,31 @@ export type Detalle_pedidoSumAggregateInputType = {
 }
 
 export type Detalle_pedidoMinAggregateInputType = {
-  id?: true
   id_pedido?: true
   id_producto?: true
   cantidad?: true
   precio_unitario?: true
+  numero_serie?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type Detalle_pedidoMaxAggregateInputType = {
-  id?: true
   id_pedido?: true
   id_producto?: true
   cantidad?: true
   precio_unitario?: true
+  numero_serie?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type Detalle_pedidoCountAggregateInputType = {
-  id?: true
   id_pedido?: true
   id_producto?: true
   cantidad?: true
   precio_unitario?: true
+  numero_serie?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -208,11 +204,11 @@ export type detalle_pedidoGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type Detalle_pedidoGroupByOutputType = {
-  id: number
   id_pedido: number
   id_producto: number
   cantidad: number
   precio_unitario: runtime.Decimal
+  numero_serie: string | null
   createdAt: Date
   updatedAt: Date
   _count: Detalle_pedidoCountAggregateOutputType | null
@@ -241,11 +237,11 @@ export type detalle_pedidoWhereInput = {
   AND?: Prisma.detalle_pedidoWhereInput | Prisma.detalle_pedidoWhereInput[]
   OR?: Prisma.detalle_pedidoWhereInput[]
   NOT?: Prisma.detalle_pedidoWhereInput | Prisma.detalle_pedidoWhereInput[]
-  id?: Prisma.IntFilter<"detalle_pedido"> | number
   id_pedido?: Prisma.IntFilter<"detalle_pedido"> | number
   id_producto?: Prisma.IntFilter<"detalle_pedido"> | number
   cantidad?: Prisma.IntFilter<"detalle_pedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"detalle_pedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.StringNullableFilter<"detalle_pedido"> | string | null
   createdAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
   pedidos?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.pedidosWhereInput>
@@ -253,19 +249,19 @@ export type detalle_pedidoWhereInput = {
 }
 
 export type detalle_pedidoOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
+  numero_serie?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByWithRelationInput
   productos?: Prisma.productosOrderByWithRelationInput
+  _relevance?: Prisma.detalle_pedidoOrderByRelevanceInput
 }
 
 export type detalle_pedidoWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
   id_pedido_id_producto?: Prisma.detalle_pedidoId_pedidoId_productoCompoundUniqueInput
   AND?: Prisma.detalle_pedidoWhereInput | Prisma.detalle_pedidoWhereInput[]
   OR?: Prisma.detalle_pedidoWhereInput[]
@@ -274,18 +270,19 @@ export type detalle_pedidoWhereUniqueInput = Prisma.AtLeast<{
   id_producto?: Prisma.IntFilter<"detalle_pedido"> | number
   cantidad?: Prisma.IntFilter<"detalle_pedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"detalle_pedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.StringNullableFilter<"detalle_pedido"> | string | null
   createdAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
   pedidos?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.pedidosWhereInput>
   productos?: Prisma.XOR<Prisma.ProductosScalarRelationFilter, Prisma.productosWhereInput>
-}, "id" | "id_pedido_id_producto">
+}, "id_pedido_id_producto">
 
 export type detalle_pedidoOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
+  numero_serie?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.detalle_pedidoCountOrderByAggregateInput
@@ -299,11 +296,11 @@ export type detalle_pedidoScalarWhereWithAggregatesInput = {
   AND?: Prisma.detalle_pedidoScalarWhereWithAggregatesInput | Prisma.detalle_pedidoScalarWhereWithAggregatesInput[]
   OR?: Prisma.detalle_pedidoScalarWhereWithAggregatesInput[]
   NOT?: Prisma.detalle_pedidoScalarWhereWithAggregatesInput | Prisma.detalle_pedidoScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"detalle_pedido"> | number
   id_pedido?: Prisma.IntWithAggregatesFilter<"detalle_pedido"> | number
   id_producto?: Prisma.IntWithAggregatesFilter<"detalle_pedido"> | number
   cantidad?: Prisma.IntWithAggregatesFilter<"detalle_pedido"> | number
   precio_unitario?: Prisma.DecimalWithAggregatesFilter<"detalle_pedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.StringNullableWithAggregatesFilter<"detalle_pedido"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"detalle_pedido"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"detalle_pedido"> | Date | string
 }
@@ -311,6 +308,7 @@ export type detalle_pedidoScalarWhereWithAggregatesInput = {
 export type detalle_pedidoCreateInput = {
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos: Prisma.pedidosCreateNestedOneWithoutDetalle_pedidoInput
@@ -318,11 +316,11 @@ export type detalle_pedidoCreateInput = {
 }
 
 export type detalle_pedidoUncheckedCreateInput = {
-  id?: number
   id_pedido: number
   id_producto: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -330,6 +328,7 @@ export type detalle_pedidoUncheckedCreateInput = {
 export type detalle_pedidoUpdateInput = {
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateOneRequiredWithoutDetalle_pedidoNestedInput
@@ -337,21 +336,21 @@ export type detalle_pedidoUpdateInput = {
 }
 
 export type detalle_pedidoUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_producto?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type detalle_pedidoCreateManyInput = {
-  id?: number
   id_pedido: number
   id_producto: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -359,18 +358,25 @@ export type detalle_pedidoCreateManyInput = {
 export type detalle_pedidoUpdateManyMutationInput = {
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type detalle_pedidoUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_producto?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type detalle_pedidoOrderByRelevanceInput = {
+  fields: Prisma.detalle_pedidoOrderByRelevanceFieldEnum | Prisma.detalle_pedidoOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type detalle_pedidoId_pedidoId_productoCompoundUniqueInput = {
@@ -379,17 +385,16 @@ export type detalle_pedidoId_pedidoId_productoCompoundUniqueInput = {
 }
 
 export type detalle_pedidoCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
+  numero_serie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type detalle_pedidoAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
@@ -397,27 +402,26 @@ export type detalle_pedidoAvgOrderByAggregateInput = {
 }
 
 export type detalle_pedidoMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
+  numero_serie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type detalle_pedidoMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
   precio_unitario?: Prisma.SortOrder
+  numero_serie?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type detalle_pedidoSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_producto?: Prisma.SortOrder
   cantidad?: Prisma.SortOrder
@@ -521,16 +525,17 @@ export type detalle_pedidoUncheckedUpdateManyWithoutProductosNestedInput = {
 export type detalle_pedidoCreateWithoutPedidosInput = {
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productos: Prisma.productosCreateNestedOneWithoutDetalle_pedidoInput
 }
 
 export type detalle_pedidoUncheckedCreateWithoutPedidosInput = {
-  id?: number
   id_producto: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -565,11 +570,11 @@ export type detalle_pedidoScalarWhereInput = {
   AND?: Prisma.detalle_pedidoScalarWhereInput | Prisma.detalle_pedidoScalarWhereInput[]
   OR?: Prisma.detalle_pedidoScalarWhereInput[]
   NOT?: Prisma.detalle_pedidoScalarWhereInput | Prisma.detalle_pedidoScalarWhereInput[]
-  id?: Prisma.IntFilter<"detalle_pedido"> | number
   id_pedido?: Prisma.IntFilter<"detalle_pedido"> | number
   id_producto?: Prisma.IntFilter<"detalle_pedido"> | number
   cantidad?: Prisma.IntFilter<"detalle_pedido"> | number
   precio_unitario?: Prisma.DecimalFilter<"detalle_pedido"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.StringNullableFilter<"detalle_pedido"> | string | null
   createdAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"detalle_pedido"> | Date | string
 }
@@ -577,16 +582,17 @@ export type detalle_pedidoScalarWhereInput = {
 export type detalle_pedidoCreateWithoutProductosInput = {
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos: Prisma.pedidosCreateNestedOneWithoutDetalle_pedidoInput
 }
 
 export type detalle_pedidoUncheckedCreateWithoutProductosInput = {
-  id?: number
   id_pedido: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -618,10 +624,10 @@ export type detalle_pedidoUpdateManyWithWhereWithoutProductosInput = {
 }
 
 export type detalle_pedidoCreateManyPedidosInput = {
-  id?: number
   id_producto: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -629,34 +635,35 @@ export type detalle_pedidoCreateManyPedidosInput = {
 export type detalle_pedidoUpdateWithoutPedidosInput = {
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUpdateOneRequiredWithoutDetalle_pedidoNestedInput
 }
 
 export type detalle_pedidoUncheckedUpdateWithoutPedidosInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_producto?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type detalle_pedidoUncheckedUpdateManyWithoutPedidosInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_producto?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type detalle_pedidoCreateManyProductosInput = {
-  id?: number
   id_pedido: number
   cantidad: number
   precio_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -664,25 +671,26 @@ export type detalle_pedidoCreateManyProductosInput = {
 export type detalle_pedidoUpdateWithoutProductosInput = {
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateOneRequiredWithoutDetalle_pedidoNestedInput
 }
 
 export type detalle_pedidoUncheckedUpdateWithoutProductosInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type detalle_pedidoUncheckedUpdateManyWithoutProductosInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   cantidad?: Prisma.IntFieldUpdateOperationsInput | number
   precio_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -690,11 +698,11 @@ export type detalle_pedidoUncheckedUpdateManyWithoutProductosInput = {
 
 
 export type detalle_pedidoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   id_pedido?: boolean
   id_producto?: boolean
   cantidad?: boolean
   precio_unitario?: boolean
+  numero_serie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
@@ -704,16 +712,16 @@ export type detalle_pedidoSelect<ExtArgs extends runtime.Types.Extensions.Intern
 
 
 export type detalle_pedidoSelectScalar = {
-  id?: boolean
   id_pedido?: boolean
   id_producto?: boolean
   cantidad?: boolean
   precio_unitario?: boolean
+  numero_serie?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type detalle_pedidoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_pedido" | "id_producto" | "cantidad" | "precio_unitario" | "createdAt" | "updatedAt", ExtArgs["result"]["detalle_pedido"]>
+export type detalle_pedidoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_pedido" | "id_producto" | "cantidad" | "precio_unitario" | "numero_serie" | "createdAt" | "updatedAt", ExtArgs["result"]["detalle_pedido"]>
 export type detalle_pedidoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
@@ -726,11 +734,11 @@ export type $detalle_pedidoPayload<ExtArgs extends runtime.Types.Extensions.Inte
     productos: Prisma.$productosPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
     id_pedido: number
     id_producto: number
     cantidad: number
     precio_unitario: runtime.Decimal
+    numero_serie: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["detalle_pedido"]>
@@ -816,8 +824,8 @@ export interface detalle_pedidoDelegate<ExtArgs extends runtime.Types.Extensions
    * // Get first 10 Detalle_pedidos
    * const detalle_pedidos = await prisma.detalle_pedido.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const detalle_pedidoWithIdOnly = await prisma.detalle_pedido.findMany({ select: { id: true } })
+   * // Only select the `id_pedido`
+   * const detalle_pedidoWithId_pedidoOnly = await prisma.detalle_pedido.findMany({ select: { id_pedido: true } })
    * 
    */
   findMany<T extends detalle_pedidoFindManyArgs>(args?: Prisma.SelectSubset<T, detalle_pedidoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detalle_pedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1104,11 +1112,11 @@ export interface Prisma__detalle_pedidoClient<T, Null = never, ExtArgs extends r
  * Fields of the detalle_pedido model
  */
 export interface detalle_pedidoFieldRefs {
-  readonly id: Prisma.FieldRef<"detalle_pedido", 'Int'>
   readonly id_pedido: Prisma.FieldRef<"detalle_pedido", 'Int'>
   readonly id_producto: Prisma.FieldRef<"detalle_pedido", 'Int'>
   readonly cantidad: Prisma.FieldRef<"detalle_pedido", 'Int'>
   readonly precio_unitario: Prisma.FieldRef<"detalle_pedido", 'Decimal'>
+  readonly numero_serie: Prisma.FieldRef<"detalle_pedido", 'String'>
   readonly createdAt: Prisma.FieldRef<"detalle_pedido", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"detalle_pedido", 'DateTime'>
 }

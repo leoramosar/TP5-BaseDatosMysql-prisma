@@ -1,6 +1,7 @@
-import * as jsonwebtoken from "jsonwebtoken";
+import jsonwebtoken from "jsonwebtoken";
 import "dotenv/config";
 import type { Request, Response } from "express";
+
 
 export function generartoken(
     id: number,

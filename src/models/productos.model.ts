@@ -4,7 +4,7 @@ export const findAll = async (filtros: any = {}) => {
   const where: any = { activo: true };
 
   if (filtros.categoria) {
-    where.categoria = { nombre: filtros.categoria };
+    where.categorias = { nombre: filtros.categoria };
   }
   if (filtros.precio_max) {
     where.precio = { lte: Number(filtros.precio_max) };

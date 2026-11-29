@@ -4,27 +4,17 @@ import { Prisma } from '../../generated/prisma/client.js';
 export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
   console.error('Error:', err.message);
 
-  // errores de CHECK de la base
-  const msg = String(err.message || '');
-  if (msg.includes('chk_productos_precio')) {
-    return res.status(400).json({ error: 'El precio no puede ser negativo' });
-  }
-  if (msg.includes('chk_productos_stock')) {
-    return res.status(400).json({ error: 'El stock no puede ser negativo' });
-  }
-  if (msg.includes('chk_detalle_cantidad')) {
-    return res.status(400).json({ error: 'La cantidad debe ser mayor a 0' });
-  }
-  if (msg.includes('chk_detalle_precio')) {
-    return res.status(400).json({ error: 'El precio unitario no puede ser negativo' });
-  }
-  if (msg.includes('chk_empleados_salario')) {
-    return res.status(400).json({ error: 'El salario no puede ser negativo' });
-  }
-  if (msg.includes('chk_companias_costo')) {
-    return res.status(400).json({ error: 'El costo base no puede ser negativo' });
+  // Respetar el status si viene en el error (ej: 400 de validaciones manuales)
+  if (err.status && err.status >= 400 && err.status < 500) {
+    return res.status(err.status).json({ error: err.message });
   }
 
+const msg = String(err.message || '');
+  if (msg.includes('Check constraint') || msg.includes('CONSTRAINT')) {
+    return res.status(400).json({ error: 'Dato inválido: restricción de la base de datos' });
+  }
+
+  // Errores conocidos de Prisma
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
       return res.status(400).json({ error: 'Registro duplicado' });
@@ -37,5 +27,6 @@ export const errorHandler = (err: any, req: Request, res: Response, next: NextFu
     }
   }
 
+  // Error genérico
   res.status(500).json({ error: 'Error interno del servidor' });
 };

@@ -21,10 +21,19 @@ export const envios_estado = {
   preparando: 'preparando',
   en_camino: 'en_camino',
   entregado: 'entregado',
+  retirado: 'retirado',
   cancelado: 'cancelado'
 } as const
 
 export type envios_estado = (typeof envios_estado)[keyof typeof envios_estado]
+
+
+export const tipo_envio = {
+  despacho: 'despacho',
+  retiro: 'retiro'
+} as const
+
+export type tipo_envio = (typeof tipo_envio)[keyof typeof tipo_envio]
 
 
 export const pedidos_estado = {
@@ -35,3 +44,13 @@ export const pedidos_estado = {
 } as const
 
 export type pedidos_estado = (typeof pedidos_estado)[keyof typeof pedidos_estado]
+
+
+export const tipo_contrato_empleado = {
+  efectivo: 'efectivo',
+  contratado: 'contratado',
+  temporal: 'temporal',
+  pasante: 'pasante'
+} as const
+
+export type tipo_contrato_empleado = (typeof tipo_contrato_empleado)[keyof typeof tipo_contrato_empleado]

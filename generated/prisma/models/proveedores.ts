@@ -28,10 +28,12 @@ export type AggregateProveedores = {
 
 export type ProveedoresAvgAggregateOutputType = {
   id: number | null
+  id_localidad: number | null
 }
 
 export type ProveedoresSumAggregateOutputType = {
   id: number | null
+  id_localidad: number | null
 }
 
 export type ProveedoresMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type ProveedoresMinAggregateOutputType = {
   telefono: string | null
   email: string | null
   direccion: string | null
+  id_localidad: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +56,7 @@ export type ProveedoresMaxAggregateOutputType = {
   telefono: string | null
   email: string | null
   direccion: string | null
+  id_localidad: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +69,7 @@ export type ProveedoresCountAggregateOutputType = {
   telefono: number
   email: number
   direccion: number
+  id_localidad: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -74,10 +79,12 @@ export type ProveedoresCountAggregateOutputType = {
 
 export type ProveedoresAvgAggregateInputType = {
   id?: true
+  id_localidad?: true
 }
 
 export type ProveedoresSumAggregateInputType = {
   id?: true
+  id_localidad?: true
 }
 
 export type ProveedoresMinAggregateInputType = {
@@ -87,6 +94,7 @@ export type ProveedoresMinAggregateInputType = {
   telefono?: true
   email?: true
   direccion?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +107,7 @@ export type ProveedoresMaxAggregateInputType = {
   telefono?: true
   email?: true
   direccion?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +120,7 @@ export type ProveedoresCountAggregateInputType = {
   telefono?: true
   email?: true
   direccion?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -210,6 +220,7 @@ export type ProveedoresGroupByOutputType = {
   telefono: string | null
   email: string | null
   direccion: string | null
+  id_localidad: number | null
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -245,10 +256,12 @@ export type proveedoresWhereInput = {
   telefono?: Prisma.StringNullableFilter<"proveedores"> | string | null
   email?: Prisma.StringNullableFilter<"proveedores"> | string | null
   direccion?: Prisma.StringNullableFilter<"proveedores"> | string | null
+  id_localidad?: Prisma.IntNullableFilter<"proveedores"> | number | null
   activo?: Prisma.BoolFilter<"proveedores"> | boolean
   createdAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
+  localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }
 
 export type proveedoresOrderByWithRelationInput = {
@@ -258,10 +271,12 @@ export type proveedoresOrderByWithRelationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   productos?: Prisma.productosOrderByRelationAggregateInput
+  localidad?: Prisma.localidadOrderByWithRelationInput
   _relevance?: Prisma.proveedoresOrderByRelevanceInput
 }
 
@@ -275,10 +290,12 @@ export type proveedoresWhereUniqueInput = Prisma.AtLeast<{
   nombre?: Prisma.StringFilter<"proveedores"> | string
   telefono?: Prisma.StringNullableFilter<"proveedores"> | string | null
   direccion?: Prisma.StringNullableFilter<"proveedores"> | string | null
+  id_localidad?: Prisma.IntNullableFilter<"proveedores"> | number | null
   activo?: Prisma.BoolFilter<"proveedores"> | boolean
   createdAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
   productos?: Prisma.ProductosListRelationFilter
+  localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }, "id" | "cuit" | "email">
 
 export type proveedoresOrderByWithAggregationInput = {
@@ -288,6 +305,7 @@ export type proveedoresOrderByWithAggregationInput = {
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -308,6 +326,7 @@ export type proveedoresScalarWhereWithAggregatesInput = {
   telefono?: Prisma.StringNullableWithAggregatesFilter<"proveedores"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"proveedores"> | string | null
   direccion?: Prisma.StringNullableWithAggregatesFilter<"proveedores"> | string | null
+  id_localidad?: Prisma.IntNullableWithAggregatesFilter<"proveedores"> | number | null
   activo?: Prisma.BoolWithAggregatesFilter<"proveedores"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"proveedores"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"proveedores"> | Date | string
@@ -323,6 +342,7 @@ export type proveedoresCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   productos?: Prisma.productosCreateNestedManyWithoutProveedoresInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutProveedoresInput
 }
 
 export type proveedoresUncheckedCreateInput = {
@@ -332,6 +352,7 @@ export type proveedoresUncheckedCreateInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -348,6 +369,7 @@ export type proveedoresUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productos?: Prisma.productosUpdateManyWithoutProveedoresNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutProveedoresNestedInput
 }
 
 export type proveedoresUncheckedUpdateInput = {
@@ -357,6 +379,7 @@ export type proveedoresUncheckedUpdateInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -370,6 +393,7 @@ export type proveedoresCreateManyInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -393,9 +417,20 @@ export type proveedoresUncheckedUpdateManyInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProveedoresListRelationFilter = {
+  every?: Prisma.proveedoresWhereInput
+  some?: Prisma.proveedoresWhereInput
+  none?: Prisma.proveedoresWhereInput
+}
+
+export type proveedoresOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ProveedoresNullableScalarRelationFilter = {
@@ -416,6 +451,7 @@ export type proveedoresCountOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -423,6 +459,7 @@ export type proveedoresCountOrderByAggregateInput = {
 
 export type proveedoresAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
 }
 
 export type proveedoresMaxOrderByAggregateInput = {
@@ -432,6 +469,7 @@ export type proveedoresMaxOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -444,6 +482,7 @@ export type proveedoresMinOrderByAggregateInput = {
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -451,6 +490,49 @@ export type proveedoresMinOrderByAggregateInput = {
 
 export type proveedoresSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
+}
+
+export type proveedoresCreateNestedManyWithoutLocalidadInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput> | Prisma.proveedoresCreateWithoutLocalidadInput[] | Prisma.proveedoresUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutLocalidadInput | Prisma.proveedoresCreateOrConnectWithoutLocalidadInput[]
+  createMany?: Prisma.proveedoresCreateManyLocalidadInputEnvelope
+  connect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+}
+
+export type proveedoresUncheckedCreateNestedManyWithoutLocalidadInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput> | Prisma.proveedoresCreateWithoutLocalidadInput[] | Prisma.proveedoresUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutLocalidadInput | Prisma.proveedoresCreateOrConnectWithoutLocalidadInput[]
+  createMany?: Prisma.proveedoresCreateManyLocalidadInputEnvelope
+  connect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+}
+
+export type proveedoresUpdateManyWithoutLocalidadNestedInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput> | Prisma.proveedoresCreateWithoutLocalidadInput[] | Prisma.proveedoresUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutLocalidadInput | Prisma.proveedoresCreateOrConnectWithoutLocalidadInput[]
+  upsert?: Prisma.proveedoresUpsertWithWhereUniqueWithoutLocalidadInput | Prisma.proveedoresUpsertWithWhereUniqueWithoutLocalidadInput[]
+  createMany?: Prisma.proveedoresCreateManyLocalidadInputEnvelope
+  set?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  disconnect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  delete?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  connect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  update?: Prisma.proveedoresUpdateWithWhereUniqueWithoutLocalidadInput | Prisma.proveedoresUpdateWithWhereUniqueWithoutLocalidadInput[]
+  updateMany?: Prisma.proveedoresUpdateManyWithWhereWithoutLocalidadInput | Prisma.proveedoresUpdateManyWithWhereWithoutLocalidadInput[]
+  deleteMany?: Prisma.proveedoresScalarWhereInput | Prisma.proveedoresScalarWhereInput[]
+}
+
+export type proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput = {
+  create?: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput> | Prisma.proveedoresCreateWithoutLocalidadInput[] | Prisma.proveedoresUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.proveedoresCreateOrConnectWithoutLocalidadInput | Prisma.proveedoresCreateOrConnectWithoutLocalidadInput[]
+  upsert?: Prisma.proveedoresUpsertWithWhereUniqueWithoutLocalidadInput | Prisma.proveedoresUpsertWithWhereUniqueWithoutLocalidadInput[]
+  createMany?: Prisma.proveedoresCreateManyLocalidadInputEnvelope
+  set?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  disconnect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  delete?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  connect?: Prisma.proveedoresWhereUniqueInput | Prisma.proveedoresWhereUniqueInput[]
+  update?: Prisma.proveedoresUpdateWithWhereUniqueWithoutLocalidadInput | Prisma.proveedoresUpdateWithWhereUniqueWithoutLocalidadInput[]
+  updateMany?: Prisma.proveedoresUpdateManyWithWhereWithoutLocalidadInput | Prisma.proveedoresUpdateManyWithWhereWithoutLocalidadInput[]
+  deleteMany?: Prisma.proveedoresScalarWhereInput | Prisma.proveedoresScalarWhereInput[]
 }
 
 export type proveedoresCreateNestedOneWithoutProductosInput = {
@@ -469,6 +551,73 @@ export type proveedoresUpdateOneWithoutProductosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.proveedoresUpdateToOneWithWhereWithoutProductosInput, Prisma.proveedoresUpdateWithoutProductosInput>, Prisma.proveedoresUncheckedUpdateWithoutProductosInput>
 }
 
+export type proveedoresCreateWithoutLocalidadInput = {
+  nombre: string
+  cuit: string
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  productos?: Prisma.productosCreateNestedManyWithoutProveedoresInput
+}
+
+export type proveedoresUncheckedCreateWithoutLocalidadInput = {
+  id?: number
+  nombre: string
+  cuit: string
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  productos?: Prisma.productosUncheckedCreateNestedManyWithoutProveedoresInput
+}
+
+export type proveedoresCreateOrConnectWithoutLocalidadInput = {
+  where: Prisma.proveedoresWhereUniqueInput
+  create: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput>
+}
+
+export type proveedoresCreateManyLocalidadInputEnvelope = {
+  data: Prisma.proveedoresCreateManyLocalidadInput | Prisma.proveedoresCreateManyLocalidadInput[]
+  skipDuplicates?: boolean
+}
+
+export type proveedoresUpsertWithWhereUniqueWithoutLocalidadInput = {
+  where: Prisma.proveedoresWhereUniqueInput
+  update: Prisma.XOR<Prisma.proveedoresUpdateWithoutLocalidadInput, Prisma.proveedoresUncheckedUpdateWithoutLocalidadInput>
+  create: Prisma.XOR<Prisma.proveedoresCreateWithoutLocalidadInput, Prisma.proveedoresUncheckedCreateWithoutLocalidadInput>
+}
+
+export type proveedoresUpdateWithWhereUniqueWithoutLocalidadInput = {
+  where: Prisma.proveedoresWhereUniqueInput
+  data: Prisma.XOR<Prisma.proveedoresUpdateWithoutLocalidadInput, Prisma.proveedoresUncheckedUpdateWithoutLocalidadInput>
+}
+
+export type proveedoresUpdateManyWithWhereWithoutLocalidadInput = {
+  where: Prisma.proveedoresScalarWhereInput
+  data: Prisma.XOR<Prisma.proveedoresUpdateManyMutationInput, Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadInput>
+}
+
+export type proveedoresScalarWhereInput = {
+  AND?: Prisma.proveedoresScalarWhereInput | Prisma.proveedoresScalarWhereInput[]
+  OR?: Prisma.proveedoresScalarWhereInput[]
+  NOT?: Prisma.proveedoresScalarWhereInput | Prisma.proveedoresScalarWhereInput[]
+  id?: Prisma.IntFilter<"proveedores"> | number
+  nombre?: Prisma.StringFilter<"proveedores"> | string
+  cuit?: Prisma.StringFilter<"proveedores"> | string
+  telefono?: Prisma.StringNullableFilter<"proveedores"> | string | null
+  email?: Prisma.StringNullableFilter<"proveedores"> | string | null
+  direccion?: Prisma.StringNullableFilter<"proveedores"> | string | null
+  id_localidad?: Prisma.IntNullableFilter<"proveedores"> | number | null
+  activo?: Prisma.BoolFilter<"proveedores"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"proveedores"> | Date | string
+}
+
 export type proveedoresCreateWithoutProductosInput = {
   nombre: string
   cuit: string
@@ -478,6 +627,7 @@ export type proveedoresCreateWithoutProductosInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  localidad?: Prisma.localidadCreateNestedOneWithoutProveedoresInput
 }
 
 export type proveedoresUncheckedCreateWithoutProductosInput = {
@@ -487,6 +637,7 @@ export type proveedoresUncheckedCreateWithoutProductosInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -517,9 +668,60 @@ export type proveedoresUpdateWithoutProductosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  localidad?: Prisma.localidadUpdateOneWithoutProveedoresNestedInput
 }
 
 export type proveedoresUncheckedUpdateWithoutProductosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type proveedoresCreateManyLocalidadInput = {
+  id?: number
+  nombre: string
+  cuit: string
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type proveedoresUpdateWithoutLocalidadInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productos?: Prisma.productosUpdateManyWithoutProveedoresNestedInput
+}
+
+export type proveedoresUncheckedUpdateWithoutLocalidadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.StringFieldUpdateOperationsInput | string
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productos?: Prisma.productosUncheckedUpdateManyWithoutProveedoresNestedInput
+}
+
+export type proveedoresUncheckedUpdateManyWithoutLocalidadInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.StringFieldUpdateOperationsInput | string
@@ -569,10 +771,12 @@ export type proveedoresSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   telefono?: boolean
   email?: boolean
   direccion?: boolean
+  id_localidad?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   productos?: boolean | Prisma.proveedores$productosArgs<ExtArgs>
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["proveedores"]>
 
@@ -585,14 +789,16 @@ export type proveedoresSelectScalar = {
   telefono?: boolean
   email?: boolean
   direccion?: boolean
+  id_localidad?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type proveedoresOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["proveedores"]>
+export type proveedoresOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["proveedores"]>
 export type proveedoresInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productos?: boolean | Prisma.proveedores$productosArgs<ExtArgs>
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -600,6 +806,7 @@ export type $proveedoresPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "proveedores"
   objects: {
     productos: Prisma.$productosPayload<ExtArgs>[]
+    localidad: Prisma.$localidadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -608,6 +815,7 @@ export type $proveedoresPayload<ExtArgs extends runtime.Types.Extensions.Interna
     telefono: string | null
     email: string | null
     direccion: string | null
+    id_localidad: number | null
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -952,6 +1160,7 @@ readonly fields: proveedoresFieldRefs;
 export interface Prisma__proveedoresClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   productos<T extends Prisma.proveedores$productosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedores$productosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$productosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  localidad<T extends Prisma.proveedores$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedores$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -987,6 +1196,7 @@ export interface proveedoresFieldRefs {
   readonly telefono: Prisma.FieldRef<"proveedores", 'String'>
   readonly email: Prisma.FieldRef<"proveedores", 'String'>
   readonly direccion: Prisma.FieldRef<"proveedores", 'String'>
+  readonly id_localidad: Prisma.FieldRef<"proveedores", 'Int'>
   readonly activo: Prisma.FieldRef<"proveedores", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"proveedores", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"proveedores", 'DateTime'>
@@ -1359,6 +1569,25 @@ export type proveedores$productosArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.ProductosScalarFieldEnum | Prisma.ProductosScalarFieldEnum[]
+}
+
+/**
+ * proveedores.localidad
+ */
+export type proveedores$localidadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the localidad
+   */
+  select?: Prisma.localidadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the localidad
+   */
+  omit?: Prisma.localidadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.localidadInclude<ExtArgs> | null
+  where?: Prisma.localidadWhereInput
 }
 
 /**

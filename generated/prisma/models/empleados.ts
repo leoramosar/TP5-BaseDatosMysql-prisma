@@ -29,11 +29,15 @@ export type AggregateEmpleados = {
 export type EmpleadosAvgAggregateOutputType = {
   id: number | null
   salario: runtime.Decimal | null
+  edad: number | null
+  id_localidad: number | null
 }
 
 export type EmpleadosSumAggregateOutputType = {
   id: number | null
   salario: runtime.Decimal | null
+  edad: number | null
+  id_localidad: number | null
 }
 
 export type EmpleadosMinAggregateOutputType = {
@@ -43,6 +47,10 @@ export type EmpleadosMinAggregateOutputType = {
   puesto: string | null
   salario: runtime.Decimal | null
   fecha_ingreso: Date | null
+  fecha_nacimiento: Date | null
+  edad: number | null
+  tipo_contrato: $Enums.tipo_contrato_empleado | null
+  id_localidad: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +63,10 @@ export type EmpleadosMaxAggregateOutputType = {
   puesto: string | null
   salario: runtime.Decimal | null
   fecha_ingreso: Date | null
+  fecha_nacimiento: Date | null
+  edad: number | null
+  tipo_contrato: $Enums.tipo_contrato_empleado | null
+  id_localidad: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,6 +79,10 @@ export type EmpleadosCountAggregateOutputType = {
   puesto: number
   salario: number
   fecha_ingreso: number
+  fecha_nacimiento: number
+  edad: number
+  tipo_contrato: number
+  id_localidad: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -77,11 +93,15 @@ export type EmpleadosCountAggregateOutputType = {
 export type EmpleadosAvgAggregateInputType = {
   id?: true
   salario?: true
+  edad?: true
+  id_localidad?: true
 }
 
 export type EmpleadosSumAggregateInputType = {
   id?: true
   salario?: true
+  edad?: true
+  id_localidad?: true
 }
 
 export type EmpleadosMinAggregateInputType = {
@@ -91,6 +111,10 @@ export type EmpleadosMinAggregateInputType = {
   puesto?: true
   salario?: true
   fecha_ingreso?: true
+  fecha_nacimiento?: true
+  edad?: true
+  tipo_contrato?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -103,6 +127,10 @@ export type EmpleadosMaxAggregateInputType = {
   puesto?: true
   salario?: true
   fecha_ingreso?: true
+  fecha_nacimiento?: true
+  edad?: true
+  tipo_contrato?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -115,6 +143,10 @@ export type EmpleadosCountAggregateInputType = {
   puesto?: true
   salario?: true
   fecha_ingreso?: true
+  fecha_nacimiento?: true
+  edad?: true
+  tipo_contrato?: true
+  id_localidad?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -214,6 +246,10 @@ export type EmpleadosGroupByOutputType = {
   puesto: string
   salario: runtime.Decimal
   fecha_ingreso: Date
+  fecha_nacimiento: Date
+  edad: number
+  tipo_contrato: $Enums.tipo_contrato_empleado
+  id_localidad: number | null
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -249,10 +285,15 @@ export type empleadosWhereInput = {
   puesto?: Prisma.StringFilter<"empleados"> | string
   salario?: Prisma.DecimalFilter<"empleados"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  edad?: Prisma.IntFilter<"empleados"> | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFilter<"empleados"> | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.IntNullableFilter<"empleados"> | number | null
   activo?: Prisma.BoolFilter<"empleados"> | boolean
   createdAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
+  localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }
 
 export type empleadosOrderByWithRelationInput = {
@@ -262,10 +303,15 @@ export type empleadosOrderByWithRelationInput = {
   puesto?: Prisma.SortOrder
   salario?: Prisma.SortOrder
   fecha_ingreso?: Prisma.SortOrder
+  fecha_nacimiento?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  tipo_contrato?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
+  localidad?: Prisma.localidadOrderByWithRelationInput
   _relevance?: Prisma.empleadosOrderByRelevanceInput
 }
 
@@ -279,10 +325,15 @@ export type empleadosWhereUniqueInput = Prisma.AtLeast<{
   puesto?: Prisma.StringFilter<"empleados"> | string
   salario?: Prisma.DecimalFilter<"empleados"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  edad?: Prisma.IntFilter<"empleados"> | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFilter<"empleados"> | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.IntNullableFilter<"empleados"> | number | null
   activo?: Prisma.BoolFilter<"empleados"> | boolean
   createdAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
+  localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }, "id">
 
 export type empleadosOrderByWithAggregationInput = {
@@ -292,6 +343,10 @@ export type empleadosOrderByWithAggregationInput = {
   puesto?: Prisma.SortOrder
   salario?: Prisma.SortOrder
   fecha_ingreso?: Prisma.SortOrder
+  fecha_nacimiento?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  tipo_contrato?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -312,6 +367,10 @@ export type empleadosScalarWhereWithAggregatesInput = {
   puesto?: Prisma.StringWithAggregatesFilter<"empleados"> | string
   salario?: Prisma.DecimalWithAggregatesFilter<"empleados"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeWithAggregatesFilter<"empleados"> | Date | string
+  fecha_nacimiento?: Prisma.DateTimeWithAggregatesFilter<"empleados"> | Date | string
+  edad?: Prisma.IntWithAggregatesFilter<"empleados"> | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoWithAggregatesFilter<"empleados"> | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.IntNullableWithAggregatesFilter<"empleados"> | number | null
   activo?: Prisma.BoolWithAggregatesFilter<"empleados"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"empleados"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"empleados"> | Date | string
@@ -323,10 +382,14 @@ export type empleadosCreateInput = {
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
 }
 
 export type empleadosUncheckedCreateInput = {
@@ -336,6 +399,10 @@ export type empleadosUncheckedCreateInput = {
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -348,10 +415,14 @@ export type empleadosUpdateInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
 }
 
 export type empleadosUncheckedUpdateInput = {
@@ -361,6 +432,10 @@ export type empleadosUncheckedUpdateInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,6 +449,10 @@ export type empleadosCreateManyInput = {
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -385,6 +464,9 @@ export type empleadosUpdateManyMutationInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -397,9 +479,23 @@ export type empleadosUncheckedUpdateManyInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EmpleadosListRelationFilter = {
+  every?: Prisma.empleadosWhereInput
+  some?: Prisma.empleadosWhereInput
+  none?: Prisma.empleadosWhereInput
+}
+
+export type empleadosOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type empleadosOrderByRelevanceInput = {
@@ -415,6 +511,10 @@ export type empleadosCountOrderByAggregateInput = {
   puesto?: Prisma.SortOrder
   salario?: Prisma.SortOrder
   fecha_ingreso?: Prisma.SortOrder
+  fecha_nacimiento?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  tipo_contrato?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -423,6 +523,8 @@ export type empleadosCountOrderByAggregateInput = {
 export type empleadosAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   salario?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
 }
 
 export type empleadosMaxOrderByAggregateInput = {
@@ -432,6 +534,10 @@ export type empleadosMaxOrderByAggregateInput = {
   puesto?: Prisma.SortOrder
   salario?: Prisma.SortOrder
   fecha_ingreso?: Prisma.SortOrder
+  fecha_nacimiento?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  tipo_contrato?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -444,6 +550,10 @@ export type empleadosMinOrderByAggregateInput = {
   puesto?: Prisma.SortOrder
   salario?: Prisma.SortOrder
   fecha_ingreso?: Prisma.SortOrder
+  fecha_nacimiento?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  tipo_contrato?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -452,11 +562,59 @@ export type empleadosMinOrderByAggregateInput = {
 export type empleadosSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   salario?: Prisma.SortOrder
+  edad?: Prisma.SortOrder
+  id_localidad?: Prisma.SortOrder
 }
 
 export type EmpleadosScalarRelationFilter = {
   is?: Prisma.empleadosWhereInput
   isNot?: Prisma.empleadosWhereInput
+}
+
+export type empleadosCreateNestedManyWithoutLocalidadInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput> | Prisma.empleadosCreateWithoutLocalidadInput[] | Prisma.empleadosUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutLocalidadInput | Prisma.empleadosCreateOrConnectWithoutLocalidadInput[]
+  createMany?: Prisma.empleadosCreateManyLocalidadInputEnvelope
+  connect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+}
+
+export type empleadosUncheckedCreateNestedManyWithoutLocalidadInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput> | Prisma.empleadosCreateWithoutLocalidadInput[] | Prisma.empleadosUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutLocalidadInput | Prisma.empleadosCreateOrConnectWithoutLocalidadInput[]
+  createMany?: Prisma.empleadosCreateManyLocalidadInputEnvelope
+  connect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+}
+
+export type empleadosUpdateManyWithoutLocalidadNestedInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput> | Prisma.empleadosCreateWithoutLocalidadInput[] | Prisma.empleadosUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutLocalidadInput | Prisma.empleadosCreateOrConnectWithoutLocalidadInput[]
+  upsert?: Prisma.empleadosUpsertWithWhereUniqueWithoutLocalidadInput | Prisma.empleadosUpsertWithWhereUniqueWithoutLocalidadInput[]
+  createMany?: Prisma.empleadosCreateManyLocalidadInputEnvelope
+  set?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  disconnect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  delete?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  connect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  update?: Prisma.empleadosUpdateWithWhereUniqueWithoutLocalidadInput | Prisma.empleadosUpdateWithWhereUniqueWithoutLocalidadInput[]
+  updateMany?: Prisma.empleadosUpdateManyWithWhereWithoutLocalidadInput | Prisma.empleadosUpdateManyWithWhereWithoutLocalidadInput[]
+  deleteMany?: Prisma.empleadosScalarWhereInput | Prisma.empleadosScalarWhereInput[]
+}
+
+export type empleadosUncheckedUpdateManyWithoutLocalidadNestedInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput> | Prisma.empleadosCreateWithoutLocalidadInput[] | Prisma.empleadosUncheckedCreateWithoutLocalidadInput[]
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutLocalidadInput | Prisma.empleadosCreateOrConnectWithoutLocalidadInput[]
+  upsert?: Prisma.empleadosUpsertWithWhereUniqueWithoutLocalidadInput | Prisma.empleadosUpsertWithWhereUniqueWithoutLocalidadInput[]
+  createMany?: Prisma.empleadosCreateManyLocalidadInputEnvelope
+  set?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  disconnect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  delete?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  connect?: Prisma.empleadosWhereUniqueInput | Prisma.empleadosWhereUniqueInput[]
+  update?: Prisma.empleadosUpdateWithWhereUniqueWithoutLocalidadInput | Prisma.empleadosUpdateWithWhereUniqueWithoutLocalidadInput[]
+  updateMany?: Prisma.empleadosUpdateManyWithWhereWithoutLocalidadInput | Prisma.empleadosUpdateManyWithWhereWithoutLocalidadInput[]
+  deleteMany?: Prisma.empleadosScalarWhereInput | Prisma.empleadosScalarWhereInput[]
+}
+
+export type Enumtipo_contrato_empleadoFieldUpdateOperationsInput = {
+  set?: $Enums.tipo_contrato_empleado
 }
 
 export type empleadosCreateNestedOneWithoutPedidosInput = {
@@ -473,15 +631,95 @@ export type empleadosUpdateOneRequiredWithoutPedidosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.empleadosUpdateToOneWithWhereWithoutPedidosInput, Prisma.empleadosUpdateWithoutPedidosInput>, Prisma.empleadosUncheckedUpdateWithoutPedidosInput>
 }
 
+export type empleadosCreateWithoutLocalidadInput = {
+  nombre: string
+  apellido: string
+  puesto: string
+  salario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+}
+
+export type empleadosUncheckedCreateWithoutLocalidadInput = {
+  id?: number
+  nombre: string
+  apellido: string
+  puesto: string
+  salario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+}
+
+export type empleadosCreateOrConnectWithoutLocalidadInput = {
+  where: Prisma.empleadosWhereUniqueInput
+  create: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput>
+}
+
+export type empleadosCreateManyLocalidadInputEnvelope = {
+  data: Prisma.empleadosCreateManyLocalidadInput | Prisma.empleadosCreateManyLocalidadInput[]
+  skipDuplicates?: boolean
+}
+
+export type empleadosUpsertWithWhereUniqueWithoutLocalidadInput = {
+  where: Prisma.empleadosWhereUniqueInput
+  update: Prisma.XOR<Prisma.empleadosUpdateWithoutLocalidadInput, Prisma.empleadosUncheckedUpdateWithoutLocalidadInput>
+  create: Prisma.XOR<Prisma.empleadosCreateWithoutLocalidadInput, Prisma.empleadosUncheckedCreateWithoutLocalidadInput>
+}
+
+export type empleadosUpdateWithWhereUniqueWithoutLocalidadInput = {
+  where: Prisma.empleadosWhereUniqueInput
+  data: Prisma.XOR<Prisma.empleadosUpdateWithoutLocalidadInput, Prisma.empleadosUncheckedUpdateWithoutLocalidadInput>
+}
+
+export type empleadosUpdateManyWithWhereWithoutLocalidadInput = {
+  where: Prisma.empleadosScalarWhereInput
+  data: Prisma.XOR<Prisma.empleadosUpdateManyMutationInput, Prisma.empleadosUncheckedUpdateManyWithoutLocalidadInput>
+}
+
+export type empleadosScalarWhereInput = {
+  AND?: Prisma.empleadosScalarWhereInput | Prisma.empleadosScalarWhereInput[]
+  OR?: Prisma.empleadosScalarWhereInput[]
+  NOT?: Prisma.empleadosScalarWhereInput | Prisma.empleadosScalarWhereInput[]
+  id?: Prisma.IntFilter<"empleados"> | number
+  nombre?: Prisma.StringFilter<"empleados"> | string
+  apellido?: Prisma.StringFilter<"empleados"> | string
+  puesto?: Prisma.StringFilter<"empleados"> | string
+  salario?: Prisma.DecimalFilter<"empleados"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  edad?: Prisma.IntFilter<"empleados"> | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFilter<"empleados"> | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.IntNullableFilter<"empleados"> | number | null
+  activo?: Prisma.BoolFilter<"empleados"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
+}
+
 export type empleadosCreateWithoutPedidosInput = {
   nombre: string
   apellido: string
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
 }
 
 export type empleadosUncheckedCreateWithoutPedidosInput = {
@@ -491,6 +729,10 @@ export type empleadosUncheckedCreateWithoutPedidosInput = {
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  id_localidad?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -518,9 +760,13 @@ export type empleadosUpdateWithoutPedidosInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
 }
 
 export type empleadosUncheckedUpdateWithoutPedidosInput = {
@@ -530,6 +776,71 @@ export type empleadosUncheckedUpdateWithoutPedidosInput = {
   puesto?: Prisma.StringFieldUpdateOperationsInput | string
   salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type empleadosCreateManyLocalidadInput = {
+  id?: number
+  nombre: string
+  apellido: string
+  puesto: string
+  salario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso: Date | string
+  fecha_nacimiento: Date | string
+  edad: number
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type empleadosUpdateWithoutLocalidadInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  puesto?: Prisma.StringFieldUpdateOperationsInput | string
+  salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+}
+
+export type empleadosUncheckedUpdateWithoutLocalidadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  puesto?: Prisma.StringFieldUpdateOperationsInput | string
+  salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+}
+
+export type empleadosUncheckedUpdateManyWithoutLocalidadInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  puesto?: Prisma.StringFieldUpdateOperationsInput | string
+  salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  edad?: Prisma.IntFieldUpdateOperationsInput | number
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -573,10 +884,15 @@ export type empleadosSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   puesto?: boolean
   salario?: boolean
   fecha_ingreso?: boolean
+  fecha_nacimiento?: boolean
+  edad?: boolean
+  tipo_contrato?: boolean
+  id_localidad?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pedidos?: boolean | Prisma.empleados$pedidosArgs<ExtArgs>
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.EmpleadosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["empleados"]>
 
@@ -589,14 +905,19 @@ export type empleadosSelectScalar = {
   puesto?: boolean
   salario?: boolean
   fecha_ingreso?: boolean
+  fecha_nacimiento?: boolean
+  edad?: boolean
+  tipo_contrato?: boolean
+  id_localidad?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type empleadosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "apellido" | "puesto" | "salario" | "fecha_ingreso" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["empleados"]>
+export type empleadosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "apellido" | "puesto" | "salario" | "fecha_ingreso" | "fecha_nacimiento" | "edad" | "tipo_contrato" | "id_localidad" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["empleados"]>
 export type empleadosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.empleados$pedidosArgs<ExtArgs>
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.EmpleadosCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -604,6 +925,7 @@ export type $empleadosPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "empleados"
   objects: {
     pedidos: Prisma.$pedidosPayload<ExtArgs>[]
+    localidad: Prisma.$localidadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -612,6 +934,10 @@ export type $empleadosPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     puesto: string
     salario: runtime.Decimal
     fecha_ingreso: Date
+    fecha_nacimiento: Date
+    edad: number
+    tipo_contrato: $Enums.tipo_contrato_empleado
+    id_localidad: number | null
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -956,6 +1282,7 @@ readonly fields: empleadosFieldRefs;
 export interface Prisma__empleadosClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pedidos<T extends Prisma.empleados$pedidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$pedidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  localidad<T extends Prisma.empleados$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -991,6 +1318,10 @@ export interface empleadosFieldRefs {
   readonly puesto: Prisma.FieldRef<"empleados", 'String'>
   readonly salario: Prisma.FieldRef<"empleados", 'Decimal'>
   readonly fecha_ingreso: Prisma.FieldRef<"empleados", 'DateTime'>
+  readonly fecha_nacimiento: Prisma.FieldRef<"empleados", 'DateTime'>
+  readonly edad: Prisma.FieldRef<"empleados", 'Int'>
+  readonly tipo_contrato: Prisma.FieldRef<"empleados", 'tipo_contrato_empleado'>
+  readonly id_localidad: Prisma.FieldRef<"empleados", 'Int'>
   readonly activo: Prisma.FieldRef<"empleados", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"empleados", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"empleados", 'DateTime'>
@@ -1363,6 +1694,25 @@ export type empleados$pedidosArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PedidosScalarFieldEnum | Prisma.PedidosScalarFieldEnum[]
+}
+
+/**
+ * empleados.localidad
+ */
+export type empleados$localidadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the localidad
+   */
+  select?: Prisma.localidadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the localidad
+   */
+  omit?: Prisma.localidadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.localidadInclude<ExtArgs> | null
+  where?: Prisma.localidadWhereInput
 }
 
 /**

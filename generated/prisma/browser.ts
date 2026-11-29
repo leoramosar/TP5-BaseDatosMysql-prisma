@@ -18,6 +18,16 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
+ * Model pais
+ * 
+ */
+export type pais = Prisma.paisModel
+/**
+ * Model localidad
+ * 
+ */
+export type localidad = Prisma.localidadModel
+/**
  * Model categorias
  * 
  */

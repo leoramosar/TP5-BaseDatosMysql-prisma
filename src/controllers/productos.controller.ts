@@ -17,18 +17,14 @@ export const getOne = async (req: Request, res: Response, next: NextFunction) =>
 };
 
 export const create = async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const data = await model.create(req.body);
-    res.status(201).json(data);
-  } catch (err) { next(err); }
+  try { res.status(201).json(await model.create(req.body)); } catch (err) { next(err); }
 };
 
 export const update = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const ex = await model.findById(Number(req.params.id));
     if (!ex) return res.status(404).json({ error: "Producto no encontrado" });
-    const data = await model.update(Number(req.params.id), req.body);
-    res.json(data);
+    res.json(await model.update(Number(req.params.id), req.body));
   } catch (err) { next(err); }
 };
 

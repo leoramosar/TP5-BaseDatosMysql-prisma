@@ -8,6 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/pais.ts'
+export type * from './models/localidad.ts'
 export type * from './models/categorias.ts'
 export type * from './models/clientes.ts'
 export type * from './models/companias_envios.ts'

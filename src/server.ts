@@ -11,11 +11,11 @@ import productosRoutes from './routes/productos.routes.js';
 import clientesRoutes from './routes/clientes.routes.js';
 import empleadosRoutes from './routes/empleados.routes.js';
 import pedidosRoutes from './routes/pedidos.routes.js';
-import facturasRoutes from './routes/facturas.routes.js';
 import companiasRoutes from './routes/companias.routes.js';
 import enviosRoutes from './routes/envios.routes.js';
 import usuariosRoutes from './routes/usuarios.routes.js'
 import { authMiddleware } from './middlewares/auth.middleware.js';
+import cors from 'cors';
 
 dotenv.config();
 
@@ -26,6 +26,7 @@ const swaggerDocument = JSON.parse(
 );
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // documentacion swagger

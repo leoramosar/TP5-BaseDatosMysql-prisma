@@ -1,10 +1,20 @@
 import { Router } from 'express';
-import usuariosController from '../controllers/usuarios.controller.js'; // Sin el *, porque es export default
+import { body } from 'express-validator';
+import usuariosController from '../controllers/usuarios.controller.js';
+import { validate } from '../middlewares/validate.js';
 
 const router = Router();
 
-// Rutas de autenticación
-router.post("/register", usuariosController.register);
+router.post(
+  "/register",
+  validate([
+    body('nombre').notEmpty().withMessage('nombre, email y password son obligatorios'),
+    body('email').notEmpty().withMessage('nombre, email y password son obligatorios'),
+    body('password').notEmpty().withMessage('nombre, email y password son obligatorios')
+  ]),
+  usuariosController.register
+);
+
 router.post("/login", usuariosController.login);
 
 export default router;

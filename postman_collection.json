@@ -4,85 +4,82 @@
     "description": "Colección de pruebas para la API REST de la distribuidora",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
   "item": [
     {
-      "name": "Proveedores",
+      "name": "Usuarios",
       "item": [
         {
-          "name": "Listar",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/proveedores",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["proveedores"]
-            }
-          }
-        },
-        {
-          "name": "Obtener por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/proveedores/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["proveedores", "1"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
+          "name": "Registrar",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"PepsiCo\",\"cuit\":\"30-99999999-9\",\"telefono\":\"1145559999\",\"email\":\"info@pepsi.com\",\"direccion\":\"Av. Siempreviva 742\"}"
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"email\": \"test@test.com\",\n  \"password\": \"password123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/proveedores",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["proveedores"]
+              "raw": "{{baseUrl}}/usuarios/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "register"]
             }
           }
         },
         {
-          "name": "Actualizar",
+          "name": "Registrar - Sin email (400)",
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Coca-Cola FEMSA\",\"cuit\":\"30-12345678-1\",\"telefono\":\"1145550000\",\"email\":\"nuevo@coca.com\",\"direccion\":\"Av. Rivadavia 1500\"}"
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"password\": \"password123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/proveedores/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["proveedores", "1"]
+              "raw": "{{baseUrl}}/usuarios/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "register"]
             }
           }
         },
         {
-          "name": "Eliminar",
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const response = pm.response.json();",
+                  "  pm.collectionVariables.set('token', response.token);",
+                  "  console.log('Token guardado:', response.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
-            "method": "DELETE",
-            "header": [],
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"emmanuel@test.com\",\n  \"password\": \"password123\"\n}"
+            },
             "url": {
-              "raw": "http://localhost:3000/proveedores/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["proveedores", "3"]
+              "raw": "{{baseUrl}}/usuarios/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "login"]
             }
           }
         }
@@ -95,12 +92,10 @@
           "name": "Listar",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/categorias",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/categorias",
+              "host": ["{{baseUrl}}"],
               "path": ["categorias"]
             }
           }
@@ -109,16 +104,36 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Lácteos\",\"descripcion\":\"Leches, yogures y quesos\"}"
+              "raw": "{\n  \"nombre\": \"Lácteos\",\n  \"descripcion\": \"Leches, yogures y quesos\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/categorias",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/categorias",
+              "host": ["{{baseUrl}}"],
+              "path": ["categorias"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Sin nombre (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Sin nombre\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categorias",
+              "host": ["{{baseUrl}}"],
               "path": ["categorias"]
             }
           }
@@ -127,16 +142,17 @@
           "name": "Actualizar",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Bebidas sin alcohol\",\"descripcion\":\"Gaseosas, aguas y jugos\"}"
+              "raw": "{\n  \"nombre\": \"Bebidas sin alcohol\",\n  \"descripcion\": \"Gaseosas, aguas y jugos\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/categorias/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/categorias/1",
+              "host": ["{{baseUrl}}"],
               "path": ["categorias", "1"]
             }
           }
@@ -145,13 +161,97 @@
           "name": "Eliminar",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/categorias/4",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/categorias/4",
+              "host": ["{{baseUrl}}"],
               "path": ["categorias", "4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Proveedores",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": ["{{baseUrl}}"],
+              "path": ["proveedores"]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"PepsiCo\",\n  \"cuit\": \"30-99999999-9\",\n  \"telefono\": \"1145559999\",\n  \"email\": \"info@pepsi.com\",\n  \"direccion\": \"Av. Siempreviva 742\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": ["{{baseUrl}}"],
+              "path": ["proveedores"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Sin CUIT (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"PepsiCo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/proveedores",
+              "host": ["{{baseUrl}}"],
+              "path": ["proveedores"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Coca-Cola FEMSA\",\n  \"cuit\": \"30-12345678-1\",\n  \"telefono\": \"1145550000\",\n  \"email\": \"nuevo@coca.com\",\n  \"direccion\": \"Av. Rivadavia 1500\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["proveedores", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/proveedores/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["proveedores", "3"]
             }
           }
         }
@@ -164,12 +264,10 @@
           "name": "Listar con JOIN",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/productos",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
               "path": ["productos"]
             }
           }
@@ -178,14 +276,12 @@
           "name": "Filtrar por categoría",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/productos?categorias=Bebidas",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos?categoria=Bebidas",
+              "host": ["{{baseUrl}}"],
               "path": ["productos"],
-              "query": [{ "key": "categorias", "value": "Bebidas" }]
+              "query": [{ "key": "categoria", "value": "Bebidas" }]
             }
           }
         },
@@ -193,12 +289,10 @@
           "name": "Filtrar por precio máximo",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/productos?precio_max=2000",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos?precio_max=2000",
+              "host": ["{{baseUrl}}"],
               "path": ["productos"],
               "query": [{ "key": "precio_max", "value": "2000" }]
             }
@@ -208,12 +302,10 @@
           "name": "Stock por categoría",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/productos/stock-por-categoria",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos/stock-por-categoria",
+              "host": ["{{baseUrl}}"],
               "path": ["productos", "stock-por-categoria"]
             }
           }
@@ -222,16 +314,55 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Pepsi 2.25L\",\"precio\":3200,\"stock\":80,\"id_categoria\":1,\"id_proveedor\":1}"
+              "raw": "{\n  \"nombre\": \"Pepsi 2.25L\",\n  \"precio\": 3200,\n  \"stock\": 80,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/productos",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Precio negativo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Test Negativo\",\n  \"precio\": -100,\n  \"stock\": 10,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Stock negativo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Test Stock\",\n  \"precio\": 1000,\n  \"stock\": -5,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
               "path": ["productos"]
             }
           }
@@ -240,16 +371,17 @@
           "name": "Actualizar",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Coca-Cola 2.25L\",\"precio\":3800,\"stock\":120,\"id_categoria\":1,\"id_proveedor\":1}"
+              "raw": "{\n  \"nombre\": \"Coca-Cola 2.25L\",\n  \"precio\": 3800,\n  \"stock\": 120,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/productos/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos/1",
+              "host": ["{{baseUrl}}"],
               "path": ["productos", "1"]
             }
           }
@@ -258,12 +390,10 @@
           "name": "Eliminar",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/productos/6",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/productos/6",
+              "host": ["{{baseUrl}}"],
               "path": ["productos", "6"]
             }
           }
@@ -277,27 +407,11 @@
           "name": "Listar",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/clientes",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/clientes",
+              "host": ["{{baseUrl}}"],
               "path": ["clientes"]
-            }
-          }
-        },
-        {
-          "name": "Obtener por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/clientes/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["clientes", "1"]
             }
           }
         },
@@ -305,12 +419,10 @@
           "name": "Total por cliente",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/clientes/total-por-cliente",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/clientes/total-por-cliente",
+              "host": ["{{baseUrl}}"],
               "path": ["clientes", "total-por-cliente"]
             }
           }
@@ -319,49 +431,37 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Kiosco Central\",\"cuit\":\"20-33333333-3\",\"telefono\":\"1144443333\",\"email\":\"kiosco@mail.com\",\"direccion\":\"Av. Callao 800\"}"
+              "raw": "{\n  \"nombre\": \"Kiosco Central\",\n  \"cuit\": \"20-33333333-3\",\n  \"telefono\": \"1144443333\",\n  \"email\": \"kiosco@mail.com\",\n  \"direccion\": \"Av. Callao 800\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/clientes",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/clientes",
+              "host": ["{{baseUrl}}"],
               "path": ["clientes"]
             }
           }
         },
         {
-          "name": "Actualizar",
+          "name": "Crear - Sin nombre (400)",
           "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Supermercado El Sol S.A.\",\"cuit\":\"20-11111111-1\",\"telefono\":\"1144441100\",\"email\":\"compras@elsol.com\",\"direccion\":\"Av. Corrientes 600\"}"
+              "raw": "{\n  \"cuit\": \"20-99999999-9\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/clientes/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["clientes", "1"]
-            }
-          }
-        },
-        {
-          "name": "Eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/clientes/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["clientes", "3"]
+              "raw": "{{baseUrl}}/clientes",
+              "host": ["{{baseUrl}}"],
+              "path": ["clientes"]
             }
           }
         }
@@ -374,27 +474,11 @@
           "name": "Listar",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/empleados",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
               "path": ["empleados"]
-            }
-          }
-        },
-        {
-          "name": "Obtener por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/empleados/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["empleados", "1"]
             }
           }
         },
@@ -402,12 +486,10 @@
           "name": "Salarios por puesto",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/empleados/salarios-por-puesto",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/empleados/salarios-por-puesto",
+              "host": ["{{baseUrl}}"],
               "path": ["empleados", "salarios-por-puesto"]
             }
           }
@@ -416,194 +498,56 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Carlos\",\"apellido\":\"López\",\"puesto\":\"Repartidor\",\"salario\":780000,\"fecha_ingreso\":\"2024-01-15T00:00:00.000Z\"}"
+              "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellido\": \"López\",\n  \"puesto\": \"Repartidor\",\n  \"salario\": 780000,\n  \"fecha_ingreso\": \"2025-01-15\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/empleados",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
               "path": ["empleados"]
             }
           }
         },
         {
-          "name": "Actualizar",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\"nombre\":\"Juan\",\"apellido\":\"Pérez\",\"puesto\":\"Vendedor Senior\",\"salario\":950000,\"fecha_ingreso\":\"2023-03-01T00:00:00.000Z\"}"
-            },
-            "url": {
-              "raw": "http://localhost:3000/empleados/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["empleados", "1"]
-            }
-          }
-        },
-        {
-          "name": "Eliminar (baja lógica)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/empleados/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["empleados", "3"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Pedidos",
-      "item": [
-        {
-          "name": "Listar con JOIN",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos"]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por estado",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos?estado=pendiente",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos"],
-              "query": [{ "key": "estado", "value": "pendiente" }]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por cliente",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos?id_cliente=1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos"],
-              "query": [{ "key": "id_cliente", "value": "1" }]
-            }
-          }
-        },
-        {
-          "name": "Obtener con detalle",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos", "1"]
-            }
-          }
-        },
-        {
-          "name": "Total por mes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos/total-por-mes",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos", "total-por-mes"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
+          "name": "Crear - Salario negativo (400)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"fecha\":\"2025-06-10\",\"id_cliente\":1,\"id_empleado\":1,\"estado\":\"pendiente\"}"
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"apellido\": \"Test\",\n  \"puesto\": \"Test\",\n  \"salario\": -1000,\n  \"fecha_ingreso\": \"2025-01-01\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/pedidos",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos"]
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
+              "path": ["empleados"]
             }
           }
         },
         {
-          "name": "Agregar detalle",
+          "name": "Crear - Fecha inválida (400)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"id_producto\":2,\"cantidad\":5,\"precio_unitario\":1200}"
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"apellido\": \"Test\",\n  \"puesto\": \"Test\",\n  \"salario\": 1000,\n  \"fecha_ingreso\": \"no-es-fecha\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/pedidos/1/detalle",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos", "1", "detalle"]
-            }
-          }
-        },
-        {
-          "name": "Actualizar",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\"fecha\":\"2025-06-05\",\"id_cliente\":2,\"id_empleado\":2,\"estado\":\"confirmado\"}"
-            },
-            "url": {
-              "raw": "http://localhost:3000/pedidos/2",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos", "2"]
-            }
-          }
-        },
-        {
-          "name": "Eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/pedidos/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["pedidos", "3"]
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
+              "path": ["empleados"]
             }
           }
         }
@@ -616,27 +560,11 @@
           "name": "Listar",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/companias",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/companias",
+              "host": ["{{baseUrl}}"],
               "path": ["companias"]
-            }
-          }
-        },
-        {
-          "name": "Obtener por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/companias/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["companias", "1"]
             }
           }
         },
@@ -644,12 +572,10 @@
           "name": "Envíos por compañía",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/companias/envios-por-compania",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/companias/envios-por-compania",
+              "host": ["{{baseUrl}}"],
               "path": ["companias", "envios-por-compania"]
             }
           }
@@ -658,49 +584,211 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"OCA\",\"telefono\":\"0800-999-9999\",\"costo_base\":3000}"
+              "raw": "{\n  \"nombre\": \"OCA\",\n  \"telefono\": \"0800-999-9999\",\n  \"costo_base\": 3000\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/companias",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/companias",
+              "host": ["{{baseUrl}}"],
               "path": ["companias"]
             }
           }
         },
         {
-          "name": "Actualizar",
+          "name": "Crear - Costo negativo (400)",
           "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Andreani S.A.\",\"telefono\":\"0800-333-3333\",\"costo_base\":2700}"
+              "raw": "{\n  \"nombre\": \"Test\",\n  \"telefono\": \"123\",\n  \"costo_base\": -500\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/companias/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["companias", "1"]
+              "raw": "{{baseUrl}}/companias",
+              "host": ["{{baseUrl}}"],
+              "path": ["companias"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Listar con JOIN",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"]
             }
           }
         },
         {
-          "name": "Eliminar",
+          "name": "Filtrar por estado (válido)",
           "request": {
-            "method": "DELETE",
-            "header": [],
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/companias/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["companias", "3"]
+              "raw": "{{baseUrl}}/pedidos?estado=pendiente",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"],
+              "query": [{ "key": "estado", "value": "pendiente" }]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por estado (inválido, 400)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos?estado=entregado",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"],
+              "query": [{ "key": "estado", "value": "entregado" }]
+            }
+          }
+        },
+        {
+          "name": "Obtener con detalle",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Total por mes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos/total-por-mes",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos", "total-por-mes"]
+            }
+          }
+        },
+        {
+          "name": "IVA por mes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/pedidos/iva-por-mes",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos", "iva-por-mes"]
+            }
+          }
+        },
+        {
+          "name": "Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2025-09-01\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1,\n  \"estado\": \"pendiente\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Estado inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2025-09-01\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1,\n  \"estado\": \"entregado\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Crear - Fecha inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"no-es-fecha\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos"]
+            }
+          }
+        },
+        {
+          "name": "Agregar detalle",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_producto\": 2,\n  \"cantidad\": 5,\n  \"precio_unitario\": 1200\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos/1/detalle",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos", "1", "detalle"]
+            }
+          }
+        },
+        {
+          "name": "Agregar detalle - Sin id_producto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 5,\n  \"precio_unitario\": 1200\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pedidos/1/detalle",
+              "host": ["{{baseUrl}}"],
+              "path": ["pedidos", "1", "detalle"]
             }
           }
         }
@@ -713,27 +801,11 @@
           "name": "Listar con JOIN",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": {
-              "raw": "http://localhost:3000/envios",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/envios",
+              "host": ["{{baseUrl}}"],
               "path": ["envios"]
-            }
-          }
-        },
-        {
-          "name": "Obtener por ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/envios/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["envios", "1"]
             }
           }
         },
@@ -741,104 +813,75 @@
           "name": "Crear",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"id_pedido\":2,\"id_compania\":1,\"direccion\":\"Calle Falsa 123\",\"fecha_envio\":\"2025-06-07\",\"estado\":\"preparando\"}"
+              "raw": "{\n  \"id_pedido\": 4,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 123\",\n  \"fecha_envio\": \"2025-08-01\",\n  \"estado\": \"preparando\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/envios",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
+              "raw": "{{baseUrl}}/envios",
+              "host": ["{{baseUrl}}"],
               "path": ["envios"]
             }
           }
         },
         {
-          "name": "Actualizar",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\"id_pedido\":1,\"id_compania\":1,\"direccion\":\"Av. Corrientes 500\",\"fecha_envio\":\"2025-06-02\",\"estado\":\"entregado\"}"
-            },
-            "url": {
-              "raw": "http://localhost:3000/envios/1",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["envios", "1"]
-            }
-          }
-        },
-        {
-          "name": "Eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/envios/3",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["envios", "3"]
-            }
-          }
-        },
-        {
-          "name": "No existente (404)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:3000/envios/999",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["envios", "999"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Usuarios",
-      "item": [
-        {
-          "name": "Registrar",
+          "name": "Crear - Estado inválido (400)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Emmanuel\",\n  \"email\": \"emmanuel@test.com\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 456\",\n  \"estado\": \"volando\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/usuarios/register",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["usuarios", "register"]
+              "raw": "{{baseUrl}}/envios",
+              "host": ["{{baseUrl}}"],
+              "path": ["envios"]
             }
           }
         },
         {
-          "name": "Login",
+          "name": "Crear - Fecha inválida (400)",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"emmanuel@test.com\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 456\",\n  \"fecha_envio\": \"no-es-fecha\",\n  \"estado\": \"preparando\"\n}"
             },
             "url": {
-              "raw": "http://localhost:3000/usuarios/login",
-              "protocol": "http",
-              "host": ["localhost"],
-              "port": "3000",
-              "path": ["usuarios", "login"]
+              "raw": "{{baseUrl}}/envios",
+              "host": ["{{baseUrl}}"],
+              "path": ["envios"]
+            }
+          }
+        },
+        {
+          "name": "Crear - en_camino (válido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 2,\n  \"direccion\": \"Calle Test 456\",\n  \"fecha_envio\": \"2025-08-02\",\n  \"estado\": \"en_camino\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/envios",
+              "host": ["{{baseUrl}}"],
+              "path": ["envios"]
             }
           }
         }

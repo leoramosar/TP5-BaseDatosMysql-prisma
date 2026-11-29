@@ -1,6 +1,6 @@
 import { prisma } from "../config/prisma.js";
 import type { Request, Response } from 'express';
-import * as bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 import { generartoken } from '../helpers/autenticacion.js'
 
 class UsersController {
@@ -18,7 +18,7 @@ class UsersController {
 
       if (existeUsuario) {
         return res.status(400).json({
-          error: "El email ya se encuentr registrado"
+          error: "El email ya se encuentra registrado"
         });
       }
 
@@ -31,11 +31,7 @@ class UsersController {
           password: passwordHash,
           rol: 'USER'
         },
-        omit: {
-          password
-        }
       });
-
 
       return res.status(201).json({
         mensaje: "Usuario creado correctamente",
@@ -57,8 +53,14 @@ class UsersController {
       const { email, password } = req.body;
 
       const usuario = await prisma.user.findUnique({
-        where: {
-          email
+        where: { email },
+        select: {
+          id: true,
+          nombre: true,
+          email: true,
+          password: true,
+          rol: true,
+          activo: true
         }
       });
 

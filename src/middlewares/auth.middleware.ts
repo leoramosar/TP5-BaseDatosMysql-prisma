@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import * as jsonwebtoken from 'jsonwebtoken';
+import jsonwebtoken from "jsonwebtoken";
 import "dotenv/config";
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {

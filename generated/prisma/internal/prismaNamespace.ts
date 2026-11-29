@@ -397,6 +397,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
+  pais: 'pais',
+  localidad: 'localidad',
   categorias: 'categorias',
   clientes: 'clientes',
   companias_envios: 'companias_envios',
@@ -422,10 +424,142 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "envios" | "pedidos" | "productos" | "proveedores" | "user"
+    modelProps: "pais" | "localidad" | "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "envios" | "pedidos" | "productos" | "proveedores" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
+    pais: {
+      payload: Prisma.$paisPayload<ExtArgs>
+      fields: Prisma.paisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.paisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.paisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        findFirst: {
+          args: Prisma.paisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.paisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        findMany: {
+          args: Prisma.paisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>[]
+        }
+        create: {
+          args: Prisma.paisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        createMany: {
+          args: Prisma.paisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.paisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        update: {
+          args: Prisma.paisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        deleteMany: {
+          args: Prisma.paisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.paisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.paisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$paisPayload>
+        }
+        aggregate: {
+          args: Prisma.PaisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePais>
+        }
+        groupBy: {
+          args: Prisma.paisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.paisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaisCountAggregateOutputType> | number
+        }
+      }
+    }
+    localidad: {
+      payload: Prisma.$localidadPayload<ExtArgs>
+      fields: Prisma.localidadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.localidadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.localidadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        findFirst: {
+          args: Prisma.localidadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.localidadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        findMany: {
+          args: Prisma.localidadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>[]
+        }
+        create: {
+          args: Prisma.localidadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        createMany: {
+          args: Prisma.localidadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.localidadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        update: {
+          args: Prisma.localidadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        deleteMany: {
+          args: Prisma.localidadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.localidadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.localidadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$localidadPayload>
+        }
+        aggregate: {
+          args: Prisma.LocalidadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocalidad>
+        }
+        groupBy: {
+          args: Prisma.localidadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalidadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.localidadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalidadCountAggregateOutputType> | number
+        }
+      }
+    }
     categorias: {
       payload: Prisma.$categoriasPayload<ExtArgs>
       fields: Prisma.categoriasFieldRefs
@@ -1125,6 +1259,27 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const PaisScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaisScalarFieldEnum = (typeof PaisScalarFieldEnum)[keyof typeof PaisScalarFieldEnum]
+
+
+export const LocalidadScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  id_pais: 'id_pais',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalidadScalarFieldEnum = (typeof LocalidadScalarFieldEnum)[keyof typeof LocalidadScalarFieldEnum]
+
+
 export const CategoriasScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
@@ -1143,6 +1298,7 @@ export const ClientesScalarFieldEnum = {
   telefono: 'telefono',
   email: 'email',
   direccion: 'direccion',
+  id_localidad: 'id_localidad',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1156,6 +1312,7 @@ export const Companias_enviosScalarFieldEnum = {
   nombre: 'nombre',
   telefono: 'telefono',
   costo_base: 'costo_base',
+  id_localidad: 'id_localidad',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1164,11 +1321,11 @@ export type Companias_enviosScalarFieldEnum = (typeof Companias_enviosScalarFiel
 
 
 export const Detalle_pedidoScalarFieldEnum = {
-  id: 'id',
   id_pedido: 'id_pedido',
   id_producto: 'id_producto',
   cantidad: 'cantidad',
   precio_unitario: 'precio_unitario',
+  numero_serie: 'numero_serie',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1183,6 +1340,10 @@ export const EmpleadosScalarFieldEnum = {
   puesto: 'puesto',
   salario: 'salario',
   fecha_ingreso: 'fecha_ingreso',
+  fecha_nacimiento: 'fecha_nacimiento',
+  edad: 'edad',
+  tipo_contrato: 'tipo_contrato',
+  id_localidad: 'id_localidad',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1196,7 +1357,9 @@ export const EnviosScalarFieldEnum = {
   id_pedido: 'id_pedido',
   id_compania: 'id_compania',
   direccion: 'direccion',
+  id_localidad: 'id_localidad',
   fecha_envio: 'fecha_envio',
+  tipo_envio: 'tipo_envio',
   estado: 'estado',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1230,6 +1393,8 @@ export const ProductosScalarFieldEnum = {
   stock: 'stock',
   id_categoria: 'id_categoria',
   id_proveedor: 'id_proveedor',
+  tiene_serie: 'tiene_serie',
+  fecha_vencimiento: 'fecha_vencimiento',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1245,6 +1410,7 @@ export const ProveedoresScalarFieldEnum = {
   telefono: 'telefono',
   email: 'email',
   direccion: 'direccion',
+  id_localidad: 'id_localidad',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1273,6 +1439,20 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const paisOrderByRelevanceFieldEnum = {
+  nombre: 'nombre'
+} as const
+
+export type paisOrderByRelevanceFieldEnum = (typeof paisOrderByRelevanceFieldEnum)[keyof typeof paisOrderByRelevanceFieldEnum]
+
+
+export const localidadOrderByRelevanceFieldEnum = {
+  nombre: 'nombre'
+} as const
+
+export type localidadOrderByRelevanceFieldEnum = (typeof localidadOrderByRelevanceFieldEnum)[keyof typeof localidadOrderByRelevanceFieldEnum]
 
 
 export const NullsOrder = {
@@ -1308,6 +1488,13 @@ export const companias_enviosOrderByRelevanceFieldEnum = {
 } as const
 
 export type companias_enviosOrderByRelevanceFieldEnum = (typeof companias_enviosOrderByRelevanceFieldEnum)[keyof typeof companias_enviosOrderByRelevanceFieldEnum]
+
+
+export const detalle_pedidoOrderByRelevanceFieldEnum = {
+  numero_serie: 'numero_serie'
+} as const
+
+export type detalle_pedidoOrderByRelevanceFieldEnum = (typeof detalle_pedidoOrderByRelevanceFieldEnum)[keyof typeof detalle_pedidoOrderByRelevanceFieldEnum]
 
 
 export const empleadosOrderByRelevanceFieldEnum = {
@@ -1398,6 +1585,20 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'tipo_contrato_empleado'
+ */
+export type Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_contrato_empleado'>
+    
+
+
+/**
+ * Reference to a field of type 'tipo_envio'
+ */
+export type Enumtipo_envioFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'tipo_envio'>
     
 
 
@@ -1579,6 +1780,8 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
+  pais?: Prisma.paisOmit
+  localidad?: Prisma.localidadOmit
   categorias?: Prisma.categoriasOmit
   clientes?: Prisma.clientesOmit
   companias_envios?: Prisma.companias_enviosOmit

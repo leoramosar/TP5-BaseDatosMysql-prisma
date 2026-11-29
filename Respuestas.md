@@ -29,4 +29,4 @@ Se implementaron dos endpoints que generan informes utilizando consultas SQL pur
 
 GET /pedidos/total-por-mes: Devuelve la cantidad de pedidos agrupados por mes.
 
-GET /facturas/iva-por-mes: Devuelve el total de subtotal, IVA y facturación agrupados por mes.
+GET /pedidos/iva-por-mes: Devuelve el total de subtotal, IVA y facturación agrupados por mes.
