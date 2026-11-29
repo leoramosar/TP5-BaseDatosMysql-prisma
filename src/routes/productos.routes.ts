@@ -5,6 +5,28 @@ import { validate } from '../middlewares/validate.js';
 
 const router = Router();
 
+const reglasCaducidad = body().custom((_, { req }) => {
+  const raw = req.body.caducidad;
+  const caducidad = raw === true || raw === 'true';
+  if (raw === false || raw === 'false') {
+    req.body.caducidad = false;
+    req.body.fecha_vencimiento = null;
+    return true;
+  }
+  if (raw === true || raw === 'true') {
+    req.body.caducidad = true;
+    if (!req.body.fecha_vencimiento) {
+      throw new Error('Si caducidad es si, fecha_vencimiento es obligatoria');
+    }
+    return true;
+  }
+  // si no envían caducidad, se infiere por fecha
+  if (req.body.fecha_vencimiento) {
+    req.body.caducidad = true;
+  }
+  return true;
+});
+
 // Ruta de agregación ANTES de /:id
 router.get("/stock-por-categoria", ctrl.stockCategoria);
 router.get("/", ctrl.getAll);
@@ -16,7 +38,9 @@ router.post(
     body('precio').isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
     body('stock').isInt({ min: 0 }).withMessage('El stock no puede ser negativo'),
     body('tiene_serie').optional().isBoolean().withMessage('tiene_serie debe ser true o false'),
-    body('fecha_vencimiento').optional({ nullable: true }).isISO8601().withMessage('fecha_vencimiento inválida')
+    body('caducidad').optional().isBoolean().withMessage('caducidad debe ser true o false'),
+    body('fecha_vencimiento').optional({ nullable: true, checkFalsy: true }).isISO8601().withMessage('fecha_vencimiento inválida'),
+    reglasCaducidad
   ]),
   ctrl.create
 );
@@ -27,7 +51,9 @@ router.put(
     body('precio').optional().isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
     body('stock').optional().isInt({ min: 0 }).withMessage('El stock no puede ser negativo'),
     body('tiene_serie').optional().isBoolean().withMessage('tiene_serie debe ser true o false'),
-    body('fecha_vencimiento').optional({ nullable: true }).isISO8601().withMessage('fecha_vencimiento inválida')
+    body('caducidad').optional().isBoolean().withMessage('caducidad debe ser true o false'),
+    body('fecha_vencimiento').optional({ nullable: true, checkFalsy: true }).isISO8601().withMessage('fecha_vencimiento inválida'),
+    reglasCaducidad
   ]),
   ctrl.update
 );

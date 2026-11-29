@@ -277,7 +277,6 @@ export type clientesOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
-  _relevance?: Prisma.clientesOrderByRelevanceInput
 }
 
 export type clientesWhereUniqueInput = Prisma.AtLeast<{
@@ -431,12 +430,6 @@ export type ClientesListRelationFilter = {
 
 export type clientesOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type clientesOrderByRelevanceInput = {
-  fields: Prisma.clientesOrderByRelevanceFieldEnum | Prisma.clientesOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type clientesCountOrderByAggregateInput = {
@@ -790,7 +783,33 @@ export type clientesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.ClientesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clientes"]>
 
+export type clientesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  cuit?: boolean
+  telefono?: boolean
+  email?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["clientes"]>
 
+export type clientesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  cuit?: boolean
+  telefono?: boolean
+  email?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["clientes"]>
 
 export type clientesSelectScalar = {
   id?: boolean
@@ -810,6 +829,12 @@ export type clientesInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   pedidos?: boolean | Prisma.clientes$pedidosArgs<ExtArgs>
   localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ClientesCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type clientesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
+}
+export type clientesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
 }
 
 export type $clientesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -947,6 +972,30 @@ export interface clientesDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends clientesCreateManyArgs>(args?: Prisma.SelectSubset<T, clientesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Clientes and returns the data saved in the database.
+   * @param {clientesCreateManyAndReturnArgs} args - Arguments to create many Clientes.
+   * @example
+   * // Create many Clientes
+   * const clientes = await prisma.clientes.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Clientes and only return the `id`
+   * const clientesWithIdOnly = await prisma.clientes.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends clientesCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, clientesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$clientesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Clientes.
    * @param {clientesDeleteArgs} args - Arguments to delete one Clientes.
    * @example
@@ -1009,6 +1058,36 @@ export interface clientesDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends clientesUpdateManyArgs>(args: Prisma.SelectSubset<T, clientesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Clientes and returns the data updated in the database.
+   * @param {clientesUpdateManyAndReturnArgs} args - Arguments to update many Clientes.
+   * @example
+   * // Update many Clientes
+   * const clientes = await prisma.clientes.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Clientes and only return the `id`
+   * const clientesWithIdOnly = await prisma.clientes.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends clientesUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, clientesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$clientesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Clientes.
@@ -1448,6 +1527,29 @@ export type clientesCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * clientes createManyAndReturn
+ */
+export type clientesCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the clientes
+   */
+  select?: Prisma.clientesSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the clientes
+   */
+  omit?: Prisma.clientesOmit<ExtArgs> | null
+  /**
+   * The data used to create many clientes.
+   */
+  data: Prisma.clientesCreateManyInput | Prisma.clientesCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.clientesIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * clientes update
  */
 export type clientesUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1489,6 +1591,36 @@ export type clientesUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many clientes to update.
    */
   limit?: number
+}
+
+/**
+ * clientes updateManyAndReturn
+ */
+export type clientesUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the clientes
+   */
+  select?: Prisma.clientesSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the clientes
+   */
+  omit?: Prisma.clientesOmit<ExtArgs> | null
+  /**
+   * The data used to update clientes.
+   */
+  data: Prisma.XOR<Prisma.clientesUpdateManyMutationInput, Prisma.clientesUncheckedUpdateManyInput>
+  /**
+   * Filter which clientes to update
+   */
+  where?: Prisma.clientesWhereInput
+  /**
+   * Limit how many clientes to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.clientesIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

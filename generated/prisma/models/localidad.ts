@@ -240,7 +240,6 @@ export type localidadOrderByWithRelationInput = {
   proveedores?: Prisma.proveedoresOrderByRelationAggregateInput
   companias_envios?: Prisma.companias_enviosOrderByRelationAggregateInput
   envios?: Prisma.enviosOrderByRelationAggregateInput
-  _relevance?: Prisma.localidadOrderByRelevanceInput
 }
 
 export type localidadWhereUniqueInput = Prisma.AtLeast<{
@@ -365,12 +364,6 @@ export type LocalidadListRelationFilter = {
 
 export type localidadOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type localidadOrderByRelevanceInput = {
-  fields: Prisma.localidadOrderByRelevanceFieldEnum | Prisma.localidadOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type localidadNombreId_paisCompoundUniqueInput = {
@@ -1028,7 +1021,23 @@ export type localidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.LocalidadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["localidad"]>
 
+export type localidadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  id_pais?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["localidad"]>
 
+export type localidadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  id_pais?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["localidad"]>
 
 export type localidadSelectScalar = {
   id?: boolean
@@ -1047,6 +1056,12 @@ export type localidadInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   companias_envios?: boolean | Prisma.localidad$companias_enviosArgs<ExtArgs>
   envios?: boolean | Prisma.localidad$enviosArgs<ExtArgs>
   _count?: boolean | Prisma.LocalidadCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type localidadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
+}
+export type localidadIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pais?: boolean | Prisma.paisDefaultArgs<ExtArgs>
 }
 
 export type $localidadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1183,6 +1198,30 @@ export interface localidadDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends localidadCreateManyArgs>(args?: Prisma.SelectSubset<T, localidadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Localidads and returns the data saved in the database.
+   * @param {localidadCreateManyAndReturnArgs} args - Arguments to create many Localidads.
+   * @example
+   * // Create many Localidads
+   * const localidad = await prisma.localidad.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Localidads and only return the `id`
+   * const localidadWithIdOnly = await prisma.localidad.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends localidadCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, localidadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Localidad.
    * @param {localidadDeleteArgs} args - Arguments to delete one Localidad.
    * @example
@@ -1245,6 +1284,36 @@ export interface localidadDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends localidadUpdateManyArgs>(args: Prisma.SelectSubset<T, localidadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Localidads and returns the data updated in the database.
+   * @param {localidadUpdateManyAndReturnArgs} args - Arguments to update many Localidads.
+   * @example
+   * // Update many Localidads
+   * const localidad = await prisma.localidad.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Localidads and only return the `id`
+   * const localidadWithIdOnly = await prisma.localidad.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends localidadUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, localidadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Localidad.
@@ -1683,6 +1752,29 @@ export type localidadCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * localidad createManyAndReturn
+ */
+export type localidadCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the localidad
+   */
+  select?: Prisma.localidadSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the localidad
+   */
+  omit?: Prisma.localidadOmit<ExtArgs> | null
+  /**
+   * The data used to create many localidads.
+   */
+  data: Prisma.localidadCreateManyInput | Prisma.localidadCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.localidadIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * localidad update
  */
 export type localidadUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1724,6 +1816,36 @@ export type localidadUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many localidads to update.
    */
   limit?: number
+}
+
+/**
+ * localidad updateManyAndReturn
+ */
+export type localidadUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the localidad
+   */
+  select?: Prisma.localidadSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the localidad
+   */
+  omit?: Prisma.localidadOmit<ExtArgs> | null
+  /**
+   * The data used to update localidads.
+   */
+  data: Prisma.XOR<Prisma.localidadUpdateManyMutationInput, Prisma.localidadUncheckedUpdateManyInput>
+  /**
+   * Filter which localidads to update
+   */
+  where?: Prisma.localidadWhereInput
+  /**
+   * Limit how many localidads to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.localidadIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

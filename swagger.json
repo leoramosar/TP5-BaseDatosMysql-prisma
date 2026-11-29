@@ -83,6 +83,145 @@
         }
       }
     },
+    "/paises": {
+      "get": {
+        "tags": ["Paises"],
+        "summary": "Listar paises",
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": {
+        "tags": ["Paises"],
+        "summary": "Crear pais",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" }
+                }
+              },
+              "example": { "nombre": "Argentina" }
+            }
+          }
+        },
+        "responses": { "201": { "description": "creado" } }
+      }
+    },
+    "/paises/{id}": {
+      "get": {
+        "tags": ["Paises"],
+        "summary": "Buscar pais",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      },
+      "put": {
+        "tags": ["Paises"],
+        "summary": "Actualizar pais",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "ok" } }
+      },
+      "delete": {
+        "tags": ["Paises"],
+        "summary": "Borrar pais",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/localidades": {
+      "get": {
+        "tags": ["Localidades"],
+        "summary": "Listar localidades",
+        "parameters": [
+          {
+            "name": "id_pais",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer" },
+            "description": "Filtrar por pais"
+          }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      },
+      "post": {
+        "tags": ["Localidades"],
+        "summary": "Crear localidad",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "id_pais": { "type": "integer" }
+                }
+              },
+              "example": { "nombre": "CABA", "id_pais": 1 }
+            }
+          }
+        },
+        "responses": { "201": { "description": "creada" } }
+      }
+    },
+    "/localidades/{id}": {
+      "get": {
+        "tags": ["Localidades"],
+        "summary": "Buscar localidad",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      },
+      "put": {
+        "tags": ["Localidades"],
+        "summary": "Actualizar localidad",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": { "type": "string" },
+                  "id_pais": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "ok" } }
+      },
+      "delete": {
+        "tags": ["Localidades"],
+        "summary": "Borrar localidad",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
     "/categorias": {
       "get": {
         "tags": ["Categorias"],
@@ -162,7 +301,10 @@
                   "precio": { "type": "number" },
                   "stock": { "type": "integer" },
                   "id_categoria": { "type": "integer" },
-                  "id_proveedor": { "type": "integer" }
+                  "id_proveedor": { "type": "integer" },
+                  "tiene_serie": { "type": "boolean" },
+                  "caducidad": { "type": "boolean", "description": "true = producto con vencimiento (comestible); false = sin caducidad (ej. electrodomestico)" },
+                  "fecha_vencimiento": { "type": "string", "format": "date", "nullable": true, "description": "Obligatoria solo si caducidad es true" }
                 }
               }
             }
@@ -231,7 +373,8 @@
                   "cuit": { "type": "string" },
                   "telefono": { "type": "string" },
                   "email": { "type": "string" },
-                  "direccion": { "type": "string" }
+                  "direccion": { "type": "string" },
+                  "id_localidad": { "type": "integer", "nullable": true }
                 }
               }
             }
@@ -300,7 +443,13 @@
                   "apellido": { "type": "string" },
                   "puesto": { "type": "string" },
                   "salario": { "type": "number" },
-                  "fecha_ingreso": { "type": "string" }
+                  "fecha_ingreso": { "type": "string", "format": "date" },
+                  "fecha_nacimiento": { "type": "string", "format": "date" },
+                  "tipo_contrato": {
+                    "type": "string",
+                    "enum": ["efectivo", "contratado", "temporal", "pasante"]
+                  },
+                  "id_localidad": { "type": "integer", "nullable": true }
                 }
               }
             }
@@ -369,7 +518,8 @@
                   "cuit": { "type": "string" },
                   "telefono": { "type": "string" },
                   "email": { "type": "string" },
-                  "direccion": { "type": "string" }
+                  "direccion": { "type": "string" },
+                  "id_localidad": { "type": "integer", "nullable": true }
                 }
               }
             }
@@ -498,7 +648,8 @@
                 "properties": {
                   "id_producto": { "type": "integer" },
                   "cantidad": { "type": "integer" },
-                  "precio_unitario": { "type": "number" }
+                  "precio_unitario": { "type": "number" },
+                  "numero_serie": { "type": "string", "nullable": true }
                 }
               }
             }
@@ -525,7 +676,8 @@
                 "properties": {
                   "nombre": { "type": "string" },
                   "telefono": { "type": "string" },
-                  "costo_base": { "type": "number" }
+                  "costo_base": { "type": "number" },
+                  "id_localidad": { "type": "integer", "nullable": true }
                 }
               }
             }
@@ -591,10 +743,18 @@
                 "type": "object",
                 "properties": {
                   "id_pedido": { "type": "integer" },
-                  "id_compania": { "type": "integer" },
+                  "id_compania": { "type": "integer", "nullable": true },
                   "direccion": { "type": "string" },
-                  "fecha_envio": { "type": "string" },
-                  "estado": { "type": "string" }
+                  "id_localidad": { "type": "integer", "nullable": true },
+                  "fecha_envio": { "type": "string", "format": "date" },
+                  "tipo_envio": {
+                    "type": "string",
+                    "enum": ["despacho", "retiro"]
+                  },
+                  "estado": {
+                    "type": "string",
+                    "enum": ["preparando", "en_camino", "entregado", "retirado", "cancelado"]
+                  }
                 }
               }
             }

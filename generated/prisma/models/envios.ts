@@ -287,7 +287,6 @@ export type enviosOrderByWithRelationInput = {
   pedidos?: Prisma.pedidosOrderByWithRelationInput
   companias_envios?: Prisma.companias_enviosOrderByWithRelationInput
   localidad?: Prisma.localidadOrderByWithRelationInput
-  _relevance?: Prisma.enviosOrderByRelevanceInput
 }
 
 export type enviosWhereUniqueInput = Prisma.AtLeast<{
@@ -436,12 +435,6 @@ export type EnviosListRelationFilter = {
 
 export type enviosOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type enviosOrderByRelevanceInput = {
-  fields: Prisma.enviosOrderByRelevanceFieldEnum | Prisma.enviosOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type enviosCountOrderByAggregateInput = {
@@ -918,7 +911,37 @@ export type enviosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }, ExtArgs["result"]["envios"]>
 
+export type enviosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  id_pedido?: boolean
+  id_compania?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  fecha_envio?: boolean
+  tipo_envio?: boolean
+  estado?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["envios"]>
 
+export type enviosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  id_pedido?: boolean
+  id_compania?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  fecha_envio?: boolean
+  tipo_envio?: boolean
+  estado?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["envios"]>
 
 export type enviosSelectScalar = {
   id?: boolean
@@ -935,6 +958,16 @@ export type enviosSelectScalar = {
 
 export type enviosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_pedido" | "id_compania" | "direccion" | "id_localidad" | "fecha_envio" | "tipo_envio" | "estado" | "createdAt" | "updatedAt", ExtArgs["result"]["envios"]>
 export type enviosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
+}
+export type enviosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
+}
+export type enviosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
@@ -1076,6 +1109,30 @@ export interface enviosDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   createMany<T extends enviosCreateManyArgs>(args?: Prisma.SelectSubset<T, enviosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Envios and returns the data saved in the database.
+   * @param {enviosCreateManyAndReturnArgs} args - Arguments to create many Envios.
+   * @example
+   * // Create many Envios
+   * const envios = await prisma.envios.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Envios and only return the `id`
+   * const enviosWithIdOnly = await prisma.envios.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends enviosCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, enviosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$enviosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Envios.
    * @param {enviosDeleteArgs} args - Arguments to delete one Envios.
    * @example
@@ -1138,6 +1195,36 @@ export interface enviosDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * 
    */
   updateMany<T extends enviosUpdateManyArgs>(args: Prisma.SelectSubset<T, enviosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Envios and returns the data updated in the database.
+   * @param {enviosUpdateManyAndReturnArgs} args - Arguments to update many Envios.
+   * @example
+   * // Update many Envios
+   * const envios = await prisma.envios.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Envios and only return the `id`
+   * const enviosWithIdOnly = await prisma.envios.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends enviosUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, enviosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$enviosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Envios.
@@ -1578,6 +1665,29 @@ export type enviosCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * envios createManyAndReturn
+ */
+export type enviosCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the envios
+   */
+  select?: Prisma.enviosSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the envios
+   */
+  omit?: Prisma.enviosOmit<ExtArgs> | null
+  /**
+   * The data used to create many envios.
+   */
+  data: Prisma.enviosCreateManyInput | Prisma.enviosCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.enviosIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * envios update
  */
 export type enviosUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1619,6 +1729,36 @@ export type enviosUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many envios to update.
    */
   limit?: number
+}
+
+/**
+ * envios updateManyAndReturn
+ */
+export type enviosUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the envios
+   */
+  select?: Prisma.enviosSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the envios
+   */
+  omit?: Prisma.enviosOmit<ExtArgs> | null
+  /**
+   * The data used to update envios.
+   */
+  data: Prisma.XOR<Prisma.enviosUpdateManyMutationInput, Prisma.enviosUncheckedUpdateManyInput>
+  /**
+   * Filter which envios to update
+   */
+  where?: Prisma.enviosWhereInput
+  /**
+   * Limit how many envios to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.enviosIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

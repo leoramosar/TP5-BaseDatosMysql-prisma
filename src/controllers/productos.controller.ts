@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import * as model from '../models/productos.model.js';
+import { toDateOrNull } from '../helpers/fechas.js';
 
 export const getAll = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -16,15 +17,30 @@ export const getOne = async (req: Request, res: Response, next: NextFunction) =>
   } catch (err) { next(err); }
 };
 
+function normalizarProducto(body: any) {
+  const data = { ...body };
+  if (data.tiene_serie === 'true') data.tiene_serie = true;
+  if (data.tiene_serie === 'false') data.tiene_serie = false;
+  if (data.caducidad === 'true') data.caducidad = true;
+  if (data.caducidad === 'false') data.caducidad = false;
+
+  if (data.caducidad === false) {
+    data.fecha_vencimiento = null;
+  } else if ('fecha_vencimiento' in data) {
+    data.fecha_vencimiento = toDateOrNull(data.fecha_vencimiento);
+  }
+  return data;
+}
+
 export const create = async (req: Request, res: Response, next: NextFunction) => {
-  try { res.status(201).json(await model.create(req.body)); } catch (err) { next(err); }
+  try { res.status(201).json(await model.create(normalizarProducto(req.body))); } catch (err) { next(err); }
 };
 
 export const update = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const ex = await model.findById(Number(req.params.id));
     if (!ex) return res.status(404).json({ error: "Producto no encontrado" });
-    res.json(await model.update(Number(req.params.id), req.body));
+    res.json(await model.update(Number(req.params.id), normalizarProducto(req.body)));
   } catch (err) { next(err); }
 };
 

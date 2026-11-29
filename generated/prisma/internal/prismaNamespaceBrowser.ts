@@ -216,6 +216,7 @@ export const ProductosScalarFieldEnum = {
   id_categoria: 'id_categoria',
   id_proveedor: 'id_proveedor',
   tiene_serie: 'tiene_serie',
+  caducidad: 'caducidad',
   fecha_vencimiento: 'fecha_vencimiento',
   activo: 'activo',
   createdAt: 'createdAt',
@@ -263,18 +264,12 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const paisOrderByRelevanceFieldEnum = {
-  nombre: 'nombre'
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
 } as const
 
-export type paisOrderByRelevanceFieldEnum = (typeof paisOrderByRelevanceFieldEnum)[keyof typeof paisOrderByRelevanceFieldEnum]
-
-
-export const localidadOrderByRelevanceFieldEnum = {
-  nombre: 'nombre'
-} as const
-
-export type localidadOrderByRelevanceFieldEnum = (typeof localidadOrderByRelevanceFieldEnum)[keyof typeof localidadOrderByRelevanceFieldEnum]
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const NullsOrder = {
@@ -283,88 +278,4 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const categoriasOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  descripcion: 'descripcion'
-} as const
-
-export type categoriasOrderByRelevanceFieldEnum = (typeof categoriasOrderByRelevanceFieldEnum)[keyof typeof categoriasOrderByRelevanceFieldEnum]
-
-
-export const clientesOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  cuit: 'cuit',
-  telefono: 'telefono',
-  email: 'email',
-  direccion: 'direccion'
-} as const
-
-export type clientesOrderByRelevanceFieldEnum = (typeof clientesOrderByRelevanceFieldEnum)[keyof typeof clientesOrderByRelevanceFieldEnum]
-
-
-export const companias_enviosOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  telefono: 'telefono'
-} as const
-
-export type companias_enviosOrderByRelevanceFieldEnum = (typeof companias_enviosOrderByRelevanceFieldEnum)[keyof typeof companias_enviosOrderByRelevanceFieldEnum]
-
-
-export const detalle_pedidoOrderByRelevanceFieldEnum = {
-  numero_serie: 'numero_serie'
-} as const
-
-export type detalle_pedidoOrderByRelevanceFieldEnum = (typeof detalle_pedidoOrderByRelevanceFieldEnum)[keyof typeof detalle_pedidoOrderByRelevanceFieldEnum]
-
-
-export const empleadosOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  apellido: 'apellido',
-  puesto: 'puesto'
-} as const
-
-export type empleadosOrderByRelevanceFieldEnum = (typeof empleadosOrderByRelevanceFieldEnum)[keyof typeof empleadosOrderByRelevanceFieldEnum]
-
-
-export const enviosOrderByRelevanceFieldEnum = {
-  direccion: 'direccion'
-} as const
-
-export type enviosOrderByRelevanceFieldEnum = (typeof enviosOrderByRelevanceFieldEnum)[keyof typeof enviosOrderByRelevanceFieldEnum]
-
-
-export const pedidosOrderByRelevanceFieldEnum = {
-  numero_factura: 'numero_factura'
-} as const
-
-export type pedidosOrderByRelevanceFieldEnum = (typeof pedidosOrderByRelevanceFieldEnum)[keyof typeof pedidosOrderByRelevanceFieldEnum]
-
-
-export const productosOrderByRelevanceFieldEnum = {
-  nombre: 'nombre'
-} as const
-
-export type productosOrderByRelevanceFieldEnum = (typeof productosOrderByRelevanceFieldEnum)[keyof typeof productosOrderByRelevanceFieldEnum]
-
-
-export const proveedoresOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  cuit: 'cuit',
-  telefono: 'telefono',
-  email: 'email',
-  direccion: 'direccion'
-} as const
-
-export type proveedoresOrderByRelevanceFieldEnum = (typeof proveedoresOrderByRelevanceFieldEnum)[keyof typeof proveedoresOrderByRelevanceFieldEnum]
-
-
-export const userOrderByRelevanceFieldEnum = {
-  nombre: 'nombre',
-  email: 'email',
-  password: 'password'
-} as const
-
-export type userOrderByRelevanceFieldEnum = (typeof userOrderByRelevanceFieldEnum)[keyof typeof userOrderByRelevanceFieldEnum]
 

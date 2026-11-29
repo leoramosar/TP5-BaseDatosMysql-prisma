@@ -258,7 +258,6 @@ export type detalle_pedidoOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByWithRelationInput
   productos?: Prisma.productosOrderByWithRelationInput
-  _relevance?: Prisma.detalle_pedidoOrderByRelevanceInput
 }
 
 export type detalle_pedidoWhereUniqueInput = Prisma.AtLeast<{
@@ -371,12 +370,6 @@ export type detalle_pedidoUncheckedUpdateManyInput = {
   numero_serie?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type detalle_pedidoOrderByRelevanceInput = {
-  fields: Prisma.detalle_pedidoOrderByRelevanceFieldEnum | Prisma.detalle_pedidoOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type detalle_pedidoId_pedidoId_productoCompoundUniqueInput = {
@@ -709,7 +702,29 @@ export type detalle_pedidoSelect<ExtArgs extends runtime.Types.Extensions.Intern
   productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["detalle_pedido"]>
 
+export type detalle_pedidoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id_pedido?: boolean
+  id_producto?: boolean
+  cantidad?: boolean
+  precio_unitario?: boolean
+  numero_serie?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["detalle_pedido"]>
 
+export type detalle_pedidoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id_pedido?: boolean
+  id_producto?: boolean
+  cantidad?: boolean
+  precio_unitario?: boolean
+  numero_serie?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["detalle_pedido"]>
 
 export type detalle_pedidoSelectScalar = {
   id_pedido?: boolean
@@ -723,6 +738,14 @@ export type detalle_pedidoSelectScalar = {
 
 export type detalle_pedidoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_pedido" | "id_producto" | "cantidad" | "precio_unitario" | "numero_serie" | "createdAt" | "updatedAt", ExtArgs["result"]["detalle_pedido"]>
 export type detalle_pedidoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
+}
+export type detalle_pedidoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
+  productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
+}
+export type detalle_pedidoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   productos?: boolean | Prisma.productosDefaultArgs<ExtArgs>
 }
@@ -859,6 +882,30 @@ export interface detalle_pedidoDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends detalle_pedidoCreateManyArgs>(args?: Prisma.SelectSubset<T, detalle_pedidoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Detalle_pedidos and returns the data saved in the database.
+   * @param {detalle_pedidoCreateManyAndReturnArgs} args - Arguments to create many Detalle_pedidos.
+   * @example
+   * // Create many Detalle_pedidos
+   * const detalle_pedido = await prisma.detalle_pedido.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Detalle_pedidos and only return the `id_pedido`
+   * const detalle_pedidoWithId_pedidoOnly = await prisma.detalle_pedido.createManyAndReturn({
+   *   select: { id_pedido: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends detalle_pedidoCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, detalle_pedidoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detalle_pedidoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Detalle_pedido.
    * @param {detalle_pedidoDeleteArgs} args - Arguments to delete one Detalle_pedido.
    * @example
@@ -921,6 +968,36 @@ export interface detalle_pedidoDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends detalle_pedidoUpdateManyArgs>(args: Prisma.SelectSubset<T, detalle_pedidoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Detalle_pedidos and returns the data updated in the database.
+   * @param {detalle_pedidoUpdateManyAndReturnArgs} args - Arguments to update many Detalle_pedidos.
+   * @example
+   * // Update many Detalle_pedidos
+   * const detalle_pedido = await prisma.detalle_pedido.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Detalle_pedidos and only return the `id_pedido`
+   * const detalle_pedidoWithId_pedidoOnly = await prisma.detalle_pedido.updateManyAndReturn({
+   *   select: { id_pedido: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends detalle_pedidoUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, detalle_pedidoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detalle_pedidoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Detalle_pedido.
@@ -1357,6 +1434,29 @@ export type detalle_pedidoCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * detalle_pedido createManyAndReturn
+ */
+export type detalle_pedidoCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detalle_pedido
+   */
+  select?: Prisma.detalle_pedidoSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the detalle_pedido
+   */
+  omit?: Prisma.detalle_pedidoOmit<ExtArgs> | null
+  /**
+   * The data used to create many detalle_pedidos.
+   */
+  data: Prisma.detalle_pedidoCreateManyInput | Prisma.detalle_pedidoCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detalle_pedidoIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * detalle_pedido update
  */
 export type detalle_pedidoUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1398,6 +1498,36 @@ export type detalle_pedidoUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many detalle_pedidos to update.
    */
   limit?: number
+}
+
+/**
+ * detalle_pedido updateManyAndReturn
+ */
+export type detalle_pedidoUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the detalle_pedido
+   */
+  select?: Prisma.detalle_pedidoSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the detalle_pedido
+   */
+  omit?: Prisma.detalle_pedidoOmit<ExtArgs> | null
+  /**
+   * The data used to update detalle_pedidos.
+   */
+  data: Prisma.XOR<Prisma.detalle_pedidoUpdateManyMutationInput, Prisma.detalle_pedidoUncheckedUpdateManyInput>
+  /**
+   * Filter which detalle_pedidos to update
+   */
+  where?: Prisma.detalle_pedidoWhereInput
+  /**
+   * Limit how many detalle_pedidos to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.detalle_pedidoIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -217,7 +217,6 @@ export type paisOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   localidades?: Prisma.localidadOrderByRelationAggregateInput
-  _relevance?: Prisma.paisOrderByRelevanceInput
 }
 
 export type paisWhereUniqueInput = Prisma.AtLeast<{
@@ -301,12 +300,6 @@ export type paisUncheckedUpdateManyInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type paisOrderByRelevanceInput = {
-  fields: Prisma.paisOrderByRelevanceFieldEnum | Prisma.paisOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type paisCountOrderByAggregateInput = {
@@ -455,7 +448,19 @@ export type paisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.PaisCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pais"]>
 
+export type paisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["pais"]>
 
+export type paisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["pais"]>
 
 export type paisSelectScalar = {
   id?: boolean
@@ -469,6 +474,8 @@ export type paisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   localidades?: boolean | Prisma.pais$localidadesArgs<ExtArgs>
   _count?: boolean | Prisma.PaisCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type paisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type paisIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $paisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "pais"
@@ -598,6 +605,30 @@ export interface paisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends paisCreateManyArgs>(args?: Prisma.SelectSubset<T, paisCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Pais and returns the data saved in the database.
+   * @param {paisCreateManyAndReturnArgs} args - Arguments to create many Pais.
+   * @example
+   * // Create many Pais
+   * const pais = await prisma.pais.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Pais and only return the `id`
+   * const paisWithIdOnly = await prisma.pais.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends paisCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, paisCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paisPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Pais.
    * @param {paisDeleteArgs} args - Arguments to delete one Pais.
    * @example
@@ -660,6 +691,36 @@ export interface paisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends paisUpdateManyArgs>(args: Prisma.SelectSubset<T, paisUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Pais and returns the data updated in the database.
+   * @param {paisUpdateManyAndReturnArgs} args - Arguments to update many Pais.
+   * @example
+   * // Update many Pais
+   * const pais = await prisma.pais.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Pais and only return the `id`
+   * const paisWithIdOnly = await prisma.pais.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends paisUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, paisUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paisPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Pais.
@@ -1092,6 +1153,25 @@ export type paisCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * pais createManyAndReturn
+ */
+export type paisCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the pais
+   */
+  select?: Prisma.paisSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the pais
+   */
+  omit?: Prisma.paisOmit<ExtArgs> | null
+  /**
+   * The data used to create many pais.
+   */
+  data: Prisma.paisCreateManyInput | Prisma.paisCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * pais update
  */
 export type paisUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1121,6 +1201,32 @@ export type paisUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
  * pais updateMany
  */
 export type paisUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update pais.
+   */
+  data: Prisma.XOR<Prisma.paisUpdateManyMutationInput, Prisma.paisUncheckedUpdateManyInput>
+  /**
+   * Filter which pais to update
+   */
+  where?: Prisma.paisWhereInput
+  /**
+   * Limit how many pais to update.
+   */
+  limit?: number
+}
+
+/**
+ * pais updateManyAndReturn
+ */
+export type paisUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the pais
+   */
+  select?: Prisma.paisSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the pais
+   */
+  omit?: Prisma.paisOmit<ExtArgs> | null
   /**
    * The data used to update pais.
    */

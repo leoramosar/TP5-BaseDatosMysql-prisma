@@ -226,7 +226,6 @@ export type categoriasOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   productos?: Prisma.productosOrderByRelationAggregateInput
-  _relevance?: Prisma.categoriasOrderByRelevanceInput
 }
 
 export type categoriasWhereUniqueInput = Prisma.AtLeast<{
@@ -320,12 +319,6 @@ export type categoriasUncheckedUpdateManyInput = {
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type categoriasOrderByRelevanceInput = {
-  fields: Prisma.categoriasOrderByRelevanceFieldEnum | Prisma.categoriasOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type categoriasCountOrderByAggregateInput = {
@@ -472,7 +465,21 @@ export type categoriasSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   _count?: boolean | Prisma.CategoriasCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["categorias"]>
 
+export type categoriasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  descripcion?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["categorias"]>
 
+export type categoriasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  descripcion?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["categorias"]>
 
 export type categoriasSelectScalar = {
   id?: boolean
@@ -487,6 +494,8 @@ export type categoriasInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   productos?: boolean | Prisma.categorias$productosArgs<ExtArgs>
   _count?: boolean | Prisma.CategoriasCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type categoriasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type categoriasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $categoriasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "categorias"
@@ -617,6 +626,30 @@ export interface categoriasDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends categoriasCreateManyArgs>(args?: Prisma.SelectSubset<T, categoriasCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Categorias and returns the data saved in the database.
+   * @param {categoriasCreateManyAndReturnArgs} args - Arguments to create many Categorias.
+   * @example
+   * // Create many Categorias
+   * const categorias = await prisma.categorias.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Categorias and only return the `id`
+   * const categoriasWithIdOnly = await prisma.categorias.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends categoriasCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, categoriasCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$categoriasPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Categorias.
    * @param {categoriasDeleteArgs} args - Arguments to delete one Categorias.
    * @example
@@ -679,6 +712,36 @@ export interface categoriasDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends categoriasUpdateManyArgs>(args: Prisma.SelectSubset<T, categoriasUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Categorias and returns the data updated in the database.
+   * @param {categoriasUpdateManyAndReturnArgs} args - Arguments to update many Categorias.
+   * @example
+   * // Update many Categorias
+   * const categorias = await prisma.categorias.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Categorias and only return the `id`
+   * const categoriasWithIdOnly = await prisma.categorias.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends categoriasUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, categoriasUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$categoriasPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Categorias.
@@ -1112,6 +1175,25 @@ export type categoriasCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * categorias createManyAndReturn
+ */
+export type categoriasCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the categorias
+   */
+  select?: Prisma.categoriasSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the categorias
+   */
+  omit?: Prisma.categoriasOmit<ExtArgs> | null
+  /**
+   * The data used to create many categorias.
+   */
+  data: Prisma.categoriasCreateManyInput | Prisma.categoriasCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * categorias update
  */
 export type categoriasUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1141,6 +1223,32 @@ export type categoriasUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
  * categorias updateMany
  */
 export type categoriasUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update categorias.
+   */
+  data: Prisma.XOR<Prisma.categoriasUpdateManyMutationInput, Prisma.categoriasUncheckedUpdateManyInput>
+  /**
+   * Filter which categorias to update
+   */
+  where?: Prisma.categoriasWhereInput
+  /**
+   * Limit how many categorias to update.
+   */
+  limit?: number
+}
+
+/**
+ * categorias updateManyAndReturn
+ */
+export type categoriasUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the categorias
+   */
+  select?: Prisma.categoriasSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the categorias
+   */
+  omit?: Prisma.categoriasOmit<ExtArgs> | null
   /**
    * The data used to update categorias.
    */

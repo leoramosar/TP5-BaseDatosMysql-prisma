@@ -50,6 +50,7 @@ export type ProductosMinAggregateOutputType = {
   id_categoria: number | null
   id_proveedor: number | null
   tiene_serie: boolean | null
+  caducidad: boolean | null
   fecha_vencimiento: Date | null
   activo: boolean | null
   createdAt: Date | null
@@ -64,6 +65,7 @@ export type ProductosMaxAggregateOutputType = {
   id_categoria: number | null
   id_proveedor: number | null
   tiene_serie: boolean | null
+  caducidad: boolean | null
   fecha_vencimiento: Date | null
   activo: boolean | null
   createdAt: Date | null
@@ -78,6 +80,7 @@ export type ProductosCountAggregateOutputType = {
   id_categoria: number
   id_proveedor: number
   tiene_serie: number
+  caducidad: number
   fecha_vencimiento: number
   activo: number
   createdAt: number
@@ -110,6 +113,7 @@ export type ProductosMinAggregateInputType = {
   id_categoria?: true
   id_proveedor?: true
   tiene_serie?: true
+  caducidad?: true
   fecha_vencimiento?: true
   activo?: true
   createdAt?: true
@@ -124,6 +128,7 @@ export type ProductosMaxAggregateInputType = {
   id_categoria?: true
   id_proveedor?: true
   tiene_serie?: true
+  caducidad?: true
   fecha_vencimiento?: true
   activo?: true
   createdAt?: true
@@ -138,6 +143,7 @@ export type ProductosCountAggregateInputType = {
   id_categoria?: true
   id_proveedor?: true
   tiene_serie?: true
+  caducidad?: true
   fecha_vencimiento?: true
   activo?: true
   createdAt?: true
@@ -239,6 +245,7 @@ export type ProductosGroupByOutputType = {
   id_categoria: number | null
   id_proveedor: number | null
   tiene_serie: boolean
+  caducidad: boolean
   fecha_vencimiento: Date | null
   activo: boolean
   createdAt: Date
@@ -276,6 +283,7 @@ export type productosWhereInput = {
   id_categoria?: Prisma.IntNullableFilter<"productos"> | number | null
   id_proveedor?: Prisma.IntNullableFilter<"productos"> | number | null
   tiene_serie?: Prisma.BoolFilter<"productos"> | boolean
+  caducidad?: Prisma.BoolFilter<"productos"> | boolean
   fecha_vencimiento?: Prisma.DateTimeNullableFilter<"productos"> | Date | string | null
   activo?: Prisma.BoolFilter<"productos"> | boolean
   createdAt?: Prisma.DateTimeFilter<"productos"> | Date | string
@@ -293,6 +301,7 @@ export type productosOrderByWithRelationInput = {
   id_categoria?: Prisma.SortOrderInput | Prisma.SortOrder
   id_proveedor?: Prisma.SortOrderInput | Prisma.SortOrder
   tiene_serie?: Prisma.SortOrder
+  caducidad?: Prisma.SortOrder
   fecha_vencimiento?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -300,7 +309,6 @@ export type productosOrderByWithRelationInput = {
   detalle_pedido?: Prisma.detalle_pedidoOrderByRelationAggregateInput
   categorias?: Prisma.categoriasOrderByWithRelationInput
   proveedores?: Prisma.proveedoresOrderByWithRelationInput
-  _relevance?: Prisma.productosOrderByRelevanceInput
 }
 
 export type productosWhereUniqueInput = Prisma.AtLeast<{
@@ -314,6 +322,7 @@ export type productosWhereUniqueInput = Prisma.AtLeast<{
   id_categoria?: Prisma.IntNullableFilter<"productos"> | number | null
   id_proveedor?: Prisma.IntNullableFilter<"productos"> | number | null
   tiene_serie?: Prisma.BoolFilter<"productos"> | boolean
+  caducidad?: Prisma.BoolFilter<"productos"> | boolean
   fecha_vencimiento?: Prisma.DateTimeNullableFilter<"productos"> | Date | string | null
   activo?: Prisma.BoolFilter<"productos"> | boolean
   createdAt?: Prisma.DateTimeFilter<"productos"> | Date | string
@@ -331,6 +340,7 @@ export type productosOrderByWithAggregationInput = {
   id_categoria?: Prisma.SortOrderInput | Prisma.SortOrder
   id_proveedor?: Prisma.SortOrderInput | Prisma.SortOrder
   tiene_serie?: Prisma.SortOrder
+  caducidad?: Prisma.SortOrder
   fecha_vencimiento?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -353,6 +363,7 @@ export type productosScalarWhereWithAggregatesInput = {
   id_categoria?: Prisma.IntNullableWithAggregatesFilter<"productos"> | number | null
   id_proveedor?: Prisma.IntNullableWithAggregatesFilter<"productos"> | number | null
   tiene_serie?: Prisma.BoolWithAggregatesFilter<"productos"> | boolean
+  caducidad?: Prisma.BoolWithAggregatesFilter<"productos"> | boolean
   fecha_vencimiento?: Prisma.DateTimeNullableWithAggregatesFilter<"productos"> | Date | string | null
   activo?: Prisma.BoolWithAggregatesFilter<"productos"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"productos"> | Date | string
@@ -364,6 +375,7 @@ export type productosCreateInput = {
   precio: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -381,6 +393,7 @@ export type productosUncheckedCreateInput = {
   id_categoria?: number | null
   id_proveedor?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -393,6 +406,7 @@ export type productosUpdateInput = {
   precio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -410,6 +424,7 @@ export type productosUncheckedUpdateInput = {
   id_categoria?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id_proveedor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -425,6 +440,7 @@ export type productosCreateManyInput = {
   id_categoria?: number | null
   id_proveedor?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -436,6 +452,7 @@ export type productosUpdateManyMutationInput = {
   precio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -450,6 +467,7 @@ export type productosUncheckedUpdateManyInput = {
   id_categoria?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id_proveedor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,12 +489,6 @@ export type ProductosScalarRelationFilter = {
   isNot?: Prisma.productosWhereInput
 }
 
-export type productosOrderByRelevanceInput = {
-  fields: Prisma.productosOrderByRelevanceFieldEnum | Prisma.productosOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type productosCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
@@ -485,6 +497,7 @@ export type productosCountOrderByAggregateInput = {
   id_categoria?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   tiene_serie?: Prisma.SortOrder
+  caducidad?: Prisma.SortOrder
   fecha_vencimiento?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -507,6 +520,7 @@ export type productosMaxOrderByAggregateInput = {
   id_categoria?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   tiene_serie?: Prisma.SortOrder
+  caducidad?: Prisma.SortOrder
   fecha_vencimiento?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -521,6 +535,7 @@ export type productosMinOrderByAggregateInput = {
   id_categoria?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
   tiene_serie?: Prisma.SortOrder
+  caducidad?: Prisma.SortOrder
   fecha_vencimiento?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -638,6 +653,7 @@ export type productosCreateWithoutCategoriasInput = {
   precio: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -653,6 +669,7 @@ export type productosUncheckedCreateWithoutCategoriasInput = {
   stock?: number
   id_proveedor?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -697,6 +714,7 @@ export type productosScalarWhereInput = {
   id_categoria?: Prisma.IntNullableFilter<"productos"> | number | null
   id_proveedor?: Prisma.IntNullableFilter<"productos"> | number | null
   tiene_serie?: Prisma.BoolFilter<"productos"> | boolean
+  caducidad?: Prisma.BoolFilter<"productos"> | boolean
   fecha_vencimiento?: Prisma.DateTimeNullableFilter<"productos"> | Date | string | null
   activo?: Prisma.BoolFilter<"productos"> | boolean
   createdAt?: Prisma.DateTimeFilter<"productos"> | Date | string
@@ -708,6 +726,7 @@ export type productosCreateWithoutDetalle_pedidoInput = {
   precio: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -724,6 +743,7 @@ export type productosUncheckedCreateWithoutDetalle_pedidoInput = {
   id_categoria?: number | null
   id_proveedor?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -751,6 +771,7 @@ export type productosUpdateWithoutDetalle_pedidoInput = {
   precio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -767,6 +788,7 @@ export type productosUncheckedUpdateWithoutDetalle_pedidoInput = {
   id_categoria?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id_proveedor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -778,6 +800,7 @@ export type productosCreateWithoutProveedoresInput = {
   precio: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -793,6 +816,7 @@ export type productosUncheckedCreateWithoutProveedoresInput = {
   stock?: number
   id_categoria?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -833,6 +857,7 @@ export type productosCreateManyCategoriasInput = {
   stock?: number
   id_proveedor?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -844,6 +869,7 @@ export type productosUpdateWithoutCategoriasInput = {
   precio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -859,6 +885,7 @@ export type productosUncheckedUpdateWithoutCategoriasInput = {
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   id_proveedor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -873,6 +900,7 @@ export type productosUncheckedUpdateManyWithoutCategoriasInput = {
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   id_proveedor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -886,6 +914,7 @@ export type productosCreateManyProveedoresInput = {
   stock?: number
   id_categoria?: number | null
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: Date | string | null
   activo?: boolean
   createdAt?: Date | string
@@ -897,6 +926,7 @@ export type productosUpdateWithoutProveedoresInput = {
   precio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -912,6 +942,7 @@ export type productosUncheckedUpdateWithoutProveedoresInput = {
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   id_categoria?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -926,6 +957,7 @@ export type productosUncheckedUpdateManyWithoutProveedoresInput = {
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   id_categoria?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   tiene_serie?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  caducidad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   fecha_vencimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -971,6 +1003,7 @@ export type productosSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id_categoria?: boolean
   id_proveedor?: boolean
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: boolean
   activo?: boolean
   createdAt?: boolean
@@ -981,7 +1014,39 @@ export type productosSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.ProductosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productos"]>
 
+export type productosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  precio?: boolean
+  stock?: boolean
+  id_categoria?: boolean
+  id_proveedor?: boolean
+  tiene_serie?: boolean
+  caducidad?: boolean
+  fecha_vencimiento?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  categorias?: boolean | Prisma.productos$categoriasArgs<ExtArgs>
+  proveedores?: boolean | Prisma.productos$proveedoresArgs<ExtArgs>
+}, ExtArgs["result"]["productos"]>
 
+export type productosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  precio?: boolean
+  stock?: boolean
+  id_categoria?: boolean
+  id_proveedor?: boolean
+  tiene_serie?: boolean
+  caducidad?: boolean
+  fecha_vencimiento?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  categorias?: boolean | Prisma.productos$categoriasArgs<ExtArgs>
+  proveedores?: boolean | Prisma.productos$proveedoresArgs<ExtArgs>
+}, ExtArgs["result"]["productos"]>
 
 export type productosSelectScalar = {
   id?: boolean
@@ -991,18 +1056,27 @@ export type productosSelectScalar = {
   id_categoria?: boolean
   id_proveedor?: boolean
   tiene_serie?: boolean
+  caducidad?: boolean
   fecha_vencimiento?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type productosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "precio" | "stock" | "id_categoria" | "id_proveedor" | "tiene_serie" | "fecha_vencimiento" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["productos"]>
+export type productosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "precio" | "stock" | "id_categoria" | "id_proveedor" | "tiene_serie" | "caducidad" | "fecha_vencimiento" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["productos"]>
 export type productosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   detalle_pedido?: boolean | Prisma.productos$detalle_pedidoArgs<ExtArgs>
   categorias?: boolean | Prisma.productos$categoriasArgs<ExtArgs>
   proveedores?: boolean | Prisma.productos$proveedoresArgs<ExtArgs>
   _count?: boolean | Prisma.ProductosCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type productosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  categorias?: boolean | Prisma.productos$categoriasArgs<ExtArgs>
+  proveedores?: boolean | Prisma.productos$proveedoresArgs<ExtArgs>
+}
+export type productosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  categorias?: boolean | Prisma.productos$categoriasArgs<ExtArgs>
+  proveedores?: boolean | Prisma.productos$proveedoresArgs<ExtArgs>
 }
 
 export type $productosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1020,6 +1094,7 @@ export type $productosPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     id_categoria: number | null
     id_proveedor: number | null
     tiene_serie: boolean
+    caducidad: boolean
     fecha_vencimiento: Date | null
     activo: boolean
     createdAt: Date
@@ -1142,6 +1217,30 @@ export interface productosDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends productosCreateManyArgs>(args?: Prisma.SelectSubset<T, productosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Productos and returns the data saved in the database.
+   * @param {productosCreateManyAndReturnArgs} args - Arguments to create many Productos.
+   * @example
+   * // Create many Productos
+   * const productos = await prisma.productos.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Productos and only return the `id`
+   * const productosWithIdOnly = await prisma.productos.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends productosCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, productosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$productosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Productos.
    * @param {productosDeleteArgs} args - Arguments to delete one Productos.
    * @example
@@ -1204,6 +1303,36 @@ export interface productosDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends productosUpdateManyArgs>(args: Prisma.SelectSubset<T, productosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Productos and returns the data updated in the database.
+   * @param {productosUpdateManyAndReturnArgs} args - Arguments to update many Productos.
+   * @example
+   * // Update many Productos
+   * const productos = await prisma.productos.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Productos and only return the `id`
+   * const productosWithIdOnly = await prisma.productos.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends productosUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, productosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$productosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Productos.
@@ -1403,6 +1532,7 @@ export interface productosFieldRefs {
   readonly id_categoria: Prisma.FieldRef<"productos", 'Int'>
   readonly id_proveedor: Prisma.FieldRef<"productos", 'Int'>
   readonly tiene_serie: Prisma.FieldRef<"productos", 'Boolean'>
+  readonly caducidad: Prisma.FieldRef<"productos", 'Boolean'>
   readonly fecha_vencimiento: Prisma.FieldRef<"productos", 'DateTime'>
   readonly activo: Prisma.FieldRef<"productos", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"productos", 'DateTime'>
@@ -1645,6 +1775,29 @@ export type productosCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * productos createManyAndReturn
+ */
+export type productosCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the productos
+   */
+  select?: Prisma.productosSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the productos
+   */
+  omit?: Prisma.productosOmit<ExtArgs> | null
+  /**
+   * The data used to create many productos.
+   */
+  data: Prisma.productosCreateManyInput | Prisma.productosCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.productosIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * productos update
  */
 export type productosUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1686,6 +1839,36 @@ export type productosUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many productos to update.
    */
   limit?: number
+}
+
+/**
+ * productos updateManyAndReturn
+ */
+export type productosUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the productos
+   */
+  select?: Prisma.productosSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the productos
+   */
+  omit?: Prisma.productosOmit<ExtArgs> | null
+  /**
+   * The data used to update productos.
+   */
+  data: Prisma.XOR<Prisma.productosUpdateManyMutationInput, Prisma.productosUncheckedUpdateManyInput>
+  /**
+   * Filter which productos to update
+   */
+  where?: Prisma.productosWhereInput
+  /**
+   * Limit how many productos to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.productosIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

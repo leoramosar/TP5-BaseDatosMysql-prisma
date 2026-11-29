@@ -85,10 +85,10 @@ export const addDetalle = async (id_pedido: number, data: any) => {
 // AGREGACIÓN: cantidad de pedidos por mes
 export const totalPorMes = async () => {
   const rows = await prisma.$queryRaw<Array<{ mes: string; cantidad_pedidos: bigint }>>`
-    SELECT DATE_FORMAT(fecha, '%Y-%m') AS mes,
-           COUNT(*) AS cantidad_pedidos
+    SELECT to_char(fecha, 'YYYY-MM') AS mes,
+           COUNT(*)::bigint AS cantidad_pedidos
     FROM pedidos
-    GROUP BY DATE_FORMAT(fecha, '%Y-%m')
+    GROUP BY to_char(fecha, 'YYYY-MM')
     ORDER BY mes DESC
   `;
 
@@ -106,13 +106,13 @@ export const ivaPorMes = async () => {
     total_iva: any;
     total_facturado: any;
   }>>`
-    SELECT DATE_FORMAT(fecha_factura, '%Y-%m') AS mes,
+    SELECT to_char(fecha_factura, 'YYYY-MM') AS mes,
            SUM(subtotal) AS total_subtotal,
            SUM(iva) AS total_iva,
            SUM(total) AS total_facturado
     FROM pedidos
     WHERE numero_factura IS NOT NULL
-    GROUP BY DATE_FORMAT(fecha_factura, '%Y-%m')
+    GROUP BY to_char(fecha_factura, 'YYYY-MM')
     ORDER BY mes DESC
   `;
 

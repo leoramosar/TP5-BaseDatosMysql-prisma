@@ -315,7 +315,6 @@ export type pedidosOrderByWithRelationInput = {
   envios?: Prisma.enviosOrderByWithRelationInput
   clientes?: Prisma.clientesOrderByWithRelationInput
   empleados?: Prisma.empleadosOrderByWithRelationInput
-  _relevance?: Prisma.pedidosOrderByRelevanceInput
 }
 
 export type pedidosWhereUniqueInput = Prisma.AtLeast<{
@@ -499,12 +498,6 @@ export type pedidosOrderByRelationAggregateInput = {
 export type PedidosScalarRelationFilter = {
   is?: Prisma.pedidosWhereInput
   isNot?: Prisma.pedidosWhereInput
-}
-
-export type pedidosOrderByRelevanceInput = {
-  fields: Prisma.pedidosOrderByRelevanceFieldEnum | Prisma.pedidosOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type pedidosCountOrderByAggregateInput = {
@@ -1151,7 +1144,39 @@ export type pedidosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.PedidosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pedidos"]>
 
+export type pedidosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  fecha?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
+  estado?: boolean
+  numero_factura?: boolean
+  fecha_factura?: boolean
+  subtotal?: boolean
+  iva?: boolean
+  total?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["pedidos"]>
 
+export type pedidosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  fecha?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
+  estado?: boolean
+  numero_factura?: boolean
+  fecha_factura?: boolean
+  subtotal?: boolean
+  iva?: boolean
+  total?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["pedidos"]>
 
 export type pedidosSelectScalar = {
   id?: boolean
@@ -1175,6 +1200,14 @@ export type pedidosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
   empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PedidosCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type pedidosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+}
+export type pedidosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
 }
 
 export type $pedidosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1316,6 +1349,30 @@ export interface pedidosDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends pedidosCreateManyArgs>(args?: Prisma.SelectSubset<T, pedidosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Pedidos and returns the data saved in the database.
+   * @param {pedidosCreateManyAndReturnArgs} args - Arguments to create many Pedidos.
+   * @example
+   * // Create many Pedidos
+   * const pedidos = await prisma.pedidos.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Pedidos and only return the `id`
+   * const pedidosWithIdOnly = await prisma.pedidos.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends pedidosCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, pedidosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Pedidos.
    * @param {pedidosDeleteArgs} args - Arguments to delete one Pedidos.
    * @example
@@ -1378,6 +1435,36 @@ export interface pedidosDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends pedidosUpdateManyArgs>(args: Prisma.SelectSubset<T, pedidosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Pedidos and returns the data updated in the database.
+   * @param {pedidosUpdateManyAndReturnArgs} args - Arguments to update many Pedidos.
+   * @example
+   * // Update many Pedidos
+   * const pedidos = await prisma.pedidos.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Pedidos and only return the `id`
+   * const pedidosWithIdOnly = await prisma.pedidos.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends pedidosUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, pedidosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Pedidos.
@@ -1821,6 +1908,29 @@ export type pedidosCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * pedidos createManyAndReturn
+ */
+export type pedidosCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the pedidos
+   */
+  select?: Prisma.pedidosSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the pedidos
+   */
+  omit?: Prisma.pedidosOmit<ExtArgs> | null
+  /**
+   * The data used to create many pedidos.
+   */
+  data: Prisma.pedidosCreateManyInput | Prisma.pedidosCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.pedidosIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * pedidos update
  */
 export type pedidosUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1862,6 +1972,36 @@ export type pedidosUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many pedidos to update.
    */
   limit?: number
+}
+
+/**
+ * pedidos updateManyAndReturn
+ */
+export type pedidosUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the pedidos
+   */
+  select?: Prisma.pedidosSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the pedidos
+   */
+  omit?: Prisma.pedidosOmit<ExtArgs> | null
+  /**
+   * The data used to update pedidos.
+   */
+  data: Prisma.XOR<Prisma.pedidosUpdateManyMutationInput, Prisma.pedidosUncheckedUpdateManyInput>
+  /**
+   * Filter which pedidos to update
+   */
+  where?: Prisma.pedidosWhereInput
+  /**
+   * Limit how many pedidos to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.pedidosIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

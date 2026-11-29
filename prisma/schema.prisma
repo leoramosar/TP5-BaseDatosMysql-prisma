@@ -5,7 +5,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 model pais {
@@ -45,9 +45,9 @@ model categorias {
 model clientes {
   id           Int       @id @default(autoincrement())
   nombre       String    @db.VarChar(100)
-  cuit         String?   @unique(map: "cuit") @db.VarChar(20)
+  cuit         String?   @unique(map: "clientes_cuit_key") @db.VarChar(20)
   telefono     String?   @db.VarChar(30)
-  email        String?   @unique(map: "email") @db.VarChar(100)
+  email        String?   @unique(map: "clientes_email_key") @db.VarChar(100)
   direccion    String?   @db.VarChar(200)
   id_localidad Int?
   activo       Boolean   @default(true)
@@ -163,6 +163,7 @@ model productos {
   id_categoria      Int?
   id_proveedor      Int?
   tiene_serie       Boolean   @default(false)
+  caducidad         Boolean   @default(false)
   fecha_vencimiento DateTime? @db.Date
   activo            Boolean   @default(true)
 
@@ -180,9 +181,9 @@ model productos {
 model proveedores {
   id           Int         @id @default(autoincrement())
   nombre       String      @db.VarChar(100)
-  cuit         String      @unique(map: "cuit") @db.VarChar(20)
+  cuit         String      @unique(map: "proveedores_cuit_key") @db.VarChar(20)
   telefono     String?     @db.VarChar(30)
-  email        String?     @unique(map: "email") @db.VarChar(100)
+  email        String?     @unique(map: "proveedores_email_key") @db.VarChar(100)
   direccion    String?     @db.VarChar(200)
   id_localidad Int?
   activo       Boolean     @default(true)
@@ -197,7 +198,7 @@ model proveedores {
 model user {
   id        Int      @id @default(autoincrement())
   nombre    String   @db.VarChar(100)
-  email     String?  @unique(map: "email") @db.VarChar(150)
+  email     String?  @unique(map: "users_email_key") @db.VarChar(150)
   password  String?  @db.VarChar(255)
   rol       Role     @default(USER)
   activo    Boolean  @default(true)

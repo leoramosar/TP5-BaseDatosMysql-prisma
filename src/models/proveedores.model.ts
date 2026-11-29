@@ -1,14 +1,20 @@
 import { prisma } from '../config/prisma.js';
 
+const includeLocalidad = {
+  localidad: { include: { pais: true } }
+};
+
 export const findAll = async () => {
   return await prisma.proveedores.findMany({
-    where: { activo: true }
+    where: { activo: true },
+    include: includeLocalidad
   });
 };
 
 export const findById = async (id: number) => {
   return await prisma.proveedores.findUnique({
-    where: { id }
+    where: { id },
+    include: includeLocalidad
   });
 };
 

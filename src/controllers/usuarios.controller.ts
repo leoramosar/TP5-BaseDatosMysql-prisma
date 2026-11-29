@@ -48,6 +48,58 @@ class UsersController {
 
   }
 
+  async getAll(req: Request, res: Response) {
+    try {
+      const usuarios = await prisma.user.findMany({
+        select: {
+          id: true,
+          nombre: true,
+          email: true,
+          rol: true,
+          activo: true,
+          createdAt: true,
+          updatedAt: true
+        },
+        orderBy: { id: 'asc' }
+      });
+      return res.json(usuarios);
+    } catch (err) {
+      if (err instanceof Error) {
+        return res.status(500).json({ error: err.message });
+      }
+      return res.status(500).json({ error: "Error interno del servidor" });
+    }
+  }
+
+  async getOne(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+      const usuario = await prisma.user.findUnique({
+        where: { id },
+        select: {
+          id: true,
+          nombre: true,
+          email: true,
+          rol: true,
+          activo: true,
+          createdAt: true,
+          updatedAt: true
+        }
+      });
+
+      if (!usuario) {
+        return res.status(404).json({ error: "Usuario no encontrado" });
+      }
+
+      return res.json(usuario);
+    } catch (err) {
+      if (err instanceof Error) {
+        return res.status(500).json({ error: err.message });
+      }
+      return res.status(500).json({ error: "Error interno del servidor" });
+    }
+  }
+
   async login(req: Request, res: Response) {
     try {
       const { email, password } = req.body;

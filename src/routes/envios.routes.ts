@@ -7,11 +7,11 @@ import { envios_estado, tipo_envio } from '../../generated/prisma/enums.js';
 const router = Router();
 
 const fechaNoAnterior = body('fecha_envio')
-  .optional({ nullable: true })
+  .optional({ nullable: true, checkFalsy: true })
   .isISO8601().withMessage('fecha_envio inválida')
   .custom((value) => {
     if (!value) return true;
-    const f = new Date(value);
+    const f = new Date(String(value).length === 10 ? value + 'T00:00:00' : value);
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
     if (f < hoy) {
@@ -19,6 +19,17 @@ const fechaNoAnterior = body('fecha_envio')
     }
     return true;
   });
+
+const reglasDespacho = body().custom((_, { req }) => {
+  const tipo = req.body.tipo_envio || 'despacho';
+  if (tipo === 'despacho' && (req.body.id_compania === undefined || req.body.id_compania === null || req.body.id_compania === '')) {
+    throw new Error('Un despacho requiere id_compania');
+  }
+  if (tipo === 'retiro') {
+    req.body.id_compania = null;
+  }
+  return true;
+});
 
 router.get("/", ctrl.getAll);
 router.get("/:id", ctrl.getOne);
@@ -30,17 +41,7 @@ router.post(
     body('tipo_envio').optional().isIn(Object.values(tipo_envio)).withMessage('tipo_envio inválido'),
     body('estado').optional().isIn(Object.values(envios_estado)).withMessage('Estado inválido'),
     body('id_compania').optional({ nullable: true }),
-    body().custom((_, { req }) => {
-      const tipo = req.body.tipo_envio || 'despacho';
-      if (tipo === 'despacho' && !req.body.id_compania) {
-        throw new Error('Un despacho requiere id_compania');
-      }
-      if (tipo === 'retiro') {
-        // retiro: no necesita compañía; estado típico retirado/preparando
-        req.body.id_compania = req.body.id_compania ?? null;
-      }
-      return true;
-    })
+    reglasDespacho
   ]),
   ctrl.create
 );
@@ -50,7 +51,9 @@ router.put(
   validate([
     fechaNoAnterior,
     body('tipo_envio').optional().isIn(Object.values(tipo_envio)).withMessage('tipo_envio inválido'),
-    body('estado').optional().isIn(Object.values(envios_estado)).withMessage('Estado inválido')
+    body('estado').optional().isIn(Object.values(envios_estado)).withMessage('Estado inválido'),
+    body('id_compania').optional({ nullable: true }),
+    reglasDespacho
   ]),
   ctrl.update
 );

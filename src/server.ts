@@ -13,7 +13,9 @@ import empleadosRoutes from './routes/empleados.routes.js';
 import pedidosRoutes from './routes/pedidos.routes.js';
 import companiasRoutes from './routes/companias.routes.js';
 import enviosRoutes from './routes/envios.routes.js';
-import usuariosRoutes from './routes/usuarios.routes.js'
+import usuariosRoutes from './routes/usuarios.routes.js';
+import paisesRoutes from './routes/paises.routes.js';
+import localidadesRoutes from './routes/localidades.routes.js';
 import { authMiddleware } from './middlewares/auth.middleware.js';
 import cors from 'cors';
 
@@ -34,6 +36,8 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use('/usuarios', usuariosRoutes);
 
+app.use('/paises', authMiddleware, paisesRoutes);
+app.use('/localidades', authMiddleware, localidadesRoutes);
 app.use('/proveedores', authMiddleware, proveedoresRoutes);
 app.use('/categorias', authMiddleware, categoriasRoutes);
 app.use('/productos', authMiddleware, productosRoutes);

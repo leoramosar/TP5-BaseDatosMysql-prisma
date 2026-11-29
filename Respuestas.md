@@ -14,7 +14,7 @@ Esto protege la aplicación porque si un usuario malintencionado ingresa un valo
 3.3. ¿Cuándo abandonar Prisma Client y usar SQL puro?
 Aunque Prisma Client es muy potente, hay situaciones específicas donde es mejor usar SQL puro:
 
-Agregaciones complejas: Prisma groupBy tiene limitaciones (por ejemplo, no permite agrupar por funciones como DATE_FORMAT o hacer HAVING complejos).
+Agregaciones complejas: Prisma groupBy tiene limitaciones (por ejemplo, no permite agrupar por funciones como to_char/DATE_FORMAT o hacer HAVING complejos).
 
 Reportes analíticos: Consultas con múltiples subconsultas, CTEs (Common Table Expressions) o UNION que son difíciles de modelar con el ORM.
 
@@ -22,7 +22,7 @@ Rendimiento extremo: Cuando se necesita un fine-tuning de la consulta que el ORM
 
 Funciones nativas del motor: Uso de funciones de ventana (Window Functions), procedimientos almacenados o funciones específicas de MySQL que Prisma no expone de forma nativa.
 
-En nuestro proyecto, usamos SQL puro (con $queryRaw) en los endpoints de total-por-mes (pedidos) e iva-por-mes (facturas), justamente porque requieren agrupar por una función de fecha (DATE_FORMAT) que Prisma Client no soporta de forma nativa.
+En nuestro proyecto, usamos SQL puro (con $queryRaw) en los endpoints de total-por-mes e iva-por-mes (sobre pedidos), justamente porque requieren agrupar por una función de fecha (to_char en PostgreSQL) que Prisma Client no soporta de forma nativa.
 
 3.4. Informe generado con SQL puro en el proyecto
 Se implementaron dos endpoints que generan informes utilizando consultas SQL puras mediante prisma.$queryRaw:

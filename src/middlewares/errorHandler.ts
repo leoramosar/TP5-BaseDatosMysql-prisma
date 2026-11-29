@@ -9,9 +9,18 @@ export const errorHandler = (err: any, req: Request, res: Response, next: NextFu
     return res.status(err.status).json({ error: err.message });
   }
 
-const msg = String(err.message || '');
+  const msg = String(err.message || '');
   if (msg.includes('Check constraint') || msg.includes('CONSTRAINT')) {
     return res.status(400).json({ error: 'Dato inválido: restricción de la base de datos' });
+  }
+
+  // Fechas u otros args mal formados: 400, no tirar el servidor
+  if (
+    err instanceof Prisma.PrismaClientValidationError ||
+    msg.includes('Invalid value for argument') ||
+    msg.includes('Expected ISO-8601')
+  ) {
+    return res.status(400).json({ error: 'Dato inválido en la solicitud' });
   }
 
   // Errores conocidos de Prisma

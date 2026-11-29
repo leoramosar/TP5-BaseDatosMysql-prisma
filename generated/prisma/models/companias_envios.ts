@@ -254,7 +254,6 @@ export type companias_enviosOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   envios?: Prisma.enviosOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
-  _relevance?: Prisma.companias_enviosOrderByRelevanceInput
 }
 
 export type companias_enviosWhereUniqueInput = Prisma.AtLeast<{
@@ -378,12 +377,6 @@ export type Companias_enviosListRelationFilter = {
 
 export type companias_enviosOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type companias_enviosOrderByRelevanceInput = {
-  fields: Prisma.companias_enviosOrderByRelevanceFieldEnum | Prisma.companias_enviosOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type companias_enviosCountOrderByAggregateInput = {
@@ -692,7 +685,27 @@ export type companias_enviosSelect<ExtArgs extends runtime.Types.Extensions.Inte
   _count?: boolean | Prisma.Companias_enviosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["companias_envios"]>
 
+export type companias_enviosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  telefono?: boolean
+  costo_base?: boolean
+  id_localidad?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["companias_envios"]>
 
+export type companias_enviosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  telefono?: boolean
+  costo_base?: boolean
+  id_localidad?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["companias_envios"]>
 
 export type companias_enviosSelectScalar = {
   id?: boolean
@@ -709,6 +722,12 @@ export type companias_enviosInclude<ExtArgs extends runtime.Types.Extensions.Int
   envios?: boolean | Prisma.companias_envios$enviosArgs<ExtArgs>
   localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.Companias_enviosCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type companias_enviosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
+}
+export type companias_enviosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.companias_envios$localidadArgs<ExtArgs>
 }
 
 export type $companias_enviosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -843,6 +862,30 @@ export interface companias_enviosDelegate<ExtArgs extends runtime.Types.Extensio
   createMany<T extends companias_enviosCreateManyArgs>(args?: Prisma.SelectSubset<T, companias_enviosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Companias_envios and returns the data saved in the database.
+   * @param {companias_enviosCreateManyAndReturnArgs} args - Arguments to create many Companias_envios.
+   * @example
+   * // Create many Companias_envios
+   * const companias_envios = await prisma.companias_envios.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Companias_envios and only return the `id`
+   * const companias_enviosWithIdOnly = await prisma.companias_envios.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends companias_enviosCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, companias_enviosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$companias_enviosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Companias_envios.
    * @param {companias_enviosDeleteArgs} args - Arguments to delete one Companias_envios.
    * @example
@@ -905,6 +948,36 @@ export interface companias_enviosDelegate<ExtArgs extends runtime.Types.Extensio
    * 
    */
   updateMany<T extends companias_enviosUpdateManyArgs>(args: Prisma.SelectSubset<T, companias_enviosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Companias_envios and returns the data updated in the database.
+   * @param {companias_enviosUpdateManyAndReturnArgs} args - Arguments to update many Companias_envios.
+   * @example
+   * // Update many Companias_envios
+   * const companias_envios = await prisma.companias_envios.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Companias_envios and only return the `id`
+   * const companias_enviosWithIdOnly = await prisma.companias_envios.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends companias_enviosUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, companias_enviosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$companias_enviosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Companias_envios.
@@ -1341,6 +1414,29 @@ export type companias_enviosCreateManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
+ * companias_envios createManyAndReturn
+ */
+export type companias_enviosCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the companias_envios
+   */
+  select?: Prisma.companias_enviosSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the companias_envios
+   */
+  omit?: Prisma.companias_enviosOmit<ExtArgs> | null
+  /**
+   * The data used to create many companias_envios.
+   */
+  data: Prisma.companias_enviosCreateManyInput | Prisma.companias_enviosCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.companias_enviosIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * companias_envios update
  */
 export type companias_enviosUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1382,6 +1478,36 @@ export type companias_enviosUpdateManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many companias_envios to update.
    */
   limit?: number
+}
+
+/**
+ * companias_envios updateManyAndReturn
+ */
+export type companias_enviosUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the companias_envios
+   */
+  select?: Prisma.companias_enviosSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the companias_envios
+   */
+  omit?: Prisma.companias_enviosOmit<ExtArgs> | null
+  /**
+   * The data used to update companias_envios.
+   */
+  data: Prisma.XOR<Prisma.companias_enviosUpdateManyMutationInput, Prisma.companias_enviosUncheckedUpdateManyInput>
+  /**
+   * Filter which companias_envios to update
+   */
+  where?: Prisma.companias_enviosWhereInput
+  /**
+   * Limit how many companias_envios to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.companias_enviosIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

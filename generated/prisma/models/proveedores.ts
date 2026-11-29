@@ -277,7 +277,6 @@ export type proveedoresOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   productos?: Prisma.productosOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
-  _relevance?: Prisma.proveedoresOrderByRelevanceInput
 }
 
 export type proveedoresWhereUniqueInput = Prisma.AtLeast<{
@@ -436,12 +435,6 @@ export type proveedoresOrderByRelationAggregateInput = {
 export type ProveedoresNullableScalarRelationFilter = {
   is?: Prisma.proveedoresWhereInput | null
   isNot?: Prisma.proveedoresWhereInput | null
-}
-
-export type proveedoresOrderByRelevanceInput = {
-  fields: Prisma.proveedoresOrderByRelevanceFieldEnum | Prisma.proveedoresOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type proveedoresCountOrderByAggregateInput = {
@@ -780,7 +773,33 @@ export type proveedoresSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["proveedores"]>
 
+export type proveedoresSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  cuit?: boolean
+  telefono?: boolean
+  email?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["proveedores"]>
 
+export type proveedoresSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  cuit?: boolean
+  telefono?: boolean
+  email?: boolean
+  direccion?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["proveedores"]>
 
 export type proveedoresSelectScalar = {
   id?: boolean
@@ -800,6 +819,12 @@ export type proveedoresInclude<ExtArgs extends runtime.Types.Extensions.Internal
   productos?: boolean | Prisma.proveedores$productosArgs<ExtArgs>
   localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.ProveedoresCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type proveedoresIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
+}
+export type proveedoresIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.proveedores$localidadArgs<ExtArgs>
 }
 
 export type $proveedoresPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -937,6 +962,30 @@ export interface proveedoresDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends proveedoresCreateManyArgs>(args?: Prisma.SelectSubset<T, proveedoresCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Proveedores and returns the data saved in the database.
+   * @param {proveedoresCreateManyAndReturnArgs} args - Arguments to create many Proveedores.
+   * @example
+   * // Create many Proveedores
+   * const proveedores = await prisma.proveedores.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Proveedores and only return the `id`
+   * const proveedoresWithIdOnly = await prisma.proveedores.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends proveedoresCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, proveedoresCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$proveedoresPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Proveedores.
    * @param {proveedoresDeleteArgs} args - Arguments to delete one Proveedores.
    * @example
@@ -999,6 +1048,36 @@ export interface proveedoresDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends proveedoresUpdateManyArgs>(args: Prisma.SelectSubset<T, proveedoresUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Proveedores and returns the data updated in the database.
+   * @param {proveedoresUpdateManyAndReturnArgs} args - Arguments to update many Proveedores.
+   * @example
+   * // Update many Proveedores
+   * const proveedores = await prisma.proveedores.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Proveedores and only return the `id`
+   * const proveedoresWithIdOnly = await prisma.proveedores.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends proveedoresUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, proveedoresUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$proveedoresPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Proveedores.
@@ -1438,6 +1517,29 @@ export type proveedoresCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * proveedores createManyAndReturn
+ */
+export type proveedoresCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the proveedores
+   */
+  select?: Prisma.proveedoresSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the proveedores
+   */
+  omit?: Prisma.proveedoresOmit<ExtArgs> | null
+  /**
+   * The data used to create many proveedores.
+   */
+  data: Prisma.proveedoresCreateManyInput | Prisma.proveedoresCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.proveedoresIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * proveedores update
  */
 export type proveedoresUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1479,6 +1581,36 @@ export type proveedoresUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many proveedores to update.
    */
   limit?: number
+}
+
+/**
+ * proveedores updateManyAndReturn
+ */
+export type proveedoresUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the proveedores
+   */
+  select?: Prisma.proveedoresSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the proveedores
+   */
+  omit?: Prisma.proveedoresOmit<ExtArgs> | null
+  /**
+   * The data used to update proveedores.
+   */
+  data: Prisma.XOR<Prisma.proveedoresUpdateManyMutationInput, Prisma.proveedoresUncheckedUpdateManyInput>
+  /**
+   * Filter which proveedores to update
+   */
+  where?: Prisma.proveedoresWhereInput
+  /**
+   * Limit how many proveedores to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.proveedoresIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

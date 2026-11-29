@@ -312,7 +312,6 @@ export type empleadosOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
-  _relevance?: Prisma.empleadosOrderByRelevanceInput
 }
 
 export type empleadosWhereUniqueInput = Prisma.AtLeast<{
@@ -496,12 +495,6 @@ export type EmpleadosListRelationFilter = {
 
 export type empleadosOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type empleadosOrderByRelevanceInput = {
-  fields: Prisma.empleadosOrderByRelevanceFieldEnum | Prisma.empleadosOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type empleadosCountOrderByAggregateInput = {
@@ -896,7 +889,39 @@ export type empleadosSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.EmpleadosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["empleados"]>
 
+export type empleadosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  apellido?: boolean
+  puesto?: boolean
+  salario?: boolean
+  fecha_ingreso?: boolean
+  fecha_nacimiento?: boolean
+  edad?: boolean
+  tipo_contrato?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["empleados"]>
 
+export type empleadosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  nombre?: boolean
+  apellido?: boolean
+  puesto?: boolean
+  salario?: boolean
+  fecha_ingreso?: boolean
+  fecha_nacimiento?: boolean
+  edad?: boolean
+  tipo_contrato?: boolean
+  id_localidad?: boolean
+  activo?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
+}, ExtArgs["result"]["empleados"]>
 
 export type empleadosSelectScalar = {
   id?: boolean
@@ -919,6 +944,12 @@ export type empleadosInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   pedidos?: boolean | Prisma.empleados$pedidosArgs<ExtArgs>
   localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
   _count?: boolean | Prisma.EmpleadosCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type empleadosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
+}
+export type empleadosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
 }
 
 export type $empleadosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1059,6 +1090,30 @@ export interface empleadosDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends empleadosCreateManyArgs>(args?: Prisma.SelectSubset<T, empleadosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Empleados and returns the data saved in the database.
+   * @param {empleadosCreateManyAndReturnArgs} args - Arguments to create many Empleados.
+   * @example
+   * // Create many Empleados
+   * const empleados = await prisma.empleados.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Empleados and only return the `id`
+   * const empleadosWithIdOnly = await prisma.empleados.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends empleadosCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, empleadosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Empleados.
    * @param {empleadosDeleteArgs} args - Arguments to delete one Empleados.
    * @example
@@ -1121,6 +1176,36 @@ export interface empleadosDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends empleadosUpdateManyArgs>(args: Prisma.SelectSubset<T, empleadosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Empleados and returns the data updated in the database.
+   * @param {empleadosUpdateManyAndReturnArgs} args - Arguments to update many Empleados.
+   * @example
+   * // Update many Empleados
+   * const empleados = await prisma.empleados.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Empleados and only return the `id`
+   * const empleadosWithIdOnly = await prisma.empleados.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends empleadosUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, empleadosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Empleados.
@@ -1563,6 +1648,29 @@ export type empleadosCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * empleados createManyAndReturn
+ */
+export type empleadosCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the empleados
+   */
+  select?: Prisma.empleadosSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the empleados
+   */
+  omit?: Prisma.empleadosOmit<ExtArgs> | null
+  /**
+   * The data used to create many empleados.
+   */
+  data: Prisma.empleadosCreateManyInput | Prisma.empleadosCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.empleadosIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * empleados update
  */
 export type empleadosUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1604,6 +1712,36 @@ export type empleadosUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many empleados to update.
    */
   limit?: number
+}
+
+/**
+ * empleados updateManyAndReturn
+ */
+export type empleadosUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the empleados
+   */
+  select?: Prisma.empleadosSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the empleados
+   */
+  omit?: Prisma.empleadosOmit<ExtArgs> | null
+  /**
+   * The data used to update empleados.
+   */
+  data: Prisma.XOR<Prisma.empleadosUpdateManyMutationInput, Prisma.empleadosUncheckedUpdateManyInput>
+  /**
+   * Filter which empleados to update
+   */
+  where?: Prisma.empleadosWhereInput
+  /**
+   * Limit how many empleados to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.empleadosIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
