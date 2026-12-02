@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "distribuidora-prisma-api",
     "name": "Distribuidora Prisma API",
-    "description": "Colección de pruebas de la API REST (roles, pedidos, envíos despacho/retiro, sucursales, permisos).\n\n## Preparación\n1. `npm install`\n2. Configurar `.env` con `DATABASE_URL`\n3. `npm run prisma:generate`\n4. `npm run prisma:push`\n5. `npm run prisma:seed`  ← deja IDs limpios (1,2,3…) y usuarios demo\n6. `npm start` → http://localhost:3000\n\n## Usuarios seed (password: password123)\n- ADMIN: emmanuel@test.com\n- EMPLOYEE: juan.vendedor@distribuidora.com.ar\n- CUSTOMER: compras@coto.com.ar\n- GUEST: guest@kiosco.com.ar\n\n## Cómo correr\n1. Importar `postman_collection.json` y `postman_environment.json`\n2. Seleccionar environment **Distribuidora Local**\n3. Correr la carpeta **00 - Auth** primero (guarda tokens automáticamente)\n4. Luego **Collection Runner** sobre el resto, o carpeta por carpeta\n\nLos scripts de Login guardan `token` / `tokenAdmin` / `tokenCustomer` / `tokenEmployee`. El resto usa `Authorization: Bearer {{token}}`.",
+    "description": "Colección de pruebas de la API REST (roles, pedidos, envíos despacho/retiro, sucursales, permisos, modelo identidad).\n\n## Preparación\n1. `npm install`\n2. Configurar `.env` con `DATABASE_URL`\n3. `npx prisma generate`\n4. `npx prisma db push` (aplicar schema)\n5. `npm run prisma:seed` ← TRUNCATE + RESTART IDENTITY (IDs 1,2,3…)\n6. `npm start` → http://localhost:3000\n\n## Modelo (resumen)\n- **users**: nombre, apellido, email, rol (identidad)\n- **empleados**: solo RRHH (puesto/salario/fechas); nombre/apellido salen del user\n- **clientes**: sin `nombre`; `razon_social` opcional (empresa); persona = `users`; display = `nombre` mapeado\n- **pedidos.id_empleado**: opcional\n- **compras.id_empleado**: opcional (quien registró)\n- **sucursales**: `POST /sucursales/:id/reactivar`\n\n## Usuarios seed (password: password123)\n- ADMIN: emmanuel@test.com\n- EMPLOYEE: juan.vendedor@distribuidora.com.ar\n- CUSTOMER: compras@coto.com.ar\n- GUEST: guest@kiosco.com.ar\n\n## Cómo correr\n1. Importar `postman_collection.json` y `postman_environment.json`\n2. Environment **Distribuidora Local**\n3. Correr **00 - Auth** primero (tokens automáticos)\n4. Collection Runner sobre el resto\n\nLogin guarda `token` / `tokenAdmin` / `tokenCustomer` / `tokenEmployee`.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -254,11 +254,39 @@
               "exec": [
                 "pm.test('Empleados 200', function () { pm.response.to.have.status(200); });",
                 "const arr = pm.response.json();",
-                "if (arr[0]) pm.collectionVariables.set('empleadoId', String(arr[0].id));"
+                "if (arr[0]) pm.collectionVariables.set('empleadoId', String(arr[0].id));",
+                "pm.test('Nombre desde users (mapeado)', function () {",
+                "  if (!arr.length) return;",
+                "  pm.expect(arr[0].nombre).to.be.a('string');",
+                "  pm.expect(arr[0].user).to.be.an('object');",
+                "  pm.expect(arr[0].nombre).to.eql(arr[0].user.nombre);",
+                "});"
               ]
             }
           }],
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/empleados" }
+        },
+        {
+          "name": "Listar clientes (display + razon_social)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Clientes 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "pm.test('Display nombre mapeado', function () {",
+                "  if (!arr.length) return;",
+                "  pm.expect(arr[0].nombre).to.be.a('string');",
+                "});",
+                "pm.test('Campo razon_social existe', function () {",
+                "  if (!arr.length) return;",
+                "  pm.expect(arr[0]).to.have.property('razon_social');",
+                "});"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/clientes" }
         },
         {
           "name": "Listar companias",
@@ -1043,6 +1071,15 @@
       "item": [
         {
           "name": "Listar compras (ADMIN)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Compras 200', function () { pm.response.to.have.status(200); });"
+              ]
+            }
+          }],
           "request": {
             "auth": {
               "type": "bearer",
@@ -1050,6 +1087,33 @@
             },
             "method": "GET",
             "header": [],
+            "url": "{{baseUrl}}/compras"
+          }
+        },
+        {
+          "name": "Crear compra (ADMIN)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Compra creada', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });",
+                "const j = pm.response.json();",
+                "if (j.id) pm.collectionVariables.set('compraId', String(j.id));"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-02\",\n  \"id_proveedor\": 1,\n  \"id_empleado\": {{empleadoId}}\n}"
+            },
             "url": "{{baseUrl}}/compras"
           }
         },
@@ -1075,6 +1139,164 @@
             "method": "GET",
             "header": [],
             "url": "{{baseUrl}}/auditoria"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Identidad y estructura",
+      "description": "Pruebas del modelo mejorado: users → empleados/clientes, pedido sin empleado, reactivar sucursal.",
+      "item": [
+        {
+          "name": "EMPLOYEE mi-perfil (nombre desde user)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });",
+                "const j = pm.response.json();",
+                "pm.test('Tiene nombre mapeado', function () {",
+                "  pm.expect(j.nombre).to.be.a('string').and.not.empty;",
+                "  pm.expect(j.user.nombre).to.eql(j.nombre);",
+                "});",
+                "pm.test('Edad calculada o null', function () {",
+                "  if (j.fecha_nacimiento) pm.expect(j.edad).to.be.a('number');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenEmployee}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/empleados/mi-perfil"
+          }
+        },
+        {
+          "name": "ADMIN crea pedido sin id_empleado",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Pedido OK', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });",
+                "const j = pm.response.json();",
+                "if (j.id) pm.collectionVariables.set('pedidoSinEmpId', String(j.id));"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-02\",\n  \"id_cliente\": {{clienteId}},\n  \"estado\": \"pendiente\",\n  \"items\": [{ \"id_producto\": {{productoId}}, \"cantidad\": 1 }]\n}"
+            },
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Sucursal principal",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });",
+                "const j = pm.response.json();",
+                "pm.test('Es principal', function () { pm.expect(j.es_principal).to.eql(true); });",
+                "pm.collectionVariables.set('sucursalId', String(j.id));"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sucursales/principal"
+          }
+        },
+        {
+          "name": "Crear sucursal secundaria",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Creada', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });",
+                "const j = pm.response.json();",
+                "if (j.id) pm.collectionVariables.set('sucursalTempId', String(j.id));"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Postman Temp\",\n  \"direccion\": \"Calle Test 100\",\n  \"id_localidad\": {{localidadId}},\n  \"es_principal\": false\n}"
+            },
+            "url": "{{baseUrl}}/sucursales"
+          }
+        },
+        {
+          "name": "Baja lógica sucursal secundaria",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Baja OK', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sucursales/{{sucursalTempId}}"
+          }
+        },
+        {
+          "name": "Reactivar sucursal",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Reactivada', function () {",
+                "  pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                "  pm.expect(pm.response.json().activo).to.eql(true);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/sucursales/{{sucursalTempId}}/reactivar"
           }
         }
       ]

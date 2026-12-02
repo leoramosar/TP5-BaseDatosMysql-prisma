@@ -153,7 +153,7 @@ async function main() {
 
   const cliente1 = await prisma.clientes.create({
     data: {
-      nombre: 'Coto Digital Palermo',
+      razon_social: 'Coto Digital Palermo',
       cuit: '30546670982',
       telefono: '08102662686',
       email: 'compras@coto.com.ar',
@@ -165,7 +165,7 @@ async function main() {
 
   const cliente2 = await prisma.clientes.create({
     data: {
-      nombre: 'Almacén Don Carlos',
+      razon_social: 'Almacén Don Carlos',
       cuit: '20333444556',
       telefono: '3514223344',
       email: 'doncarlos@almacen.com.ar',
@@ -175,9 +175,10 @@ async function main() {
     }
   });
 
+  // Persona física: razón social vacía (display = user.nombre + apellido)
   const clientePending = await prisma.clientes.create({
     data: {
-      nombre: 'Kiosco Nuevo Sur',
+      razon_social: '',
       cuit: '27333444550',
       telefono: '1144556677',
       email: 'guest@kiosco.com.ar',

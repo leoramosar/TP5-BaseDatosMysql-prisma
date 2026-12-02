@@ -14,8 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model clientes
- * Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
- * Persona de contacto (nombre/apellido/email login) vive en `users`.
+ * Cliente comercial. Persona de contacto = `users` (nombre/apellido).
+ * Si es empresa, completar `razon_social`. Vacío = persona (display desde user).
  */
 export type clientesModel = runtime.Types.Result.DefaultSelection<Prisma.$clientesPayload>
 
@@ -39,7 +39,7 @@ export type ClientesSumAggregateOutputType = {
 
 export type ClientesMinAggregateOutputType = {
   id: number | null
-  nombre: string | null
+  razon_social: string | null
   cuit: string | null
   telefono: string | null
   email: string | null
@@ -53,7 +53,7 @@ export type ClientesMinAggregateOutputType = {
 
 export type ClientesMaxAggregateOutputType = {
   id: number | null
-  nombre: string | null
+  razon_social: string | null
   cuit: string | null
   telefono: string | null
   email: string | null
@@ -67,7 +67,7 @@ export type ClientesMaxAggregateOutputType = {
 
 export type ClientesCountAggregateOutputType = {
   id: number
-  nombre: number
+  razon_social: number
   cuit: number
   telefono: number
   email: number
@@ -93,7 +93,7 @@ export type ClientesSumAggregateInputType = {
 
 export type ClientesMinAggregateInputType = {
   id?: true
-  nombre?: true
+  razon_social?: true
   cuit?: true
   telefono?: true
   email?: true
@@ -107,7 +107,7 @@ export type ClientesMinAggregateInputType = {
 
 export type ClientesMaxAggregateInputType = {
   id?: true
-  nombre?: true
+  razon_social?: true
   cuit?: true
   telefono?: true
   email?: true
@@ -121,7 +121,7 @@ export type ClientesMaxAggregateInputType = {
 
 export type ClientesCountAggregateInputType = {
   id?: true
-  nombre?: true
+  razon_social?: true
   cuit?: true
   telefono?: true
   email?: true
@@ -222,7 +222,7 @@ export type clientesGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type ClientesGroupByOutputType = {
   id: number
-  nombre: string
+  razon_social: string
   cuit: string | null
   telefono: string | null
   email: string | null
@@ -259,7 +259,7 @@ export type clientesWhereInput = {
   OR?: Prisma.clientesWhereInput[]
   NOT?: Prisma.clientesWhereInput | Prisma.clientesWhereInput[]
   id?: Prisma.IntFilter<"clientes"> | number
-  nombre?: Prisma.StringFilter<"clientes"> | string
+  razon_social?: Prisma.StringFilter<"clientes"> | string
   cuit?: Prisma.StringNullableFilter<"clientes"> | string | null
   telefono?: Prisma.StringNullableFilter<"clientes"> | string | null
   email?: Prisma.StringNullableFilter<"clientes"> | string | null
@@ -276,7 +276,7 @@ export type clientesWhereInput = {
 
 export type clientesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  nombre?: Prisma.SortOrder
+  razon_social?: Prisma.SortOrder
   cuit?: Prisma.SortOrderInput | Prisma.SortOrder
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -298,7 +298,7 @@ export type clientesWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.clientesWhereInput | Prisma.clientesWhereInput[]
   OR?: Prisma.clientesWhereInput[]
   NOT?: Prisma.clientesWhereInput | Prisma.clientesWhereInput[]
-  nombre?: Prisma.StringFilter<"clientes"> | string
+  razon_social?: Prisma.StringFilter<"clientes"> | string
   telefono?: Prisma.StringNullableFilter<"clientes"> | string | null
   direccion?: Prisma.StringNullableFilter<"clientes"> | string | null
   id_localidad?: Prisma.IntNullableFilter<"clientes"> | number | null
@@ -313,7 +313,7 @@ export type clientesWhereUniqueInput = Prisma.AtLeast<{
 
 export type clientesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  nombre?: Prisma.SortOrder
+  razon_social?: Prisma.SortOrder
   cuit?: Prisma.SortOrderInput | Prisma.SortOrder
   telefono?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -335,7 +335,7 @@ export type clientesScalarWhereWithAggregatesInput = {
   OR?: Prisma.clientesScalarWhereWithAggregatesInput[]
   NOT?: Prisma.clientesScalarWhereWithAggregatesInput | Prisma.clientesScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"clientes"> | number
-  nombre?: Prisma.StringWithAggregatesFilter<"clientes"> | string
+  razon_social?: Prisma.StringWithAggregatesFilter<"clientes"> | string
   cuit?: Prisma.StringNullableWithAggregatesFilter<"clientes"> | string | null
   telefono?: Prisma.StringNullableWithAggregatesFilter<"clientes"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"clientes"> | string | null
@@ -348,7 +348,7 @@ export type clientesScalarWhereWithAggregatesInput = {
 }
 
 export type clientesCreateInput = {
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -364,7 +364,7 @@ export type clientesCreateInput = {
 
 export type clientesUncheckedCreateInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -379,7 +379,7 @@ export type clientesUncheckedCreateInput = {
 }
 
 export type clientesUpdateInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -395,7 +395,7 @@ export type clientesUpdateInput = {
 
 export type clientesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -411,7 +411,7 @@ export type clientesUncheckedUpdateInput = {
 
 export type clientesCreateManyInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -424,7 +424,7 @@ export type clientesCreateManyInput = {
 }
 
 export type clientesUpdateManyMutationInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -437,7 +437,7 @@ export type clientesUpdateManyMutationInput = {
 
 export type clientesUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -461,7 +461,7 @@ export type clientesOrderByRelationAggregateInput = {
 
 export type clientesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  nombre?: Prisma.SortOrder
+  razon_social?: Prisma.SortOrder
   cuit?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -480,7 +480,7 @@ export type clientesAvgOrderByAggregateInput = {
 
 export type clientesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  nombre?: Prisma.SortOrder
+  razon_social?: Prisma.SortOrder
   cuit?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -494,7 +494,7 @@ export type clientesMaxOrderByAggregateInput = {
 
 export type clientesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  nombre?: Prisma.SortOrder
+  razon_social?: Prisma.SortOrder
   cuit?: Prisma.SortOrder
   telefono?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -606,7 +606,7 @@ export type clientesUpdateOneWithoutUserNestedInput = {
 }
 
 export type clientesCreateWithoutLocalidadInput = {
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -621,7 +621,7 @@ export type clientesCreateWithoutLocalidadInput = {
 
 export type clientesUncheckedCreateWithoutLocalidadInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -665,7 +665,7 @@ export type clientesScalarWhereInput = {
   OR?: Prisma.clientesScalarWhereInput[]
   NOT?: Prisma.clientesScalarWhereInput | Prisma.clientesScalarWhereInput[]
   id?: Prisma.IntFilter<"clientes"> | number
-  nombre?: Prisma.StringFilter<"clientes"> | string
+  razon_social?: Prisma.StringFilter<"clientes"> | string
   cuit?: Prisma.StringNullableFilter<"clientes"> | string | null
   telefono?: Prisma.StringNullableFilter<"clientes"> | string | null
   email?: Prisma.StringNullableFilter<"clientes"> | string | null
@@ -678,7 +678,7 @@ export type clientesScalarWhereInput = {
 }
 
 export type clientesCreateWithoutPedidosInput = {
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -693,7 +693,7 @@ export type clientesCreateWithoutPedidosInput = {
 
 export type clientesUncheckedCreateWithoutPedidosInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -723,7 +723,7 @@ export type clientesUpdateToOneWithWhereWithoutPedidosInput = {
 }
 
 export type clientesUpdateWithoutPedidosInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -738,7 +738,7 @@ export type clientesUpdateWithoutPedidosInput = {
 
 export type clientesUncheckedUpdateWithoutPedidosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -752,7 +752,7 @@ export type clientesUncheckedUpdateWithoutPedidosInput = {
 }
 
 export type clientesCreateWithoutUserInput = {
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -767,7 +767,7 @@ export type clientesCreateWithoutUserInput = {
 
 export type clientesUncheckedCreateWithoutUserInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -797,7 +797,7 @@ export type clientesUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type clientesUpdateWithoutUserInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -812,7 +812,7 @@ export type clientesUpdateWithoutUserInput = {
 
 export type clientesUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -827,7 +827,7 @@ export type clientesUncheckedUpdateWithoutUserInput = {
 
 export type clientesCreateManyLocalidadInput = {
   id?: number
-  nombre: string
+  razon_social?: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
@@ -839,7 +839,7 @@ export type clientesCreateManyLocalidadInput = {
 }
 
 export type clientesUpdateWithoutLocalidadInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -854,7 +854,7 @@ export type clientesUpdateWithoutLocalidadInput = {
 
 export type clientesUncheckedUpdateWithoutLocalidadInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -869,7 +869,7 @@ export type clientesUncheckedUpdateWithoutLocalidadInput = {
 
 export type clientesUncheckedUpdateManyWithoutLocalidadInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  razon_social?: Prisma.StringFieldUpdateOperationsInput | string
   cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -913,7 +913,7 @@ export type ClientesCountOutputTypeCountPedidosArgs<ExtArgs extends runtime.Type
 
 export type clientesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  nombre?: boolean
+  razon_social?: boolean
   cuit?: boolean
   telefono?: boolean
   email?: boolean
@@ -931,7 +931,7 @@ export type clientesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 
 export type clientesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  nombre?: boolean
+  razon_social?: boolean
   cuit?: boolean
   telefono?: boolean
   email?: boolean
@@ -946,7 +946,7 @@ export type clientesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type clientesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  nombre?: boolean
+  razon_social?: boolean
   cuit?: boolean
   telefono?: boolean
   email?: boolean
@@ -961,7 +961,7 @@ export type clientesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 
 export type clientesSelectScalar = {
   id?: boolean
-  nombre?: boolean
+  razon_social?: boolean
   cuit?: boolean
   telefono?: boolean
   email?: boolean
@@ -973,7 +973,7 @@ export type clientesSelectScalar = {
   updatedAt?: boolean
 }
 
-export type clientesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "approval_status" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["clientes"]>
+export type clientesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "razon_social" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "approval_status" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["clientes"]>
 export type clientesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.clientes$pedidosArgs<ExtArgs>
   localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
@@ -997,9 +997,9 @@ export type $clientesPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     /**
-     * Razón social o nombre comercial (NO es el nombre personal del user)
+     * Empresa / fantasía. Vacío = persona física (se muestra el user).
      */
-    nombre: string
+    razon_social: string
     cuit: string | null
     telefono: string | null
     /**
@@ -1439,7 +1439,7 @@ export interface Prisma__clientesClient<T, Null = never, ExtArgs extends runtime
  */
 export interface clientesFieldRefs {
   readonly id: Prisma.FieldRef<"clientes", 'Int'>
-  readonly nombre: Prisma.FieldRef<"clientes", 'String'>
+  readonly razon_social: Prisma.FieldRef<"clientes", 'String'>
   readonly cuit: Prisma.FieldRef<"clientes", 'String'>
   readonly telefono: Prisma.FieldRef<"clientes", 'String'>
   readonly email: Prisma.FieldRef<"clientes", 'String'>
@@ -1672,7 +1672,7 @@ export type clientesCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * The data needed to create a clientes.
    */
-  data: Prisma.XOR<Prisma.clientesCreateInput, Prisma.clientesUncheckedCreateInput>
+  data?: Prisma.XOR<Prisma.clientesCreateInput, Prisma.clientesUncheckedCreateInput>
 }
 
 /**

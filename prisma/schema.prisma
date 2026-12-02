@@ -68,12 +68,12 @@ model categorias {
   productos   productos[]
 }
 
-/// Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
-/// Persona de contacto (nombre/apellido/email login) vive en `users`.
+/// Cliente comercial. Persona de contacto = `users` (nombre/apellido).
+/// Si es empresa, completar `razon_social`. Vacío = persona (display desde user).
 model clientes {
   id              Int              @id @default(autoincrement())
-  /// Razón social o nombre comercial (NO es el nombre personal del user)
-  nombre          String           @db.VarChar(100)
+  /// Empresa / fantasía. Vacío = persona física (se muestra el user).
+  razon_social    String           @default("") @db.VarChar(150)
   cuit            String?          @unique(map: "clientes_cuit_key") @db.VarChar(20)
   telefono        String?          @db.VarChar(30)
   /// Email comercial opcional (el de login está en users.email)

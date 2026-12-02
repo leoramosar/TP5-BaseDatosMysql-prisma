@@ -56,13 +56,12 @@ class UsersController {
       }
 
       const passwordHash = await bcrypt.hash(password, 10);
-      const nombreCompleto = ape ? `${nombre} ${ape}` : nombre;
 
-      // Borrador de cliente (por si el ADMIN aprueba como CUSTOMER).
+      // Borrador de cliente (persona: sin razón social; vive en users).
       const result = await prisma.$transaction(async (tx) => {
         const cliente = await tx.clientes.create({
           data: {
-            nombre: nombreCompleto,
+            razon_social: '',
             email,
             approval_status: 'pending',
             activo: true
@@ -237,6 +236,10 @@ class UsersController {
       const direccion = String(req.body.direccion || '').trim();
       const telefono = String(req.body.telefono || '').trim() || null;
       const cuit = String(req.body.cuit || '').trim() || null;
+      const razon_social =
+        req.body.razon_social !== undefined
+          ? String(req.body.razon_social || '').trim()
+          : undefined;
       const id_localidad =
         req.body.id_localidad != null && req.body.id_localidad !== ''
           ? Number(req.body.id_localidad)
@@ -258,9 +261,13 @@ class UsersController {
           direccion,
           id_localidad,
           telefono,
-          ...(cuit ? { cuit } : {})
+          ...(cuit ? { cuit } : {}),
+          ...(razon_social !== undefined ? { razon_social } : {})
         },
-        include: { localidad: { include: { pais: true } } }
+        include: {
+          localidad: { include: { pais: true } },
+          user: { select: { nombre: true, apellido: true, email: true } }
+        }
       });
 
       return res.json({
@@ -345,13 +352,10 @@ class UsersController {
         return res.status(400).json({ error: 'No se puede aprobar como cliente a personal interno' });
       }
 
-      const nombreCliente = [usuario.nombre, usuario.apellido].filter(Boolean).join(' ');
-
       const updated = await prisma.$transaction(async (tx) => {
         await tx.clientes.update({
           where: { id: usuario.id_cliente! },
           data: {
-            nombre: nombreCliente,
             approval_status: 'approved',
             activo: true
           }

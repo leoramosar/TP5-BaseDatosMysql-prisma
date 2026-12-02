@@ -257,7 +257,7 @@ export type PedidosGroupByOutputType = {
   id: number
   fecha: Date
   id_cliente: number
-  id_empleado: number
+  id_empleado: number | null
   estado: $Enums.pedidos_estado
   stock_descontado: boolean
   numero_factura: string | null
@@ -297,7 +297,7 @@ export type pedidosWhereInput = {
   id?: Prisma.IntFilter<"pedidos"> | number
   fecha?: Prisma.DateTimeFilter<"pedidos"> | Date | string
   id_cliente?: Prisma.IntFilter<"pedidos"> | number
-  id_empleado?: Prisma.IntFilter<"pedidos"> | number
+  id_empleado?: Prisma.IntNullableFilter<"pedidos"> | number | null
   estado?: Prisma.Enumpedidos_estadoFilter<"pedidos"> | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFilter<"pedidos"> | boolean
   numero_factura?: Prisma.StringNullableFilter<"pedidos"> | string | null
@@ -312,14 +312,14 @@ export type pedidosWhereInput = {
   envios?: Prisma.XOR<Prisma.EnviosNullableScalarRelationFilter, Prisma.enviosWhereInput> | null
   movimientos_stock?: Prisma.Movimientos_stockListRelationFilter
   clientes?: Prisma.XOR<Prisma.ClientesScalarRelationFilter, Prisma.clientesWhereInput>
-  empleados?: Prisma.XOR<Prisma.EmpleadosScalarRelationFilter, Prisma.empleadosWhereInput>
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
 }
 
 export type pedidosOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_cliente?: Prisma.SortOrder
-  id_empleado?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   estado?: Prisma.SortOrder
   stock_descontado?: Prisma.SortOrder
   numero_factura?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -345,7 +345,7 @@ export type pedidosWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.pedidosWhereInput | Prisma.pedidosWhereInput[]
   fecha?: Prisma.DateTimeFilter<"pedidos"> | Date | string
   id_cliente?: Prisma.IntFilter<"pedidos"> | number
-  id_empleado?: Prisma.IntFilter<"pedidos"> | number
+  id_empleado?: Prisma.IntNullableFilter<"pedidos"> | number | null
   estado?: Prisma.Enumpedidos_estadoFilter<"pedidos"> | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFilter<"pedidos"> | boolean
   fecha_factura?: Prisma.DateTimeNullableFilter<"pedidos"> | Date | string | null
@@ -359,14 +359,14 @@ export type pedidosWhereUniqueInput = Prisma.AtLeast<{
   envios?: Prisma.XOR<Prisma.EnviosNullableScalarRelationFilter, Prisma.enviosWhereInput> | null
   movimientos_stock?: Prisma.Movimientos_stockListRelationFilter
   clientes?: Prisma.XOR<Prisma.ClientesScalarRelationFilter, Prisma.clientesWhereInput>
-  empleados?: Prisma.XOR<Prisma.EmpleadosScalarRelationFilter, Prisma.empleadosWhereInput>
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
 }, "id" | "numero_factura">
 
 export type pedidosOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_cliente?: Prisma.SortOrder
-  id_empleado?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   estado?: Prisma.SortOrder
   stock_descontado?: Prisma.SortOrder
   numero_factura?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -391,7 +391,7 @@ export type pedidosScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"pedidos"> | number
   fecha?: Prisma.DateTimeWithAggregatesFilter<"pedidos"> | Date | string
   id_cliente?: Prisma.IntWithAggregatesFilter<"pedidos"> | number
-  id_empleado?: Prisma.IntWithAggregatesFilter<"pedidos"> | number
+  id_empleado?: Prisma.IntNullableWithAggregatesFilter<"pedidos"> | number | null
   estado?: Prisma.Enumpedidos_estadoWithAggregatesFilter<"pedidos"> | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolWithAggregatesFilter<"pedidos"> | boolean
   numero_factura?: Prisma.StringNullableWithAggregatesFilter<"pedidos"> | string | null
@@ -420,14 +420,14 @@ export type pedidosCreateInput = {
   envios?: Prisma.enviosCreateNestedOneWithoutPedidosInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutPedidosInput
   clientes: Prisma.clientesCreateNestedOneWithoutPedidosInput
-  empleados: Prisma.empleadosCreateNestedOneWithoutPedidosInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutPedidosInput
 }
 
 export type pedidosUncheckedCreateInput = {
   id?: number
   fecha: Date | string
   id_cliente: number
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -459,14 +459,14 @@ export type pedidosUpdateInput = {
   envios?: Prisma.enviosUpdateOneWithoutPedidosNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutPedidosNestedInput
   clientes?: Prisma.clientesUpdateOneRequiredWithoutPedidosNestedInput
-  empleados?: Prisma.empleadosUpdateOneRequiredWithoutPedidosNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutPedidosNestedInput
 }
 
 export type pedidosUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_cliente?: Prisma.IntFieldUpdateOperationsInput | number
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -486,7 +486,7 @@ export type pedidosCreateManyInput = {
   id?: number
   fecha: Date | string
   id_cliente: number
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -517,7 +517,7 @@ export type pedidosUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_cliente?: Prisma.IntFieldUpdateOperationsInput | number
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -774,13 +774,13 @@ export type pedidosCreateWithoutClientesInput = {
   detalle_pedido?: Prisma.detalle_pedidoCreateNestedManyWithoutPedidosInput
   envios?: Prisma.enviosCreateNestedOneWithoutPedidosInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutPedidosInput
-  empleados: Prisma.empleadosCreateNestedOneWithoutPedidosInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutPedidosInput
 }
 
 export type pedidosUncheckedCreateWithoutClientesInput = {
   id?: number
   fecha: Date | string
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -829,7 +829,7 @@ export type pedidosScalarWhereInput = {
   id?: Prisma.IntFilter<"pedidos"> | number
   fecha?: Prisma.DateTimeFilter<"pedidos"> | Date | string
   id_cliente?: Prisma.IntFilter<"pedidos"> | number
-  id_empleado?: Prisma.IntFilter<"pedidos"> | number
+  id_empleado?: Prisma.IntNullableFilter<"pedidos"> | number | null
   estado?: Prisma.Enumpedidos_estadoFilter<"pedidos"> | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFilter<"pedidos"> | boolean
   numero_factura?: Prisma.StringNullableFilter<"pedidos"> | string | null
@@ -857,14 +857,14 @@ export type pedidosCreateWithoutDetalle_pedidoInput = {
   envios?: Prisma.enviosCreateNestedOneWithoutPedidosInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutPedidosInput
   clientes: Prisma.clientesCreateNestedOneWithoutPedidosInput
-  empleados: Prisma.empleadosCreateNestedOneWithoutPedidosInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutPedidosInput
 }
 
 export type pedidosUncheckedCreateWithoutDetalle_pedidoInput = {
   id?: number
   fecha: Date | string
   id_cliente: number
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -910,14 +910,14 @@ export type pedidosUpdateWithoutDetalle_pedidoInput = {
   envios?: Prisma.enviosUpdateOneWithoutPedidosNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutPedidosNestedInput
   clientes?: Prisma.clientesUpdateOneRequiredWithoutPedidosNestedInput
-  empleados?: Prisma.empleadosUpdateOneRequiredWithoutPedidosNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutPedidosNestedInput
 }
 
 export type pedidosUncheckedUpdateWithoutDetalle_pedidoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_cliente?: Prisma.IntFieldUpdateOperationsInput | number
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1010,14 +1010,14 @@ export type pedidosCreateWithoutEnviosInput = {
   detalle_pedido?: Prisma.detalle_pedidoCreateNestedManyWithoutPedidosInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutPedidosInput
   clientes: Prisma.clientesCreateNestedOneWithoutPedidosInput
-  empleados: Prisma.empleadosCreateNestedOneWithoutPedidosInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutPedidosInput
 }
 
 export type pedidosUncheckedCreateWithoutEnviosInput = {
   id?: number
   fecha: Date | string
   id_cliente: number
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -1063,14 +1063,14 @@ export type pedidosUpdateWithoutEnviosInput = {
   detalle_pedido?: Prisma.detalle_pedidoUpdateManyWithoutPedidosNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutPedidosNestedInput
   clientes?: Prisma.clientesUpdateOneRequiredWithoutPedidosNestedInput
-  empleados?: Prisma.empleadosUpdateOneRequiredWithoutPedidosNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutPedidosNestedInput
 }
 
 export type pedidosUncheckedUpdateWithoutEnviosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_cliente?: Prisma.IntFieldUpdateOperationsInput | number
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1100,14 +1100,14 @@ export type pedidosCreateWithoutMovimientos_stockInput = {
   detalle_pedido?: Prisma.detalle_pedidoCreateNestedManyWithoutPedidosInput
   envios?: Prisma.enviosCreateNestedOneWithoutPedidosInput
   clientes: Prisma.clientesCreateNestedOneWithoutPedidosInput
-  empleados: Prisma.empleadosCreateNestedOneWithoutPedidosInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutPedidosInput
 }
 
 export type pedidosUncheckedCreateWithoutMovimientos_stockInput = {
   id?: number
   fecha: Date | string
   id_cliente: number
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -1153,14 +1153,14 @@ export type pedidosUpdateWithoutMovimientos_stockInput = {
   detalle_pedido?: Prisma.detalle_pedidoUpdateManyWithoutPedidosNestedInput
   envios?: Prisma.enviosUpdateOneWithoutPedidosNestedInput
   clientes?: Prisma.clientesUpdateOneRequiredWithoutPedidosNestedInput
-  empleados?: Prisma.empleadosUpdateOneRequiredWithoutPedidosNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutPedidosNestedInput
 }
 
 export type pedidosUncheckedUpdateWithoutMovimientos_stockInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_cliente?: Prisma.IntFieldUpdateOperationsInput | number
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1178,7 +1178,7 @@ export type pedidosUncheckedUpdateWithoutMovimientos_stockInput = {
 export type pedidosCreateManyClientesInput = {
   id?: number
   fecha: Date | string
-  id_empleado: number
+  id_empleado?: number | null
   estado?: $Enums.pedidos_estado
   stock_descontado?: boolean
   numero_factura?: string | null
@@ -1206,13 +1206,13 @@ export type pedidosUpdateWithoutClientesInput = {
   detalle_pedido?: Prisma.detalle_pedidoUpdateManyWithoutPedidosNestedInput
   envios?: Prisma.enviosUpdateOneWithoutPedidosNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutPedidosNestedInput
-  empleados?: Prisma.empleadosUpdateOneRequiredWithoutPedidosNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutPedidosNestedInput
 }
 
 export type pedidosUncheckedUpdateWithoutClientesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1231,7 +1231,7 @@ export type pedidosUncheckedUpdateWithoutClientesInput = {
 export type pedidosUncheckedUpdateManyWithoutClientesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  id_empleado?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumpedidos_estadoFieldUpdateOperationsInput | $Enums.pedidos_estado
   stock_descontado?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numero_factura?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1372,7 +1372,7 @@ export type pedidosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   envios?: boolean | Prisma.pedidos$enviosArgs<ExtArgs>
   movimientos_stock?: boolean | Prisma.pedidos$movimientos_stockArgs<ExtArgs>
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
   _count?: boolean | Prisma.PedidosCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pedidos"]>
 
@@ -1392,7 +1392,7 @@ export type pedidosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["pedidos"]>
 
 export type pedidosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1411,7 +1411,7 @@ export type pedidosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["pedidos"]>
 
 export type pedidosSelectScalar = {
@@ -1437,16 +1437,16 @@ export type pedidosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   envios?: boolean | Prisma.pedidos$enviosArgs<ExtArgs>
   movimientos_stock?: boolean | Prisma.pedidos$movimientos_stockArgs<ExtArgs>
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
   _count?: boolean | Prisma.PedidosCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type pedidosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
 }
 export type pedidosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   clientes?: boolean | Prisma.clientesDefaultArgs<ExtArgs>
-  empleados?: boolean | Prisma.empleadosDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.pedidos$empleadosArgs<ExtArgs>
 }
 
 export type $pedidosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1456,13 +1456,16 @@ export type $pedidosPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     envios: Prisma.$enviosPayload<ExtArgs> | null
     movimientos_stock: Prisma.$movimientos_stockPayload<ExtArgs>[]
     clientes: Prisma.$clientesPayload<ExtArgs>
-    empleados: Prisma.$empleadosPayload<ExtArgs>
+    empleados: Prisma.$empleadosPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     fecha: Date
     id_cliente: number
-    id_empleado: number
+    /**
+     * Opcional: ADMIN puede cargar pedido sin ficha de empleado
+     */
+    id_empleado: number | null
     estado: $Enums.pedidos_estado
     stock_descontado: boolean
     numero_factura: string | null
@@ -1871,7 +1874,7 @@ export interface Prisma__pedidosClient<T, Null = never, ExtArgs extends runtime.
   envios<T extends Prisma.pedidos$enviosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pedidos$enviosArgs<ExtArgs>>): Prisma.Prisma__enviosClient<runtime.Types.Result.GetResult<Prisma.$enviosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   movimientos_stock<T extends Prisma.pedidos$movimientos_stockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pedidos$movimientos_stockArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$movimientos_stockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientes<T extends Prisma.clientesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clientesDefaultArgs<ExtArgs>>): Prisma.Prisma__clientesClient<runtime.Types.Result.GetResult<Prisma.$clientesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  empleados<T extends Prisma.empleadosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleadosDefaultArgs<ExtArgs>>): Prisma.Prisma__empleadosClient<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  empleados<T extends Prisma.pedidos$empleadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pedidos$empleadosArgs<ExtArgs>>): Prisma.Prisma__empleadosClient<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2380,6 +2383,25 @@ export type pedidos$movimientos_stockArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.Movimientos_stockScalarFieldEnum | Prisma.Movimientos_stockScalarFieldEnum[]
+}
+
+/**
+ * pedidos.empleados
+ */
+export type pedidos$empleadosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the empleados
+   */
+  select?: Prisma.empleadosSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the empleados
+   */
+  omit?: Prisma.empleadosOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.empleadosInclude<ExtArgs> | null
+  where?: Prisma.empleadosWhereInput
 }
 
 /**

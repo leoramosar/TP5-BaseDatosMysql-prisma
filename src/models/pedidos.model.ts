@@ -9,6 +9,7 @@ import {
 } from '../helpers/stock.js';
 import { registrarAuditoria } from '../helpers/auditoria.js';
 import { toDateOrNull, toDateRequired } from '../helpers/fechas.js';
+import { nombreDisplayCliente } from '../helpers/persona.js';
 
 export const findAll = async (filtros: any = {}) => {
   const where: any = { activo: true };
@@ -28,11 +29,12 @@ export const findAll = async (filtros: any = {}) => {
       clientes: {
         select: {
           id: true,
-          nombre: true,
+          razon_social: true,
           direccion: true,
           id_localidad: true,
           telefono: true,
-          email: true
+          email: true,
+          user: { select: { nombre: true, apellido: true } }
         }
       },
       empleados: {
@@ -82,6 +84,14 @@ function aplanarEmpleado(emp: any) {
   };
 }
 
+function aplanarCliente(cli: any) {
+  if (!cli) return cli;
+  return {
+    ...cli,
+    nombre: nombreDisplayCliente(cli)
+  };
+}
+
 /** Totales + estado_envio legible para el front (sin inventar en el cliente) */
 function enriquecerPedidoRespuesta(pedido: any) {
   const base = conTotalesDesdeDetalle(pedido);
@@ -92,6 +102,7 @@ function enriquecerPedidoRespuesta(pedido: any) {
   }
   return {
     ...base,
+    clientes: aplanarCliente(base.clientes),
     empleados: aplanarEmpleado(base.empleados),
     estado_envio
   };
@@ -104,11 +115,12 @@ export const findById = async (id: number) => {
       clientes: {
         select: {
           id: true,
-          nombre: true,
+          razon_social: true,
           email: true,
           telefono: true,
           direccion: true,
-          id_localidad: true
+          id_localidad: true,
+          user: { select: { nombre: true, apellido: true } }
         }
       },
       empleados: {
@@ -298,7 +310,13 @@ export const createConItems = async (
     const full = await tx.pedidos.findFirst({
       where: { id: pedido.id },
       include: {
-        clientes: { select: { nombre: true } },
+        clientes: {
+          select: {
+            id: true,
+            razon_social: true,
+            user: { select: { nombre: true, apellido: true } }
+          }
+        },
         detalle_pedido: {
           include: { productos: { select: { id: true, nombre: true } } }
         },

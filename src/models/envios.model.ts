@@ -67,7 +67,14 @@ export const create = async (data: any, auditUser: any = {}) => {
   const pedido = await prisma.pedidos.findFirst({
     where: { id: body.id_pedido, activo: true },
     include: {
-      clientes: { select: { direccion: true, id_localidad: true, nombre: true } }
+      clientes: {
+        select: {
+          direccion: true,
+          id_localidad: true,
+          razon_social: true,
+          user: { select: { nombre: true, apellido: true } }
+        }
+      }
     }
   });
   if (!pedido) throw Object.assign(new Error('Pedido no encontrado'), { status: 404 });

@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model auditoria
- * Historial de cambios (auditoría)
+ * Historial de cambios (auditoría). usuario_id referencia lógica a users.id (sin FK rígida para no perder historial si se borra el user).
  */
 export type auditoriaModel = runtime.Types.Result.DefaultSelection<Prisma.$auditoriaPayload>
 

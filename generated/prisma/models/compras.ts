@@ -29,12 +29,14 @@ export type AggregateCompras = {
 export type ComprasAvgAggregateOutputType = {
   id: number | null
   id_proveedor: number | null
+  id_empleado: number | null
   total: runtime.Decimal | null
 }
 
 export type ComprasSumAggregateOutputType = {
   id: number | null
   id_proveedor: number | null
+  id_empleado: number | null
   total: runtime.Decimal | null
 }
 
@@ -42,6 +44,7 @@ export type ComprasMinAggregateOutputType = {
   id: number | null
   fecha: Date | null
   id_proveedor: number | null
+  id_empleado: number | null
   estado: $Enums.compras_estado | null
   total: runtime.Decimal | null
   activo: boolean | null
@@ -53,6 +56,7 @@ export type ComprasMaxAggregateOutputType = {
   id: number | null
   fecha: Date | null
   id_proveedor: number | null
+  id_empleado: number | null
   estado: $Enums.compras_estado | null
   total: runtime.Decimal | null
   activo: boolean | null
@@ -64,6 +68,7 @@ export type ComprasCountAggregateOutputType = {
   id: number
   fecha: number
   id_proveedor: number
+  id_empleado: number
   estado: number
   total: number
   activo: number
@@ -76,12 +81,14 @@ export type ComprasCountAggregateOutputType = {
 export type ComprasAvgAggregateInputType = {
   id?: true
   id_proveedor?: true
+  id_empleado?: true
   total?: true
 }
 
 export type ComprasSumAggregateInputType = {
   id?: true
   id_proveedor?: true
+  id_empleado?: true
   total?: true
 }
 
@@ -89,6 +96,7 @@ export type ComprasMinAggregateInputType = {
   id?: true
   fecha?: true
   id_proveedor?: true
+  id_empleado?: true
   estado?: true
   total?: true
   activo?: true
@@ -100,6 +108,7 @@ export type ComprasMaxAggregateInputType = {
   id?: true
   fecha?: true
   id_proveedor?: true
+  id_empleado?: true
   estado?: true
   total?: true
   activo?: true
@@ -111,6 +120,7 @@ export type ComprasCountAggregateInputType = {
   id?: true
   fecha?: true
   id_proveedor?: true
+  id_empleado?: true
   estado?: true
   total?: true
   activo?: true
@@ -209,6 +219,7 @@ export type ComprasGroupByOutputType = {
   id: number
   fecha: Date
   id_proveedor: number
+  id_empleado: number | null
   estado: $Enums.compras_estado
   total: runtime.Decimal | null
   activo: boolean
@@ -243,12 +254,14 @@ export type comprasWhereInput = {
   id?: Prisma.IntFilter<"compras"> | number
   fecha?: Prisma.DateTimeFilter<"compras"> | Date | string
   id_proveedor?: Prisma.IntFilter<"compras"> | number
+  id_empleado?: Prisma.IntNullableFilter<"compras"> | number | null
   estado?: Prisma.Enumcompras_estadoFilter<"compras"> | $Enums.compras_estado
   total?: Prisma.DecimalNullableFilter<"compras"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFilter<"compras"> | boolean
   createdAt?: Prisma.DateTimeFilter<"compras"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"compras"> | Date | string
   proveedores?: Prisma.XOR<Prisma.ProveedoresScalarRelationFilter, Prisma.proveedoresWhereInput>
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
   detalle_compra?: Prisma.Detalle_compraListRelationFilter
   movimientos_stock?: Prisma.Movimientos_stockListRelationFilter
 }
@@ -257,12 +270,14 @@ export type comprasOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   estado?: Prisma.SortOrder
   total?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   proveedores?: Prisma.proveedoresOrderByWithRelationInput
+  empleados?: Prisma.empleadosOrderByWithRelationInput
   detalle_compra?: Prisma.detalle_compraOrderByRelationAggregateInput
   movimientos_stock?: Prisma.movimientos_stockOrderByRelationAggregateInput
 }
@@ -274,12 +289,14 @@ export type comprasWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.comprasWhereInput | Prisma.comprasWhereInput[]
   fecha?: Prisma.DateTimeFilter<"compras"> | Date | string
   id_proveedor?: Prisma.IntFilter<"compras"> | number
+  id_empleado?: Prisma.IntNullableFilter<"compras"> | number | null
   estado?: Prisma.Enumcompras_estadoFilter<"compras"> | $Enums.compras_estado
   total?: Prisma.DecimalNullableFilter<"compras"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFilter<"compras"> | boolean
   createdAt?: Prisma.DateTimeFilter<"compras"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"compras"> | Date | string
   proveedores?: Prisma.XOR<Prisma.ProveedoresScalarRelationFilter, Prisma.proveedoresWhereInput>
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
   detalle_compra?: Prisma.Detalle_compraListRelationFilter
   movimientos_stock?: Prisma.Movimientos_stockListRelationFilter
 }, "id">
@@ -288,6 +305,7 @@ export type comprasOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   estado?: Prisma.SortOrder
   total?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
@@ -307,6 +325,7 @@ export type comprasScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"compras"> | number
   fecha?: Prisma.DateTimeWithAggregatesFilter<"compras"> | Date | string
   id_proveedor?: Prisma.IntWithAggregatesFilter<"compras"> | number
+  id_empleado?: Prisma.IntNullableWithAggregatesFilter<"compras"> | number | null
   estado?: Prisma.Enumcompras_estadoWithAggregatesFilter<"compras"> | $Enums.compras_estado
   total?: Prisma.DecimalNullableWithAggregatesFilter<"compras"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolWithAggregatesFilter<"compras"> | boolean
@@ -322,6 +341,7 @@ export type comprasCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   proveedores: Prisma.proveedoresCreateNestedOneWithoutComprasInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutComprasInput
   detalle_compra?: Prisma.detalle_compraCreateNestedManyWithoutComprasInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutComprasInput
 }
@@ -330,6 +350,7 @@ export type comprasUncheckedCreateInput = {
   id?: number
   fecha: Date | string
   id_proveedor: number
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -347,6 +368,7 @@ export type comprasUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proveedores?: Prisma.proveedoresUpdateOneRequiredWithoutComprasNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutComprasNestedInput
   detalle_compra?: Prisma.detalle_compraUpdateManyWithoutComprasNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutComprasNestedInput
 }
@@ -355,6 +377,7 @@ export type comprasUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -368,6 +391,7 @@ export type comprasCreateManyInput = {
   id?: number
   fecha: Date | string
   id_proveedor: number
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -388,6 +412,7 @@ export type comprasUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -414,6 +439,7 @@ export type comprasCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   estado?: Prisma.SortOrder
   total?: Prisma.SortOrder
   activo?: Prisma.SortOrder
@@ -424,6 +450,7 @@ export type comprasCountOrderByAggregateInput = {
 export type comprasAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -431,6 +458,7 @@ export type comprasMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   estado?: Prisma.SortOrder
   total?: Prisma.SortOrder
   activo?: Prisma.SortOrder
@@ -442,6 +470,7 @@ export type comprasMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fecha?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   estado?: Prisma.SortOrder
   total?: Prisma.SortOrder
   activo?: Prisma.SortOrder
@@ -452,12 +481,55 @@ export type comprasMinOrderByAggregateInput = {
 export type comprasSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_proveedor?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
 export type ComprasScalarRelationFilter = {
   is?: Prisma.comprasWhereInput
   isNot?: Prisma.comprasWhereInput
+}
+
+export type comprasCreateNestedManyWithoutEmpleadosInput = {
+  create?: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput> | Prisma.comprasCreateWithoutEmpleadosInput[] | Prisma.comprasUncheckedCreateWithoutEmpleadosInput[]
+  connectOrCreate?: Prisma.comprasCreateOrConnectWithoutEmpleadosInput | Prisma.comprasCreateOrConnectWithoutEmpleadosInput[]
+  createMany?: Prisma.comprasCreateManyEmpleadosInputEnvelope
+  connect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+}
+
+export type comprasUncheckedCreateNestedManyWithoutEmpleadosInput = {
+  create?: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput> | Prisma.comprasCreateWithoutEmpleadosInput[] | Prisma.comprasUncheckedCreateWithoutEmpleadosInput[]
+  connectOrCreate?: Prisma.comprasCreateOrConnectWithoutEmpleadosInput | Prisma.comprasCreateOrConnectWithoutEmpleadosInput[]
+  createMany?: Prisma.comprasCreateManyEmpleadosInputEnvelope
+  connect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+}
+
+export type comprasUpdateManyWithoutEmpleadosNestedInput = {
+  create?: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput> | Prisma.comprasCreateWithoutEmpleadosInput[] | Prisma.comprasUncheckedCreateWithoutEmpleadosInput[]
+  connectOrCreate?: Prisma.comprasCreateOrConnectWithoutEmpleadosInput | Prisma.comprasCreateOrConnectWithoutEmpleadosInput[]
+  upsert?: Prisma.comprasUpsertWithWhereUniqueWithoutEmpleadosInput | Prisma.comprasUpsertWithWhereUniqueWithoutEmpleadosInput[]
+  createMany?: Prisma.comprasCreateManyEmpleadosInputEnvelope
+  set?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  disconnect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  delete?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  connect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  update?: Prisma.comprasUpdateWithWhereUniqueWithoutEmpleadosInput | Prisma.comprasUpdateWithWhereUniqueWithoutEmpleadosInput[]
+  updateMany?: Prisma.comprasUpdateManyWithWhereWithoutEmpleadosInput | Prisma.comprasUpdateManyWithWhereWithoutEmpleadosInput[]
+  deleteMany?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
+}
+
+export type comprasUncheckedUpdateManyWithoutEmpleadosNestedInput = {
+  create?: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput> | Prisma.comprasCreateWithoutEmpleadosInput[] | Prisma.comprasUncheckedCreateWithoutEmpleadosInput[]
+  connectOrCreate?: Prisma.comprasCreateOrConnectWithoutEmpleadosInput | Prisma.comprasCreateOrConnectWithoutEmpleadosInput[]
+  upsert?: Prisma.comprasUpsertWithWhereUniqueWithoutEmpleadosInput | Prisma.comprasUpsertWithWhereUniqueWithoutEmpleadosInput[]
+  createMany?: Prisma.comprasCreateManyEmpleadosInputEnvelope
+  set?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  disconnect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  delete?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  connect?: Prisma.comprasWhereUniqueInput | Prisma.comprasWhereUniqueInput[]
+  update?: Prisma.comprasUpdateWithWhereUniqueWithoutEmpleadosInput | Prisma.comprasUpdateWithWhereUniqueWithoutEmpleadosInput[]
+  updateMany?: Prisma.comprasUpdateManyWithWhereWithoutEmpleadosInput | Prisma.comprasUpdateManyWithWhereWithoutEmpleadosInput[]
+  deleteMany?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
 }
 
 export type comprasCreateNestedManyWithoutProveedoresInput = {
@@ -536,6 +608,72 @@ export type comprasUpdateOneRequiredWithoutDetalle_compraNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.comprasUpdateToOneWithWhereWithoutDetalle_compraInput, Prisma.comprasUpdateWithoutDetalle_compraInput>, Prisma.comprasUncheckedUpdateWithoutDetalle_compraInput>
 }
 
+export type comprasCreateWithoutEmpleadosInput = {
+  fecha: Date | string
+  estado?: $Enums.compras_estado
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  proveedores: Prisma.proveedoresCreateNestedOneWithoutComprasInput
+  detalle_compra?: Prisma.detalle_compraCreateNestedManyWithoutComprasInput
+  movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutComprasInput
+}
+
+export type comprasUncheckedCreateWithoutEmpleadosInput = {
+  id?: number
+  fecha: Date | string
+  id_proveedor: number
+  estado?: $Enums.compras_estado
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  detalle_compra?: Prisma.detalle_compraUncheckedCreateNestedManyWithoutComprasInput
+  movimientos_stock?: Prisma.movimientos_stockUncheckedCreateNestedManyWithoutComprasInput
+}
+
+export type comprasCreateOrConnectWithoutEmpleadosInput = {
+  where: Prisma.comprasWhereUniqueInput
+  create: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput>
+}
+
+export type comprasCreateManyEmpleadosInputEnvelope = {
+  data: Prisma.comprasCreateManyEmpleadosInput | Prisma.comprasCreateManyEmpleadosInput[]
+  skipDuplicates?: boolean
+}
+
+export type comprasUpsertWithWhereUniqueWithoutEmpleadosInput = {
+  where: Prisma.comprasWhereUniqueInput
+  update: Prisma.XOR<Prisma.comprasUpdateWithoutEmpleadosInput, Prisma.comprasUncheckedUpdateWithoutEmpleadosInput>
+  create: Prisma.XOR<Prisma.comprasCreateWithoutEmpleadosInput, Prisma.comprasUncheckedCreateWithoutEmpleadosInput>
+}
+
+export type comprasUpdateWithWhereUniqueWithoutEmpleadosInput = {
+  where: Prisma.comprasWhereUniqueInput
+  data: Prisma.XOR<Prisma.comprasUpdateWithoutEmpleadosInput, Prisma.comprasUncheckedUpdateWithoutEmpleadosInput>
+}
+
+export type comprasUpdateManyWithWhereWithoutEmpleadosInput = {
+  where: Prisma.comprasScalarWhereInput
+  data: Prisma.XOR<Prisma.comprasUpdateManyMutationInput, Prisma.comprasUncheckedUpdateManyWithoutEmpleadosInput>
+}
+
+export type comprasScalarWhereInput = {
+  AND?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
+  OR?: Prisma.comprasScalarWhereInput[]
+  NOT?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
+  id?: Prisma.IntFilter<"compras"> | number
+  fecha?: Prisma.DateTimeFilter<"compras"> | Date | string
+  id_proveedor?: Prisma.IntFilter<"compras"> | number
+  id_empleado?: Prisma.IntNullableFilter<"compras"> | number | null
+  estado?: Prisma.Enumcompras_estadoFilter<"compras"> | $Enums.compras_estado
+  total?: Prisma.DecimalNullableFilter<"compras"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: Prisma.BoolFilter<"compras"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"compras"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"compras"> | Date | string
+}
+
 export type comprasCreateWithoutProveedoresInput = {
   fecha: Date | string
   estado?: $Enums.compras_estado
@@ -543,6 +681,7 @@ export type comprasCreateWithoutProveedoresInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  empleados?: Prisma.empleadosCreateNestedOneWithoutComprasInput
   detalle_compra?: Prisma.detalle_compraCreateNestedManyWithoutComprasInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutComprasInput
 }
@@ -550,6 +689,7 @@ export type comprasCreateWithoutProveedoresInput = {
 export type comprasUncheckedCreateWithoutProveedoresInput = {
   id?: number
   fecha: Date | string
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -585,20 +725,6 @@ export type comprasUpdateManyWithWhereWithoutProveedoresInput = {
   data: Prisma.XOR<Prisma.comprasUpdateManyMutationInput, Prisma.comprasUncheckedUpdateManyWithoutProveedoresInput>
 }
 
-export type comprasScalarWhereInput = {
-  AND?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
-  OR?: Prisma.comprasScalarWhereInput[]
-  NOT?: Prisma.comprasScalarWhereInput | Prisma.comprasScalarWhereInput[]
-  id?: Prisma.IntFilter<"compras"> | number
-  fecha?: Prisma.DateTimeFilter<"compras"> | Date | string
-  id_proveedor?: Prisma.IntFilter<"compras"> | number
-  estado?: Prisma.Enumcompras_estadoFilter<"compras"> | $Enums.compras_estado
-  total?: Prisma.DecimalNullableFilter<"compras"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  activo?: Prisma.BoolFilter<"compras"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"compras"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"compras"> | Date | string
-}
-
 export type comprasCreateWithoutMovimientos_stockInput = {
   fecha: Date | string
   estado?: $Enums.compras_estado
@@ -607,6 +733,7 @@ export type comprasCreateWithoutMovimientos_stockInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   proveedores: Prisma.proveedoresCreateNestedOneWithoutComprasInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutComprasInput
   detalle_compra?: Prisma.detalle_compraCreateNestedManyWithoutComprasInput
 }
 
@@ -614,6 +741,7 @@ export type comprasUncheckedCreateWithoutMovimientos_stockInput = {
   id?: number
   fecha: Date | string
   id_proveedor: number
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -646,6 +774,7 @@ export type comprasUpdateWithoutMovimientos_stockInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proveedores?: Prisma.proveedoresUpdateOneRequiredWithoutComprasNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutComprasNestedInput
   detalle_compra?: Prisma.detalle_compraUpdateManyWithoutComprasNestedInput
 }
 
@@ -653,6 +782,7 @@ export type comprasUncheckedUpdateWithoutMovimientos_stockInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -669,6 +799,7 @@ export type comprasCreateWithoutDetalle_compraInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   proveedores: Prisma.proveedoresCreateNestedOneWithoutComprasInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutComprasInput
   movimientos_stock?: Prisma.movimientos_stockCreateNestedManyWithoutComprasInput
 }
 
@@ -676,6 +807,7 @@ export type comprasUncheckedCreateWithoutDetalle_compraInput = {
   id?: number
   fecha: Date | string
   id_proveedor: number
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -708,6 +840,7 @@ export type comprasUpdateWithoutDetalle_compraInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proveedores?: Prisma.proveedoresUpdateOneRequiredWithoutComprasNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutComprasNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutComprasNestedInput
 }
 
@@ -715,6 +848,7 @@ export type comprasUncheckedUpdateWithoutDetalle_compraInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -723,9 +857,57 @@ export type comprasUncheckedUpdateWithoutDetalle_compraInput = {
   movimientos_stock?: Prisma.movimientos_stockUncheckedUpdateManyWithoutComprasNestedInput
 }
 
+export type comprasCreateManyEmpleadosInput = {
+  id?: number
+  fecha: Date | string
+  id_proveedor: number
+  estado?: $Enums.compras_estado
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type comprasUpdateWithoutEmpleadosInput = {
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
+  total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  proveedores?: Prisma.proveedoresUpdateOneRequiredWithoutComprasNestedInput
+  detalle_compra?: Prisma.detalle_compraUpdateManyWithoutComprasNestedInput
+  movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutComprasNestedInput
+}
+
+export type comprasUncheckedUpdateWithoutEmpleadosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
+  total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  detalle_compra?: Prisma.detalle_compraUncheckedUpdateManyWithoutComprasNestedInput
+  movimientos_stock?: Prisma.movimientos_stockUncheckedUpdateManyWithoutComprasNestedInput
+}
+
+export type comprasUncheckedUpdateManyWithoutEmpleadosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id_proveedor?: Prisma.IntFieldUpdateOperationsInput | number
+  estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
+  total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type comprasCreateManyProveedoresInput = {
   id?: number
   fecha: Date | string
+  id_empleado?: number | null
   estado?: $Enums.compras_estado
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: boolean
@@ -740,6 +922,7 @@ export type comprasUpdateWithoutProveedoresInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  empleados?: Prisma.empleadosUpdateOneWithoutComprasNestedInput
   detalle_compra?: Prisma.detalle_compraUpdateManyWithoutComprasNestedInput
   movimientos_stock?: Prisma.movimientos_stockUpdateManyWithoutComprasNestedInput
 }
@@ -747,6 +930,7 @@ export type comprasUpdateWithoutProveedoresInput = {
 export type comprasUncheckedUpdateWithoutProveedoresInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -759,6 +943,7 @@ export type comprasUncheckedUpdateWithoutProveedoresInput = {
 export type comprasUncheckedUpdateManyWithoutProveedoresInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   estado?: Prisma.Enumcompras_estadoFieldUpdateOperationsInput | $Enums.compras_estado
   total?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -810,12 +995,14 @@ export type comprasSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   fecha?: boolean
   id_proveedor?: boolean
+  id_empleado?: boolean
   estado?: boolean
   total?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
   detalle_compra?: boolean | Prisma.compras$detalle_compraArgs<ExtArgs>
   movimientos_stock?: boolean | Prisma.compras$movimientos_stockArgs<ExtArgs>
   _count?: boolean | Prisma.ComprasCountOutputTypeDefaultArgs<ExtArgs>
@@ -825,30 +1012,35 @@ export type comprasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   fecha?: boolean
   id_proveedor?: boolean
+  id_empleado?: boolean
   estado?: boolean
   total?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["compras"]>
 
 export type comprasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fecha?: boolean
   id_proveedor?: boolean
+  id_empleado?: boolean
   estado?: boolean
   total?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["compras"]>
 
 export type comprasSelectScalar = {
   id?: boolean
   fecha?: boolean
   id_proveedor?: boolean
+  id_empleado?: boolean
   estado?: boolean
   total?: boolean
   activo?: boolean
@@ -856,24 +1048,28 @@ export type comprasSelectScalar = {
   updatedAt?: boolean
 }
 
-export type comprasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fecha" | "id_proveedor" | "estado" | "total" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["compras"]>
+export type comprasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fecha" | "id_proveedor" | "id_empleado" | "estado" | "total" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["compras"]>
 export type comprasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
   detalle_compra?: boolean | Prisma.compras$detalle_compraArgs<ExtArgs>
   movimientos_stock?: boolean | Prisma.compras$movimientos_stockArgs<ExtArgs>
   _count?: boolean | Prisma.ComprasCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type comprasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
 }
 export type comprasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   proveedores?: boolean | Prisma.proveedoresDefaultArgs<ExtArgs>
+  empleados?: boolean | Prisma.compras$empleadosArgs<ExtArgs>
 }
 
 export type $comprasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "compras"
   objects: {
     proveedores: Prisma.$proveedoresPayload<ExtArgs>
+    empleados: Prisma.$empleadosPayload<ExtArgs> | null
     detalle_compra: Prisma.$detalle_compraPayload<ExtArgs>[]
     movimientos_stock: Prisma.$movimientos_stockPayload<ExtArgs>[]
   }
@@ -881,6 +1077,10 @@ export type $comprasPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     fecha: Date
     id_proveedor: number
+    /**
+     * Quién registró / recibió la compra (opcional)
+     */
+    id_empleado: number | null
     estado: $Enums.compras_estado
     total: runtime.Decimal | null
     activo: boolean
@@ -1281,6 +1481,7 @@ readonly fields: comprasFieldRefs;
 export interface Prisma__comprasClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   proveedores<T extends Prisma.proveedoresDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.proveedoresDefaultArgs<ExtArgs>>): Prisma.Prisma__proveedoresClient<runtime.Types.Result.GetResult<Prisma.$proveedoresPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  empleados<T extends Prisma.compras$empleadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.compras$empleadosArgs<ExtArgs>>): Prisma.Prisma__empleadosClient<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   detalle_compra<T extends Prisma.compras$detalle_compraArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.compras$detalle_compraArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$detalle_compraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movimientos_stock<T extends Prisma.compras$movimientos_stockArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.compras$movimientos_stockArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$movimientos_stockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1315,6 +1516,7 @@ export interface comprasFieldRefs {
   readonly id: Prisma.FieldRef<"compras", 'Int'>
   readonly fecha: Prisma.FieldRef<"compras", 'DateTime'>
   readonly id_proveedor: Prisma.FieldRef<"compras", 'Int'>
+  readonly id_empleado: Prisma.FieldRef<"compras", 'Int'>
   readonly estado: Prisma.FieldRef<"compras", 'compras_estado'>
   readonly total: Prisma.FieldRef<"compras", 'Decimal'>
   readonly activo: Prisma.FieldRef<"compras", 'Boolean'>
@@ -1718,6 +1920,25 @@ export type comprasDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many compras to delete.
    */
   limit?: number
+}
+
+/**
+ * compras.empleados
+ */
+export type compras$empleadosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the empleados
+   */
+  select?: Prisma.empleadosSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the empleados
+   */
+  omit?: Prisma.empleadosOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.empleadosInclude<ExtArgs> | null
+  where?: Prisma.empleadosWhereInput
 }
 
 /**

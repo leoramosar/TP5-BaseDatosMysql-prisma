@@ -1934,7 +1934,7 @@ export type CategoriasScalarFieldEnum = (typeof CategoriasScalarFieldEnum)[keyof
 
 export const ClientesScalarFieldEnum = {
   id: 'id',
-  nombre: 'nombre',
+  razon_social: 'razon_social',
   cuit: 'cuit',
   telefono: 'telefono',
   email: 'email',
@@ -2144,6 +2144,7 @@ export const ComprasScalarFieldEnum = {
   id: 'id',
   fecha: 'fecha',
   id_proveedor: 'id_proveedor',
+  id_empleado: 'id_empleado',
   estado: 'estado',
   total: 'total',
   activo: 'activo',

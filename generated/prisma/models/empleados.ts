@@ -282,6 +282,7 @@ export type empleadosWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
+  compras?: Prisma.ComprasListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   empleado_permisos?: Prisma.Empleado_permisosListRelationFilter
@@ -301,6 +302,7 @@ export type empleadosOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
+  compras?: Prisma.comprasOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
   user?: Prisma.userOrderByWithRelationInput
   empleado_permisos?: Prisma.empleado_permisosOrderByRelationAggregateInput
@@ -323,6 +325,7 @@ export type empleadosWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"empleados"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
+  compras?: Prisma.ComprasListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   empleado_permisos?: Prisma.Empleado_permisosListRelationFilter
@@ -378,6 +381,7 @@ export type empleadosCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasCreateNestedManyWithoutEmpleadosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
   user?: Prisma.userCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosCreateNestedManyWithoutEmpleadosInput
@@ -397,6 +401,7 @@ export type empleadosUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutEmpleadosInput
   user?: Prisma.userUncheckedCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedCreateNestedManyWithoutEmpleadosInput
 }
@@ -413,6 +418,7 @@ export type empleadosUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutEmpleadosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
   user?: Prisma.userUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUpdateManyWithoutEmpleadosNestedInput
@@ -432,6 +438,7 @@ export type empleadosUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutEmpleadosNestedInput
   user?: Prisma.userUncheckedUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedUpdateManyWithoutEmpleadosNestedInput
 }
@@ -626,10 +633,12 @@ export type empleadosCreateNestedOneWithoutPedidosInput = {
   connect?: Prisma.empleadosWhereUniqueInput
 }
 
-export type empleadosUpdateOneRequiredWithoutPedidosNestedInput = {
+export type empleadosUpdateOneWithoutPedidosNestedInput = {
   create?: Prisma.XOR<Prisma.empleadosCreateWithoutPedidosInput, Prisma.empleadosUncheckedCreateWithoutPedidosInput>
   connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutPedidosInput
   upsert?: Prisma.empleadosUpsertWithoutPedidosInput
+  disconnect?: Prisma.empleadosWhereInput | boolean
+  delete?: Prisma.empleadosWhereInput | boolean
   connect?: Prisma.empleadosWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.empleadosUpdateToOneWithWhereWithoutPedidosInput, Prisma.empleadosUpdateWithoutPedidosInput>, Prisma.empleadosUncheckedUpdateWithoutPedidosInput>
 }
@@ -650,6 +659,22 @@ export type empleadosUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.empleadosUpdateToOneWithWhereWithoutUserInput, Prisma.empleadosUpdateWithoutUserInput>, Prisma.empleadosUncheckedUpdateWithoutUserInput>
 }
 
+export type empleadosCreateNestedOneWithoutComprasInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutComprasInput, Prisma.empleadosUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutComprasInput
+  connect?: Prisma.empleadosWhereUniqueInput
+}
+
+export type empleadosUpdateOneWithoutComprasNestedInput = {
+  create?: Prisma.XOR<Prisma.empleadosCreateWithoutComprasInput, Prisma.empleadosUncheckedCreateWithoutComprasInput>
+  connectOrCreate?: Prisma.empleadosCreateOrConnectWithoutComprasInput
+  upsert?: Prisma.empleadosUpsertWithoutComprasInput
+  disconnect?: Prisma.empleadosWhereInput | boolean
+  delete?: Prisma.empleadosWhereInput | boolean
+  connect?: Prisma.empleadosWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.empleadosUpdateToOneWithWhereWithoutComprasInput, Prisma.empleadosUpdateWithoutComprasInput>, Prisma.empleadosUncheckedUpdateWithoutComprasInput>
+}
+
 export type empleadosCreateWithoutLocalidadInput = {
   puesto: string
   salario: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -662,6 +687,7 @@ export type empleadosCreateWithoutLocalidadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasCreateNestedManyWithoutEmpleadosInput
   user?: Prisma.userCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosCreateNestedManyWithoutEmpleadosInput
 }
@@ -679,6 +705,7 @@ export type empleadosUncheckedCreateWithoutLocalidadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutEmpleadosInput
   user?: Prisma.userUncheckedCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedCreateNestedManyWithoutEmpleadosInput
 }
@@ -739,6 +766,7 @@ export type empleadosCreateWithoutEmpleado_permisosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasCreateNestedManyWithoutEmpleadosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
   user?: Prisma.userCreateNestedOneWithoutEmpleadosInput
 }
@@ -757,6 +785,7 @@ export type empleadosUncheckedCreateWithoutEmpleado_permisosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutEmpleadosInput
   user?: Prisma.userUncheckedCreateNestedOneWithoutEmpleadosInput
 }
 
@@ -788,6 +817,7 @@ export type empleadosUpdateWithoutEmpleado_permisosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutEmpleadosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
   user?: Prisma.userUpdateOneWithoutEmpleadosNestedInput
 }
@@ -806,6 +836,7 @@ export type empleadosUncheckedUpdateWithoutEmpleado_permisosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutEmpleadosNestedInput
   user?: Prisma.userUncheckedUpdateOneWithoutEmpleadosNestedInput
 }
 
@@ -820,6 +851,7 @@ export type empleadosCreateWithoutPedidosInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  compras?: Prisma.comprasCreateNestedManyWithoutEmpleadosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
   user?: Prisma.userCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosCreateNestedManyWithoutEmpleadosInput
@@ -838,6 +870,7 @@ export type empleadosUncheckedCreateWithoutPedidosInput = {
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutEmpleadosInput
   user?: Prisma.userUncheckedCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedCreateNestedManyWithoutEmpleadosInput
 }
@@ -869,6 +902,7 @@ export type empleadosUpdateWithoutPedidosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  compras?: Prisma.comprasUpdateManyWithoutEmpleadosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
   user?: Prisma.userUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUpdateManyWithoutEmpleadosNestedInput
@@ -887,6 +921,7 @@ export type empleadosUncheckedUpdateWithoutPedidosInput = {
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutEmpleadosNestedInput
   user?: Prisma.userUncheckedUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedUpdateManyWithoutEmpleadosNestedInput
 }
@@ -903,6 +938,7 @@ export type empleadosCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasCreateNestedManyWithoutEmpleadosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosCreateNestedManyWithoutEmpleadosInput
 }
@@ -921,6 +957,7 @@ export type empleadosUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+  compras?: Prisma.comprasUncheckedCreateNestedManyWithoutEmpleadosInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedCreateNestedManyWithoutEmpleadosInput
 }
 
@@ -952,6 +989,7 @@ export type empleadosUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutEmpleadosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUpdateManyWithoutEmpleadosNestedInput
 }
@@ -970,6 +1008,93 @@ export type empleadosUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutEmpleadosNestedInput
+  empleado_permisos?: Prisma.empleado_permisosUncheckedUpdateManyWithoutEmpleadosNestedInput
+}
+
+export type empleadosCreateWithoutComprasInput = {
+  puesto: string
+  salario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso: Date | string
+  fecha_nacimiento?: Date | string | null
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  alta_rrhh?: boolean
+  perfil_completo?: boolean
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosCreateNestedManyWithoutEmpleadosInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutEmpleadosInput
+  user?: Prisma.userCreateNestedOneWithoutEmpleadosInput
+  empleado_permisos?: Prisma.empleado_permisosCreateNestedManyWithoutEmpleadosInput
+}
+
+export type empleadosUncheckedCreateWithoutComprasInput = {
+  id?: number
+  puesto: string
+  salario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso: Date | string
+  fecha_nacimiento?: Date | string | null
+  tipo_contrato?: $Enums.tipo_contrato_empleado
+  id_localidad?: number | null
+  alta_rrhh?: boolean
+  perfil_completo?: boolean
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutEmpleadosInput
+  user?: Prisma.userUncheckedCreateNestedOneWithoutEmpleadosInput
+  empleado_permisos?: Prisma.empleado_permisosUncheckedCreateNestedManyWithoutEmpleadosInput
+}
+
+export type empleadosCreateOrConnectWithoutComprasInput = {
+  where: Prisma.empleadosWhereUniqueInput
+  create: Prisma.XOR<Prisma.empleadosCreateWithoutComprasInput, Prisma.empleadosUncheckedCreateWithoutComprasInput>
+}
+
+export type empleadosUpsertWithoutComprasInput = {
+  update: Prisma.XOR<Prisma.empleadosUpdateWithoutComprasInput, Prisma.empleadosUncheckedUpdateWithoutComprasInput>
+  create: Prisma.XOR<Prisma.empleadosCreateWithoutComprasInput, Prisma.empleadosUncheckedCreateWithoutComprasInput>
+  where?: Prisma.empleadosWhereInput
+}
+
+export type empleadosUpdateToOneWithWhereWithoutComprasInput = {
+  where?: Prisma.empleadosWhereInput
+  data: Prisma.XOR<Prisma.empleadosUpdateWithoutComprasInput, Prisma.empleadosUncheckedUpdateWithoutComprasInput>
+}
+
+export type empleadosUpdateWithoutComprasInput = {
+  puesto?: Prisma.StringFieldUpdateOperationsInput | string
+  salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  alta_rrhh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  perfil_completo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutEmpleadosNestedInput
+  user?: Prisma.userUpdateOneWithoutEmpleadosNestedInput
+  empleado_permisos?: Prisma.empleado_permisosUpdateManyWithoutEmpleadosNestedInput
+}
+
+export type empleadosUncheckedUpdateWithoutComprasInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  puesto?: Prisma.StringFieldUpdateOperationsInput | string
+  salario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fecha_ingreso?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fecha_nacimiento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tipo_contrato?: Prisma.Enumtipo_contrato_empleadoFieldUpdateOperationsInput | $Enums.tipo_contrato_empleado
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alta_rrhh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  perfil_completo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+  user?: Prisma.userUncheckedUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedUpdateManyWithoutEmpleadosNestedInput
 }
 
@@ -999,6 +1124,7 @@ export type empleadosUpdateWithoutLocalidadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUpdateManyWithoutEmpleadosNestedInput
   user?: Prisma.userUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUpdateManyWithoutEmpleadosNestedInput
 }
@@ -1016,6 +1142,7 @@ export type empleadosUncheckedUpdateWithoutLocalidadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutEmpleadosNestedInput
+  compras?: Prisma.comprasUncheckedUpdateManyWithoutEmpleadosNestedInput
   user?: Prisma.userUncheckedUpdateOneWithoutEmpleadosNestedInput
   empleado_permisos?: Prisma.empleado_permisosUncheckedUpdateManyWithoutEmpleadosNestedInput
 }
@@ -1041,11 +1168,13 @@ export type empleadosUncheckedUpdateManyWithoutLocalidadInput = {
 
 export type EmpleadosCountOutputType = {
   pedidos: number
+  compras: number
   empleado_permisos: number
 }
 
 export type EmpleadosCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | EmpleadosCountOutputTypeCountPedidosArgs
+  compras?: boolean | EmpleadosCountOutputTypeCountComprasArgs
   empleado_permisos?: boolean | EmpleadosCountOutputTypeCountEmpleado_permisosArgs
 }
 
@@ -1064,6 +1193,13 @@ export type EmpleadosCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type EmpleadosCountOutputTypeCountPedidosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.pedidosWhereInput
+}
+
+/**
+ * EmpleadosCountOutputType without action
+ */
+export type EmpleadosCountOutputTypeCountComprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.comprasWhereInput
 }
 
 /**
@@ -1088,6 +1224,7 @@ export type empleadosSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   createdAt?: boolean
   updatedAt?: boolean
   pedidos?: boolean | Prisma.empleados$pedidosArgs<ExtArgs>
+  compras?: boolean | Prisma.empleados$comprasArgs<ExtArgs>
   localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
   user?: boolean | Prisma.empleados$userArgs<ExtArgs>
   empleado_permisos?: boolean | Prisma.empleados$empleado_permisosArgs<ExtArgs>
@@ -1144,6 +1281,7 @@ export type empleadosSelectScalar = {
 export type empleadosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "puesto" | "salario" | "fecha_ingreso" | "fecha_nacimiento" | "tipo_contrato" | "id_localidad" | "alta_rrhh" | "perfil_completo" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["empleados"]>
 export type empleadosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.empleados$pedidosArgs<ExtArgs>
+  compras?: boolean | Prisma.empleados$comprasArgs<ExtArgs>
   localidad?: boolean | Prisma.empleados$localidadArgs<ExtArgs>
   user?: boolean | Prisma.empleados$userArgs<ExtArgs>
   empleado_permisos?: boolean | Prisma.empleados$empleado_permisosArgs<ExtArgs>
@@ -1160,6 +1298,7 @@ export type $empleadosPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "empleados"
   objects: {
     pedidos: Prisma.$pedidosPayload<ExtArgs>[]
+    compras: Prisma.$comprasPayload<ExtArgs>[]
     localidad: Prisma.$localidadPayload<ExtArgs> | null
     user: Prisma.$userPayload<ExtArgs> | null
     empleado_permisos: Prisma.$empleado_permisosPayload<ExtArgs>[]
@@ -1578,6 +1717,7 @@ readonly fields: empleadosFieldRefs;
 export interface Prisma__empleadosClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pedidos<T extends Prisma.empleados$pedidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$pedidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  compras<T extends Prisma.empleados$comprasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$comprasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$comprasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   localidad<T extends Prisma.empleados$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.empleados$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$userArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   empleado_permisos<T extends Prisma.empleados$empleado_permisosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.empleados$empleado_permisosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$empleado_permisosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2044,6 +2184,30 @@ export type empleados$pedidosArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PedidosScalarFieldEnum | Prisma.PedidosScalarFieldEnum[]
+}
+
+/**
+ * empleados.compras
+ */
+export type empleados$comprasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the compras
+   */
+  select?: Prisma.comprasSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the compras
+   */
+  omit?: Prisma.comprasOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.comprasInclude<ExtArgs> | null
+  where?: Prisma.comprasWhereInput
+  orderBy?: Prisma.comprasOrderByWithRelationInput | Prisma.comprasOrderByWithRelationInput[]
+  cursor?: Prisma.comprasWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ComprasScalarFieldEnum | Prisma.ComprasScalarFieldEnum[]
 }
 
 /**

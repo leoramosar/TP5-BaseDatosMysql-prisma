@@ -39,8 +39,8 @@ export type sucursales = Prisma.sucursalesModel
 export type categorias = Prisma.categoriasModel
 /**
  * Model clientes
- * Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
- * Persona de contacto (nombre/apellido/email login) vive en `users`.
+ * Cliente comercial. Persona de contacto = `users` (nombre/apellido).
+ * Si es empresa, completar `razon_social`. Vacío = persona (display desde user).
  */
 export type clientes = Prisma.clientesModel
 /**
@@ -96,7 +96,7 @@ export type proveedores = Prisma.proveedoresModel
 export type user = Prisma.userModel
 /**
  * Model auditoria
- * Historial de cambios (auditoría)
+ * Historial de cambios (auditoría). usuario_id referencia lógica a users.id (sin FK rígida para no perder historial si se borra el user).
  */
 export type auditoria = Prisma.auditoriaModel
 /**
