@@ -1,7 +1,8 @@
 # TP5 — Distribuidora Prisma
 
 API REST con Express + Prisma. La base de datos es **PostgreSQL** (local o en la nube con Supabase).  
-El front está en la carpeta hermana `front-distribuidora`: es HTML/JS estático, **sin `npm install` ni `node_modules`**. Se abre con Live Server.
+El front es HTML/JS estático (**sin `npm install` ni `node_modules`**). Se abre con Live Server.  
+Repo del frontend: https://github.com/leoramosar/distribuidora_frontend
 
 ---
 
@@ -68,10 +69,10 @@ Postman: `postman_collection.json` + `postman_environment.json` en esta misma ca
 
 ## 2. Front
 
-Carpeta: `../front-distribuidora` (al lado de este proyecto).
+Repo: https://github.com/leoramosar/distribuidora_frontend
 
 No es un proyecto Node. No hay que instalar nada.  
-Abrir esa carpeta en el editor → click derecho en `index.html` → **Open with Live Server**.
+Clonar / abrir esa carpeta en el editor → click derecho en `index.html` → **Open with Live Server**.
 
 `index.html` manda al login o al home según si hay sesión.  
 La URL de la API está en `js/api.js` (`http://localhost:3000`), así que el backend tiene que estar corriendo.
