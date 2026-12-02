@@ -161,6 +161,13 @@ export type IntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
+export type Enumapproval_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.approval_status | Prisma.Enumapproval_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel> | $Enums.approval_status
+}
+
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -175,6 +182,16 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type Enumapproval_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.approval_status | Prisma.Enumapproval_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumapproval_statusWithAggregatesFilter<$PrismaModel> | $Enums.approval_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel>
 }
 
 export type DecimalFilter<$PrismaModel = never> = {
@@ -204,23 +221,6 @@ export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
 }
 
-export type Enumtipo_contrato_empleadoFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
-}
-
-export type Enumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
-}
-
 export type DateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -232,18 +232,11 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
-export type Enumtipo_envioFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_envio | Prisma.Enumtipo_envioFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_envioFilter<$PrismaModel> | $Enums.tipo_envio
-}
-
-export type Enumenvios_estadoFilter<$PrismaModel = never> = {
-  equals?: $Enums.envios_estado | Prisma.Enumenvios_estadoFieldRefInput<$PrismaModel>
-  in?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumenvios_estadoFilter<$PrismaModel> | $Enums.envios_estado
+export type Enumtipo_contrato_empleadoFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
 }
 
 export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -258,6 +251,30 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type Enumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
+}
+
+export type Enumtipo_envioFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_envio | Prisma.Enumtipo_envioFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_envioFilter<$PrismaModel> | $Enums.tipo_envio
+}
+
+export type Enumenvios_estadoFilter<$PrismaModel = never> = {
+  equals?: $Enums.envios_estado | Prisma.Enumenvios_estadoFieldRefInput<$PrismaModel>
+  in?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumenvios_estadoFilter<$PrismaModel> | $Enums.envios_estado
 }
 
 export type Enumtipo_envioWithAggregatesFilter<$PrismaModel = never> = {
@@ -331,6 +348,13 @@ export type EnumRoleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
 }
 
+export type Enumaccount_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.account_status | Prisma.Enumaccount_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel> | $Enums.account_status
+}
+
 export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
   in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
@@ -339,6 +363,16 @@ export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type Enumaccount_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.account_status | Prisma.Enumaccount_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumaccount_statusWithAggregatesFilter<$PrismaModel> | $Enums.account_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel>
 }
 
 export type Enummovimiento_stock_tipoFilter<$PrismaModel = never> = {
@@ -524,6 +558,13 @@ export type NestedIntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
+export type NestedEnumapproval_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.approval_status | Prisma.Enumapproval_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel> | $Enums.approval_status
+}
+
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -549,6 +590,16 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumapproval_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.approval_status | Prisma.Enumapproval_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.approval_status[] | Prisma.ListEnumapproval_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumapproval_statusWithAggregatesFilter<$PrismaModel> | $Enums.approval_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumapproval_statusFilter<$PrismaModel>
 }
 
 export type NestedDecimalFilter<$PrismaModel = never> = {
@@ -578,23 +629,6 @@ export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
 }
 
-export type NestedEnumtipo_contrato_empleadoFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
-}
-
-export type NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
-}
-
 export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   equals?: Date | string | Prisma.DateTimeFieldRefInput<$PrismaModel> | null
   in?: Date[] | string[] | Prisma.ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -606,18 +640,11 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
-export type NestedEnumtipo_envioFilter<$PrismaModel = never> = {
-  equals?: $Enums.tipo_envio | Prisma.Enumtipo_envioFieldRefInput<$PrismaModel>
-  in?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
-  notIn?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumtipo_envioFilter<$PrismaModel> | $Enums.tipo_envio
-}
-
-export type NestedEnumenvios_estadoFilter<$PrismaModel = never> = {
-  equals?: $Enums.envios_estado | Prisma.Enumenvios_estadoFieldRefInput<$PrismaModel>
-  in?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumenvios_estadoFilter<$PrismaModel> | $Enums.envios_estado
+export type NestedEnumtipo_contrato_empleadoFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
 }
 
 export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -632,6 +659,30 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_contrato_empleado | Prisma.Enumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_contrato_empleado[] | Prisma.ListEnumtipo_contrato_empleadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_contrato_empleadoWithAggregatesFilter<$PrismaModel> | $Enums.tipo_contrato_empleado
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumtipo_contrato_empleadoFilter<$PrismaModel>
+}
+
+export type NestedEnumtipo_envioFilter<$PrismaModel = never> = {
+  equals?: $Enums.tipo_envio | Prisma.Enumtipo_envioFieldRefInput<$PrismaModel>
+  in?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
+  notIn?: $Enums.tipo_envio[] | Prisma.ListEnumtipo_envioFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumtipo_envioFilter<$PrismaModel> | $Enums.tipo_envio
+}
+
+export type NestedEnumenvios_estadoFilter<$PrismaModel = never> = {
+  equals?: $Enums.envios_estado | Prisma.Enumenvios_estadoFieldRefInput<$PrismaModel>
+  in?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.envios_estado[] | Prisma.ListEnumenvios_estadoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumenvios_estadoFilter<$PrismaModel> | $Enums.envios_estado
 }
 
 export type NestedEnumtipo_envioWithAggregatesFilter<$PrismaModel = never> = {
@@ -705,6 +756,13 @@ export type NestedEnumRoleFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
 }
 
+export type NestedEnumaccount_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.account_status | Prisma.Enumaccount_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel> | $Enums.account_status
+}
+
 export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel>
   in?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
@@ -713,6 +771,16 @@ export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumaccount_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.account_status | Prisma.Enumaccount_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.account_status[] | Prisma.ListEnumaccount_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumaccount_statusWithAggregatesFilter<$PrismaModel> | $Enums.account_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumaccount_statusFilter<$PrismaModel>
 }
 
 export type NestedEnummovimiento_stock_tipoFilter<$PrismaModel = never> = {

@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import * as model from '../models/clientes.model.js';
 
 export const getAll = async (req: Request, res: Response, next: NextFunction) => {
-  try { res.json(await model.findAll()); } catch (e) { next(e); }
+  try { res.json(await model.findAll(req.query)); } catch (e) { next(e); }
 };
 
 export const getOne = async (req: Request, res: Response, next: NextFunction) => {

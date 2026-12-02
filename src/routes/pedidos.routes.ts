@@ -14,9 +14,12 @@ router.get("/:id", ctrl.getOne);
 router.post(
   "/",
   validate([
-    body('fecha').isISO8601().toDate().withMessage('fecha inválida'),
+    body('fecha').optional().isISO8601().withMessage('fecha inválida'),
     body('fecha_factura').optional().isISO8601().toDate().withMessage('fecha_factura inválida'),
-    body('estado').optional().isIn(Object.values(pedidos_estado)).withMessage('Estado inválido')
+    body('estado').optional().isIn(Object.values(pedidos_estado)).withMessage('Estado inválido'),
+    body('items').optional().isArray().withMessage('items debe ser un array'),
+    body('items.*.id_producto').optional().isInt({ min: 1 }),
+    body('items.*.cantidad').optional().isInt({ min: 1 })
   ]),
   ctrl.create
 );

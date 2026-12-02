@@ -26,7 +26,16 @@ export const errorHandler = (err: any, req: Request, res: Response, next: NextFu
   // Errores conocidos de Prisma
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
-      return res.status(400).json({ error: 'Registro duplicado' });
+      const target = Array.isArray(err.meta?.target)
+        ? err.meta.target.join(', ')
+        : String(err.meta?.target || '');
+      if (target.includes('id_pedido')) {
+        return res.status(400).json({
+          error:
+            'Ese pedido ya tiene un envío. Para cambiar despacho ↔ retiro usá Editar en el listado, no crees otro.'
+        });
+      }
+      return res.status(400).json({ error: 'Registro duplicado' + (target ? ` (${target})` : '') });
     }
     if (err.code === 'P2003') {
       return res.status(400).json({ error: 'Referencia inexistente' });

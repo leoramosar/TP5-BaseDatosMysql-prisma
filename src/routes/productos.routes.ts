@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { body } from 'express-validator';
 import * as ctrl from '../controllers/productos.controller.js';
 import { validate } from '../middlewares/validate.js';
+import { requireAdmin } from '../middlewares/roles.middleware.js';
 
 const router = Router();
 
@@ -34,6 +35,7 @@ router.get("/:id", ctrl.getOne);
 
 router.post(
   "/",
+  requireAdmin,
   validate([
     body('nombre').notEmpty().withMessage('nombre es obligatorio'),
     body('precio').isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
@@ -49,6 +51,7 @@ router.post(
 
 router.put(
   "/:id",
+  requireAdmin,
   validate([
     body('nombre').optional().notEmpty().withMessage('nombre no puede estar vacío'),
     body('precio').optional().isFloat({ min: 0 }).withMessage('El precio no puede ser negativo'),
@@ -62,6 +65,6 @@ router.put(
   ctrl.update
 );
 
-router.delete("/:id", ctrl.remove);
+router.delete("/:id", requireAdmin, ctrl.remove);
 
 export default router;

@@ -1,25 +1,53 @@
 import { prisma } from '../config/prisma.js';
+import { mapCliente, mapClientes } from '../helpers/persona.js';
 
 const includeLocalidad = {
   localidad: { include: { pais: true } }
 };
 
-export const findAll = async () => {
-  return await prisma.clientes.findMany({
-    where: { activo: true },
-    include: includeLocalidad
+const includeUser = {
+  user: {
+    select: {
+      id: true,
+      email: true,
+      rol: true,
+      account_status: true,
+      nombre: true,
+      apellido: true
+    }
+  }
+};
+
+export const findAll = async (filtros: any = {}) => {
+  const where: any = { activo: true };
+  if (filtros.approval_status) where.approval_status = String(filtros.approval_status);
+  const rows = await prisma.clientes.findMany({
+    where,
+    include: {
+      ...includeLocalidad,
+      ...includeUser
+    }
   });
+  return mapClientes(rows);
 };
 
 export const findById = async (id: number) => {
-  return await prisma.clientes.findUnique({
+  const row = await prisma.clientes.findUnique({
     where: { id },
-    include: includeLocalidad
+    include: { ...includeLocalidad, ...includeUser }
   });
+  return mapCliente(row);
 };
 
 export const create = async (data: any) => {
-  return await prisma.clientes.create({ data });
+  const { approval_status, ...rest } = data;
+  return await prisma.clientes.create({
+    data: {
+      ...rest,
+      // Alta manual por staff → ya aprobado comercialmente
+      approval_status: approval_status || 'approved'
+    }
+  });
 };
 
 export const update = async (id: number, data: any) => {

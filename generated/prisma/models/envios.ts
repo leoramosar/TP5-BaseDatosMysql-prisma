@@ -30,6 +30,7 @@ export type EnviosAvgAggregateOutputType = {
   id: number | null
   id_pedido: number | null
   id_compania: number | null
+  id_sucursal: number | null
   id_localidad: number | null
 }
 
@@ -37,6 +38,7 @@ export type EnviosSumAggregateOutputType = {
   id: number | null
   id_pedido: number | null
   id_compania: number | null
+  id_sucursal: number | null
   id_localidad: number | null
 }
 
@@ -44,6 +46,7 @@ export type EnviosMinAggregateOutputType = {
   id: number | null
   id_pedido: number | null
   id_compania: number | null
+  id_sucursal: number | null
   direccion: string | null
   id_localidad: number | null
   fecha_envio: Date | null
@@ -58,6 +61,7 @@ export type EnviosMaxAggregateOutputType = {
   id: number | null
   id_pedido: number | null
   id_compania: number | null
+  id_sucursal: number | null
   direccion: string | null
   id_localidad: number | null
   fecha_envio: Date | null
@@ -72,6 +76,7 @@ export type EnviosCountAggregateOutputType = {
   id: number
   id_pedido: number
   id_compania: number
+  id_sucursal: number
   direccion: number
   id_localidad: number
   fecha_envio: number
@@ -88,6 +93,7 @@ export type EnviosAvgAggregateInputType = {
   id?: true
   id_pedido?: true
   id_compania?: true
+  id_sucursal?: true
   id_localidad?: true
 }
 
@@ -95,6 +101,7 @@ export type EnviosSumAggregateInputType = {
   id?: true
   id_pedido?: true
   id_compania?: true
+  id_sucursal?: true
   id_localidad?: true
 }
 
@@ -102,6 +109,7 @@ export type EnviosMinAggregateInputType = {
   id?: true
   id_pedido?: true
   id_compania?: true
+  id_sucursal?: true
   direccion?: true
   id_localidad?: true
   fecha_envio?: true
@@ -116,6 +124,7 @@ export type EnviosMaxAggregateInputType = {
   id?: true
   id_pedido?: true
   id_compania?: true
+  id_sucursal?: true
   direccion?: true
   id_localidad?: true
   fecha_envio?: true
@@ -130,6 +139,7 @@ export type EnviosCountAggregateInputType = {
   id?: true
   id_pedido?: true
   id_compania?: true
+  id_sucursal?: true
   direccion?: true
   id_localidad?: true
   fecha_envio?: true
@@ -231,6 +241,7 @@ export type EnviosGroupByOutputType = {
   id: number
   id_pedido: number
   id_compania: number | null
+  id_sucursal: number | null
   direccion: string
   id_localidad: number | null
   fecha_envio: Date | null
@@ -268,6 +279,7 @@ export type enviosWhereInput = {
   id?: Prisma.IntFilter<"envios"> | number
   id_pedido?: Prisma.IntFilter<"envios"> | number
   id_compania?: Prisma.IntNullableFilter<"envios"> | number | null
+  id_sucursal?: Prisma.IntNullableFilter<"envios"> | number | null
   direccion?: Prisma.StringFilter<"envios"> | string
   id_localidad?: Prisma.IntNullableFilter<"envios"> | number | null
   fecha_envio?: Prisma.DateTimeNullableFilter<"envios"> | Date | string | null
@@ -278,6 +290,7 @@ export type enviosWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"envios"> | Date | string
   pedidos?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.pedidosWhereInput>
   companias_envios?: Prisma.XOR<Prisma.Companias_enviosNullableScalarRelationFilter, Prisma.companias_enviosWhereInput> | null
+  sucursales?: Prisma.XOR<Prisma.SucursalesNullableScalarRelationFilter, Prisma.sucursalesWhereInput> | null
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }
 
@@ -285,6 +298,7 @@ export type enviosOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   fecha_envio?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -295,6 +309,7 @@ export type enviosOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByWithRelationInput
   companias_envios?: Prisma.companias_enviosOrderByWithRelationInput
+  sucursales?: Prisma.sucursalesOrderByWithRelationInput
   localidad?: Prisma.localidadOrderByWithRelationInput
 }
 
@@ -305,6 +320,7 @@ export type enviosWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.enviosWhereInput[]
   NOT?: Prisma.enviosWhereInput | Prisma.enviosWhereInput[]
   id_compania?: Prisma.IntNullableFilter<"envios"> | number | null
+  id_sucursal?: Prisma.IntNullableFilter<"envios"> | number | null
   direccion?: Prisma.StringFilter<"envios"> | string
   id_localidad?: Prisma.IntNullableFilter<"envios"> | number | null
   fecha_envio?: Prisma.DateTimeNullableFilter<"envios"> | Date | string | null
@@ -315,6 +331,7 @@ export type enviosWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"envios"> | Date | string
   pedidos?: Prisma.XOR<Prisma.PedidosScalarRelationFilter, Prisma.pedidosWhereInput>
   companias_envios?: Prisma.XOR<Prisma.Companias_enviosNullableScalarRelationFilter, Prisma.companias_enviosWhereInput> | null
+  sucursales?: Prisma.XOR<Prisma.SucursalesNullableScalarRelationFilter, Prisma.sucursalesWhereInput> | null
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
 }, "id" | "id_pedido">
 
@@ -322,6 +339,7 @@ export type enviosOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
   fecha_envio?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +362,7 @@ export type enviosScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"envios"> | number
   id_pedido?: Prisma.IntWithAggregatesFilter<"envios"> | number
   id_compania?: Prisma.IntNullableWithAggregatesFilter<"envios"> | number | null
+  id_sucursal?: Prisma.IntNullableWithAggregatesFilter<"envios"> | number | null
   direccion?: Prisma.StringWithAggregatesFilter<"envios"> | string
   id_localidad?: Prisma.IntNullableWithAggregatesFilter<"envios"> | number | null
   fecha_envio?: Prisma.DateTimeNullableWithAggregatesFilter<"envios"> | Date | string | null
@@ -364,6 +383,7 @@ export type enviosCreateInput = {
   updatedAt?: Date | string
   pedidos: Prisma.pedidosCreateNestedOneWithoutEnviosInput
   companias_envios?: Prisma.companias_enviosCreateNestedOneWithoutEnviosInput
+  sucursales?: Prisma.sucursalesCreateNestedOneWithoutEnviosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEnviosInput
 }
 
@@ -371,6 +391,7 @@ export type enviosUncheckedCreateInput = {
   id?: number
   id_pedido: number
   id_compania?: number | null
+  id_sucursal?: number | null
   direccion: string
   id_localidad?: number | null
   fecha_envio?: Date | string | null
@@ -391,6 +412,7 @@ export type enviosUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateOneRequiredWithoutEnviosNestedInput
   companias_envios?: Prisma.companias_enviosUpdateOneWithoutEnviosNestedInput
+  sucursales?: Prisma.sucursalesUpdateOneWithoutEnviosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEnviosNestedInput
 }
 
@@ -398,6 +420,7 @@ export type enviosUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -412,6 +435,7 @@ export type enviosCreateManyInput = {
   id?: number
   id_pedido: number
   id_compania?: number | null
+  id_sucursal?: number | null
   direccion: string
   id_localidad?: number | null
   fecha_envio?: Date | string | null
@@ -436,6 +460,7 @@ export type enviosUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -460,6 +485,7 @@ export type enviosCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
   fecha_envio?: Prisma.SortOrder
@@ -474,6 +500,7 @@ export type enviosAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
 }
 
@@ -481,6 +508,7 @@ export type enviosMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
   fecha_envio?: Prisma.SortOrder
@@ -495,6 +523,7 @@ export type enviosMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
   fecha_envio?: Prisma.SortOrder
@@ -509,6 +538,7 @@ export type enviosSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_pedido?: Prisma.SortOrder
   id_compania?: Prisma.SortOrder
+  id_sucursal?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
 }
 
@@ -559,6 +589,48 @@ export type enviosUncheckedUpdateManyWithoutLocalidadNestedInput = {
   deleteMany?: Prisma.enviosScalarWhereInput | Prisma.enviosScalarWhereInput[]
 }
 
+export type enviosCreateNestedManyWithoutSucursalesInput = {
+  create?: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput> | Prisma.enviosCreateWithoutSucursalesInput[] | Prisma.enviosUncheckedCreateWithoutSucursalesInput[]
+  connectOrCreate?: Prisma.enviosCreateOrConnectWithoutSucursalesInput | Prisma.enviosCreateOrConnectWithoutSucursalesInput[]
+  createMany?: Prisma.enviosCreateManySucursalesInputEnvelope
+  connect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+}
+
+export type enviosUncheckedCreateNestedManyWithoutSucursalesInput = {
+  create?: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput> | Prisma.enviosCreateWithoutSucursalesInput[] | Prisma.enviosUncheckedCreateWithoutSucursalesInput[]
+  connectOrCreate?: Prisma.enviosCreateOrConnectWithoutSucursalesInput | Prisma.enviosCreateOrConnectWithoutSucursalesInput[]
+  createMany?: Prisma.enviosCreateManySucursalesInputEnvelope
+  connect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+}
+
+export type enviosUpdateManyWithoutSucursalesNestedInput = {
+  create?: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput> | Prisma.enviosCreateWithoutSucursalesInput[] | Prisma.enviosUncheckedCreateWithoutSucursalesInput[]
+  connectOrCreate?: Prisma.enviosCreateOrConnectWithoutSucursalesInput | Prisma.enviosCreateOrConnectWithoutSucursalesInput[]
+  upsert?: Prisma.enviosUpsertWithWhereUniqueWithoutSucursalesInput | Prisma.enviosUpsertWithWhereUniqueWithoutSucursalesInput[]
+  createMany?: Prisma.enviosCreateManySucursalesInputEnvelope
+  set?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  disconnect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  delete?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  connect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  update?: Prisma.enviosUpdateWithWhereUniqueWithoutSucursalesInput | Prisma.enviosUpdateWithWhereUniqueWithoutSucursalesInput[]
+  updateMany?: Prisma.enviosUpdateManyWithWhereWithoutSucursalesInput | Prisma.enviosUpdateManyWithWhereWithoutSucursalesInput[]
+  deleteMany?: Prisma.enviosScalarWhereInput | Prisma.enviosScalarWhereInput[]
+}
+
+export type enviosUncheckedUpdateManyWithoutSucursalesNestedInput = {
+  create?: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput> | Prisma.enviosCreateWithoutSucursalesInput[] | Prisma.enviosUncheckedCreateWithoutSucursalesInput[]
+  connectOrCreate?: Prisma.enviosCreateOrConnectWithoutSucursalesInput | Prisma.enviosCreateOrConnectWithoutSucursalesInput[]
+  upsert?: Prisma.enviosUpsertWithWhereUniqueWithoutSucursalesInput | Prisma.enviosUpsertWithWhereUniqueWithoutSucursalesInput[]
+  createMany?: Prisma.enviosCreateManySucursalesInputEnvelope
+  set?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  disconnect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  delete?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  connect?: Prisma.enviosWhereUniqueInput | Prisma.enviosWhereUniqueInput[]
+  update?: Prisma.enviosUpdateWithWhereUniqueWithoutSucursalesInput | Prisma.enviosUpdateWithWhereUniqueWithoutSucursalesInput[]
+  updateMany?: Prisma.enviosUpdateManyWithWhereWithoutSucursalesInput | Prisma.enviosUpdateManyWithWhereWithoutSucursalesInput[]
+  deleteMany?: Prisma.enviosScalarWhereInput | Prisma.enviosScalarWhereInput[]
+}
+
 export type enviosCreateNestedManyWithoutCompanias_enviosInput = {
   create?: Prisma.XOR<Prisma.enviosCreateWithoutCompanias_enviosInput, Prisma.enviosUncheckedCreateWithoutCompanias_enviosInput> | Prisma.enviosCreateWithoutCompanias_enviosInput[] | Prisma.enviosUncheckedCreateWithoutCompanias_enviosInput[]
   connectOrCreate?: Prisma.enviosCreateOrConnectWithoutCompanias_enviosInput | Prisma.enviosCreateOrConnectWithoutCompanias_enviosInput[]
@@ -599,10 +671,6 @@ export type enviosUncheckedUpdateManyWithoutCompanias_enviosNestedInput = {
   update?: Prisma.enviosUpdateWithWhereUniqueWithoutCompanias_enviosInput | Prisma.enviosUpdateWithWhereUniqueWithoutCompanias_enviosInput[]
   updateMany?: Prisma.enviosUpdateManyWithWhereWithoutCompanias_enviosInput | Prisma.enviosUpdateManyWithWhereWithoutCompanias_enviosInput[]
   deleteMany?: Prisma.enviosScalarWhereInput | Prisma.enviosScalarWhereInput[]
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type Enumtipo_envioFieldUpdateOperationsInput = {
@@ -655,12 +723,14 @@ export type enviosCreateWithoutLocalidadInput = {
   updatedAt?: Date | string
   pedidos: Prisma.pedidosCreateNestedOneWithoutEnviosInput
   companias_envios?: Prisma.companias_enviosCreateNestedOneWithoutEnviosInput
+  sucursales?: Prisma.sucursalesCreateNestedOneWithoutEnviosInput
 }
 
 export type enviosUncheckedCreateWithoutLocalidadInput = {
   id?: number
   id_pedido: number
   id_compania?: number | null
+  id_sucursal?: number | null
   direccion: string
   fecha_envio?: Date | string | null
   tipo_envio?: $Enums.tipo_envio
@@ -703,6 +773,7 @@ export type enviosScalarWhereInput = {
   id?: Prisma.IntFilter<"envios"> | number
   id_pedido?: Prisma.IntFilter<"envios"> | number
   id_compania?: Prisma.IntNullableFilter<"envios"> | number | null
+  id_sucursal?: Prisma.IntNullableFilter<"envios"> | number | null
   direccion?: Prisma.StringFilter<"envios"> | string
   id_localidad?: Prisma.IntNullableFilter<"envios"> | number | null
   fecha_envio?: Prisma.DateTimeNullableFilter<"envios"> | Date | string | null
@@ -711,6 +782,59 @@ export type enviosScalarWhereInput = {
   activo?: Prisma.BoolFilter<"envios"> | boolean
   createdAt?: Prisma.DateTimeFilter<"envios"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"envios"> | Date | string
+}
+
+export type enviosCreateWithoutSucursalesInput = {
+  direccion: string
+  fecha_envio?: Date | string | null
+  tipo_envio?: $Enums.tipo_envio
+  estado?: $Enums.envios_estado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos: Prisma.pedidosCreateNestedOneWithoutEnviosInput
+  companias_envios?: Prisma.companias_enviosCreateNestedOneWithoutEnviosInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutEnviosInput
+}
+
+export type enviosUncheckedCreateWithoutSucursalesInput = {
+  id?: number
+  id_pedido: number
+  id_compania?: number | null
+  direccion: string
+  id_localidad?: number | null
+  fecha_envio?: Date | string | null
+  tipo_envio?: $Enums.tipo_envio
+  estado?: $Enums.envios_estado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type enviosCreateOrConnectWithoutSucursalesInput = {
+  where: Prisma.enviosWhereUniqueInput
+  create: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput>
+}
+
+export type enviosCreateManySucursalesInputEnvelope = {
+  data: Prisma.enviosCreateManySucursalesInput | Prisma.enviosCreateManySucursalesInput[]
+  skipDuplicates?: boolean
+}
+
+export type enviosUpsertWithWhereUniqueWithoutSucursalesInput = {
+  where: Prisma.enviosWhereUniqueInput
+  update: Prisma.XOR<Prisma.enviosUpdateWithoutSucursalesInput, Prisma.enviosUncheckedUpdateWithoutSucursalesInput>
+  create: Prisma.XOR<Prisma.enviosCreateWithoutSucursalesInput, Prisma.enviosUncheckedCreateWithoutSucursalesInput>
+}
+
+export type enviosUpdateWithWhereUniqueWithoutSucursalesInput = {
+  where: Prisma.enviosWhereUniqueInput
+  data: Prisma.XOR<Prisma.enviosUpdateWithoutSucursalesInput, Prisma.enviosUncheckedUpdateWithoutSucursalesInput>
+}
+
+export type enviosUpdateManyWithWhereWithoutSucursalesInput = {
+  where: Prisma.enviosScalarWhereInput
+  data: Prisma.XOR<Prisma.enviosUpdateManyMutationInput, Prisma.enviosUncheckedUpdateManyWithoutSucursalesInput>
 }
 
 export type enviosCreateWithoutCompanias_enviosInput = {
@@ -722,12 +846,14 @@ export type enviosCreateWithoutCompanias_enviosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos: Prisma.pedidosCreateNestedOneWithoutEnviosInput
+  sucursales?: Prisma.sucursalesCreateNestedOneWithoutEnviosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEnviosInput
 }
 
 export type enviosUncheckedCreateWithoutCompanias_enviosInput = {
   id?: number
   id_pedido: number
+  id_sucursal?: number | null
   direccion: string
   id_localidad?: number | null
   fecha_envio?: Date | string | null
@@ -773,12 +899,14 @@ export type enviosCreateWithoutPedidosInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   companias_envios?: Prisma.companias_enviosCreateNestedOneWithoutEnviosInput
+  sucursales?: Prisma.sucursalesCreateNestedOneWithoutEnviosInput
   localidad?: Prisma.localidadCreateNestedOneWithoutEnviosInput
 }
 
 export type enviosUncheckedCreateWithoutPedidosInput = {
   id?: number
   id_compania?: number | null
+  id_sucursal?: number | null
   direccion: string
   id_localidad?: number | null
   fecha_envio?: Date | string | null
@@ -814,12 +942,14 @@ export type enviosUpdateWithoutPedidosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   companias_envios?: Prisma.companias_enviosUpdateOneWithoutEnviosNestedInput
+  sucursales?: Prisma.sucursalesUpdateOneWithoutEnviosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEnviosNestedInput
 }
 
 export type enviosUncheckedUpdateWithoutPedidosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -834,6 +964,7 @@ export type enviosCreateManyLocalidadInput = {
   id?: number
   id_pedido: number
   id_compania?: number | null
+  id_sucursal?: number | null
   direccion: string
   fecha_envio?: Date | string | null
   tipo_envio?: $Enums.tipo_envio
@@ -853,12 +984,14 @@ export type enviosUpdateWithoutLocalidadInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateOneRequiredWithoutEnviosNestedInput
   companias_envios?: Prisma.companias_enviosUpdateOneWithoutEnviosNestedInput
+  sucursales?: Prisma.sucursalesUpdateOneWithoutEnviosNestedInput
 }
 
 export type enviosUncheckedUpdateWithoutLocalidadInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tipo_envio?: Prisma.Enumtipo_envioFieldUpdateOperationsInput | $Enums.tipo_envio
@@ -872,7 +1005,63 @@ export type enviosUncheckedUpdateManyWithoutLocalidadInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
   id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tipo_envio?: Prisma.Enumtipo_envioFieldUpdateOperationsInput | $Enums.tipo_envio
+  estado?: Prisma.Enumenvios_estadoFieldUpdateOperationsInput | $Enums.envios_estado
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type enviosCreateManySucursalesInput = {
+  id?: number
+  id_pedido: number
+  id_compania?: number | null
+  direccion: string
+  id_localidad?: number | null
+  fecha_envio?: Date | string | null
+  tipo_envio?: $Enums.tipo_envio
+  estado?: $Enums.envios_estado
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type enviosUpdateWithoutSucursalesInput = {
+  direccion?: Prisma.StringFieldUpdateOperationsInput | string
+  fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tipo_envio?: Prisma.Enumtipo_envioFieldUpdateOperationsInput | $Enums.tipo_envio
+  estado?: Prisma.Enumenvios_estadoFieldUpdateOperationsInput | $Enums.envios_estado
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUpdateOneRequiredWithoutEnviosNestedInput
+  companias_envios?: Prisma.companias_enviosUpdateOneWithoutEnviosNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutEnviosNestedInput
+}
+
+export type enviosUncheckedUpdateWithoutSucursalesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
+  id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direccion?: Prisma.StringFieldUpdateOperationsInput | string
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tipo_envio?: Prisma.Enumtipo_envioFieldUpdateOperationsInput | $Enums.tipo_envio
+  estado?: Prisma.Enumenvios_estadoFieldUpdateOperationsInput | $Enums.envios_estado
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type enviosUncheckedUpdateManyWithoutSucursalesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
+  id_compania?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  direccion?: Prisma.StringFieldUpdateOperationsInput | string
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tipo_envio?: Prisma.Enumtipo_envioFieldUpdateOperationsInput | $Enums.tipo_envio
   estado?: Prisma.Enumenvios_estadoFieldUpdateOperationsInput | $Enums.envios_estado
@@ -884,6 +1073,7 @@ export type enviosUncheckedUpdateManyWithoutLocalidadInput = {
 export type enviosCreateManyCompanias_enviosInput = {
   id?: number
   id_pedido: number
+  id_sucursal?: number | null
   direccion: string
   id_localidad?: number | null
   fecha_envio?: Date | string | null
@@ -903,12 +1093,14 @@ export type enviosUpdateWithoutCompanias_enviosInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateOneRequiredWithoutEnviosNestedInput
+  sucursales?: Prisma.sucursalesUpdateOneWithoutEnviosNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutEnviosNestedInput
 }
 
 export type enviosUncheckedUpdateWithoutCompanias_enviosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -922,6 +1114,7 @@ export type enviosUncheckedUpdateWithoutCompanias_enviosInput = {
 export type enviosUncheckedUpdateManyWithoutCompanias_enviosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_pedido?: Prisma.IntFieldUpdateOperationsInput | number
+  id_sucursal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   direccion?: Prisma.StringFieldUpdateOperationsInput | string
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   fecha_envio?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -938,6 +1131,7 @@ export type enviosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   id_pedido?: boolean
   id_compania?: boolean
+  id_sucursal?: boolean
   direccion?: boolean
   id_localidad?: boolean
   fecha_envio?: boolean
@@ -948,6 +1142,7 @@ export type enviosSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }, ExtArgs["result"]["envios"]>
 
@@ -955,6 +1150,7 @@ export type enviosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   id_pedido?: boolean
   id_compania?: boolean
+  id_sucursal?: boolean
   direccion?: boolean
   id_localidad?: boolean
   fecha_envio?: boolean
@@ -965,6 +1161,7 @@ export type enviosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   updatedAt?: boolean
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }, ExtArgs["result"]["envios"]>
 
@@ -972,6 +1169,7 @@ export type enviosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   id_pedido?: boolean
   id_compania?: boolean
+  id_sucursal?: boolean
   direccion?: boolean
   id_localidad?: boolean
   fecha_envio?: boolean
@@ -982,6 +1180,7 @@ export type enviosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   updatedAt?: boolean
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }, ExtArgs["result"]["envios"]>
 
@@ -989,6 +1188,7 @@ export type enviosSelectScalar = {
   id?: boolean
   id_pedido?: boolean
   id_compania?: boolean
+  id_sucursal?: boolean
   direccion?: boolean
   id_localidad?: boolean
   fecha_envio?: boolean
@@ -999,20 +1199,23 @@ export type enviosSelectScalar = {
   updatedAt?: boolean
 }
 
-export type enviosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_pedido" | "id_compania" | "direccion" | "id_localidad" | "fecha_envio" | "tipo_envio" | "estado" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["envios"]>
+export type enviosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_pedido" | "id_compania" | "id_sucursal" | "direccion" | "id_localidad" | "fecha_envio" | "tipo_envio" | "estado" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["envios"]>
 export type enviosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }
 export type enviosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }
 export type enviosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.pedidosDefaultArgs<ExtArgs>
   companias_envios?: boolean | Prisma.envios$companias_enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.envios$sucursalesArgs<ExtArgs>
   localidad?: boolean | Prisma.envios$localidadArgs<ExtArgs>
 }
 
@@ -1021,12 +1224,17 @@ export type $enviosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     pedidos: Prisma.$pedidosPayload<ExtArgs>
     companias_envios: Prisma.$companias_enviosPayload<ExtArgs> | null
+    sucursales: Prisma.$sucursalesPayload<ExtArgs> | null
     localidad: Prisma.$localidadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     id_pedido: number
     id_compania: number | null
+    /**
+     * Sucursal de retiro (solo tipo retiro)
+     */
+    id_sucursal: number | null
     direccion: string
     id_localidad: number | null
     fecha_envio: Date | null
@@ -1431,6 +1639,7 @@ export interface Prisma__enviosClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pedidos<T extends Prisma.pedidosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.pedidosDefaultArgs<ExtArgs>>): Prisma.Prisma__pedidosClient<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   companias_envios<T extends Prisma.envios$companias_enviosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.envios$companias_enviosArgs<ExtArgs>>): Prisma.Prisma__companias_enviosClient<runtime.Types.Result.GetResult<Prisma.$companias_enviosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sucursales<T extends Prisma.envios$sucursalesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.envios$sucursalesArgs<ExtArgs>>): Prisma.Prisma__sucursalesClient<runtime.Types.Result.GetResult<Prisma.$sucursalesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   localidad<T extends Prisma.envios$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.envios$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1464,6 +1673,7 @@ export interface enviosFieldRefs {
   readonly id: Prisma.FieldRef<"envios", 'Int'>
   readonly id_pedido: Prisma.FieldRef<"envios", 'Int'>
   readonly id_compania: Prisma.FieldRef<"envios", 'Int'>
+  readonly id_sucursal: Prisma.FieldRef<"envios", 'Int'>
   readonly direccion: Prisma.FieldRef<"envios", 'String'>
   readonly id_localidad: Prisma.FieldRef<"envios", 'Int'>
   readonly fecha_envio: Prisma.FieldRef<"envios", 'DateTime'>
@@ -1889,6 +2099,25 @@ export type envios$companias_enviosArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.companias_enviosInclude<ExtArgs> | null
   where?: Prisma.companias_enviosWhereInput
+}
+
+/**
+ * envios.sucursales
+ */
+export type envios$sucursalesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sucursales
+   */
+  select?: Prisma.sucursalesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sucursales
+   */
+  omit?: Prisma.sucursalesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sucursalesInclude<ExtArgs> | null
+  where?: Prisma.sucursalesWhereInput
 }
 
 /**

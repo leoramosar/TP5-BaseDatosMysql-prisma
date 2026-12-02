@@ -22,47 +22,193 @@ export const findAll = async (filtros: any = {}) => {
 
   if (filtros.id_cliente) where.id_cliente = Number(filtros.id_cliente);
 
-  return await prisma.pedidos.findMany({
+  const rows = await prisma.pedidos.findMany({
     where,
     include: {
-      clientes: { select: { nombre: true } },
-      empleados: { select: { nombre: true, apellido: true } }
+      clientes: {
+        select: {
+          id: true,
+          nombre: true,
+          direccion: true,
+          id_localidad: true,
+          telefono: true,
+          email: true
+        }
+      },
+      empleados: {
+        select: {
+          id: true,
+          user: { select: { nombre: true, apellido: true, email: true } }
+        }
+      },
+      detalle_pedido: {
+        include: { productos: { select: { id: true, nombre: true } } }
+      },
+      envios: {
+        select: {
+          id: true,
+          estado: true,
+          tipo_envio: true,
+          fecha_envio: true,
+          direccion: true,
+          activo: true
+        }
+      }
     },
     orderBy: { fecha: 'desc' }
   });
+
+  return rows.map((p) => enriquecerPedidoRespuesta(p));
 };
 
+function conTotalesDesdeDetalle<T extends { total?: any; subtotal?: any; iva?: any; detalle_pedido?: any[] }>(
+  pedido: T
+): T {
+  if (pedido.total != null && pedido.total !== '') return pedido;
+  const dets = pedido.detalle_pedido || [];
+  if (!dets.length) return pedido;
+  const totals = calcularTotalesDetalle(dets);
+  return { ...pedido, subtotal: totals.subtotal, iva: totals.iva, total: totals.total };
+}
+
+/** Aplana empleado.user → nombre/apellido para no romper el front */
+function aplanarEmpleado(emp: any) {
+  if (!emp) return emp;
+  return {
+    id: emp.id,
+    nombre: emp.user?.nombre ?? emp.nombre ?? '',
+    apellido: emp.user?.apellido ?? emp.apellido ?? '',
+    email: emp.user?.email ?? null
+  };
+}
+
+/** Totales + estado_envio legible para el front (sin inventar en el cliente) */
+function enriquecerPedidoRespuesta(pedido: any) {
+  const base = conTotalesDesdeDetalle(pedido);
+  const envio = base.envios;
+  let estado_envio = 'sin confirmar';
+  if (envio && envio.activo !== false) {
+    estado_envio = envio.estado || 'sin confirmar';
+  }
+  return {
+    ...base,
+    empleados: aplanarEmpleado(base.empleados),
+    estado_envio
+  };
+}
+
 export const findById = async (id: number) => {
-  return await prisma.pedidos.findFirst({
+  const pedido = await prisma.pedidos.findFirst({
     where: { id, activo: true },
     include: {
-      clientes: true,
-      empleados: true,
+      clientes: {
+        select: {
+          id: true,
+          nombre: true,
+          email: true,
+          telefono: true,
+          direccion: true,
+          id_localidad: true
+        }
+      },
+      empleados: {
+        select: {
+          id: true,
+          user: { select: { nombre: true, apellido: true, email: true } }
+        }
+      },
       detalle_pedido: {
-        include: { productos: true }
+        include: {
+          productos: {
+            select: { id: true, nombre: true, precio: true, stock: true, tiene_serie: true }
+          }
+        },
+        orderBy: { id_producto: 'asc' }
+      },
+      envios: {
+        select: {
+          id: true,
+          estado: true,
+          tipo_envio: true,
+          fecha_envio: true,
+          direccion: true,
+          activo: true
+        }
       }
     }
   });
+  if (!pedido) return null;
+  return enriquecerPedidoRespuesta(pedido);
 };
 
-async function assertClienteEmpleadoActivos(id_cliente: number, id_empleado: number) {
+async function assertClienteActivo(id_cliente: number) {
   const cliente = await prisma.clientes.findUnique({ where: { id: id_cliente } });
   if (!cliente || !cliente.activo) {
     throw Object.assign(new Error('Cliente inactivo o inexistente'), { status: 400 });
   }
+  if (cliente.approval_status !== 'approved') {
+    throw Object.assign(
+      new Error('Cliente no aprobado: no puede generar pedidos hasta approval'),
+      { status: 403 }
+    );
+  }
+}
+
+async function assertEmpleadoActivoSiHay(id_empleado: number | null) {
+  if (id_empleado == null) return;
   const empleado = await prisma.empleados.findUnique({ where: { id: id_empleado } });
   if (!empleado || !empleado.activo) {
     throw Object.assign(new Error('Empleado inactivo o inexistente'), { status: 400 });
   }
 }
 
+/**
+ * Asigna empleado si viene en el body.
+ * Si no viene: intenta el primer activo; si no hay, deja null (ADMIN sin ficha).
+ */
+export async function resolverEmpleadoPedido(id_empleado?: number | null): Promise<number | null> {
+  if (id_empleado != null && id_empleado !== '') {
+    const emp = await prisma.empleados.findUnique({ where: { id: Number(id_empleado) } });
+    if (emp && emp.activo) return emp.id;
+    throw Object.assign(new Error('Empleado inactivo o inexistente'), { status: 400 });
+  }
+  const primero = await prisma.empleados.findFirst({
+    where: { activo: true },
+    orderBy: { id: 'asc' }
+  });
+  return primero?.id ?? null;
+}
+
 export const create = async (data: any, auditUser: any = {}) => {
-  await assertClienteEmpleadoActivos(Number(data.id_cliente), Number(data.id_empleado));
+  const id_cliente = Number(data.id_cliente);
+  const id_empleado = await resolverEmpleadoPedido(data.id_empleado);
+  await assertClienteActivo(id_cliente);
+  await assertEmpleadoActivoSiHay(id_empleado);
+
+  const items: Array<{
+    id_producto: number;
+    cantidad: number;
+    numero_serie?: string | null;
+  }> = Array.isArray(data.items) ? data.items : [];
+
+  if (items.length) {
+    return await createConItems(
+      {
+        fecha: data.fecha,
+        id_cliente,
+        id_empleado,
+        estado: data.estado || 'pendiente',
+        items
+      },
+      auditUser
+    );
+  }
+
   const created = await prisma.pedidos.create({
     data: {
       fecha: toDateRequired(data.fecha, 'fecha inválida'),
-      id_cliente: Number(data.id_cliente),
-      id_empleado: Number(data.id_empleado),
+      id_cliente,
+      id_empleado,
       estado: data.estado || 'pendiente'
     }
   });
@@ -73,6 +219,112 @@ export const create = async (data: any, auditUser: any = {}) => {
     ...auditUser,
     datos_despues: created
   });
+  return created;
+};
+
+/** Pedido + líneas en un solo paso (flujo cliente / carrito) */
+export const createConItems = async (
+  data: {
+    fecha: any;
+    id_cliente: number;
+    id_empleado: number | null;
+    estado?: string;
+    items: Array<{ id_producto: number; cantidad: number; numero_serie?: string | null }>;
+  },
+  auditUser: any = {}
+) => {
+  if (!data.items?.length) {
+    throw Object.assign(new Error('El pedido debe tener al menos un producto'), { status: 400 });
+  }
+
+  const created = await prisma.$transaction(async (tx) => {
+    const pedido = await tx.pedidos.create({
+      data: {
+        fecha: toDateRequired(data.fecha, 'fecha inválida'),
+        id_cliente: data.id_cliente,
+        id_empleado: data.id_empleado,
+        estado: (data.estado as any) || 'pendiente'
+      }
+    });
+
+    for (const raw of data.items) {
+      const id_producto = Number(raw.id_producto);
+      const cantidad = Number(raw.cantidad);
+      if (!id_producto || !(cantidad >= 1)) {
+        throw Object.assign(new Error('Cada ítem necesita id_producto y cantidad >= 1'), { status: 400 });
+      }
+
+      const producto = await tx.productos.findUnique({ where: { id: id_producto } });
+      if (!producto) {
+        throw Object.assign(new Error(`Producto ${id_producto} no encontrado`), { status: 404 });
+      }
+      assertProductoVendible(producto);
+
+      if (producto.tiene_serie && !raw.numero_serie) {
+        throw Object.assign(
+          new Error(`El producto ${producto.nombre} requiere numero_serie`),
+          { status: 400 }
+        );
+      }
+      if (producto.stock < cantidad) {
+        throw Object.assign(
+          new Error(`Stock insuficiente de ${producto.nombre} (disponible: ${producto.stock})`),
+          { status: 400 }
+        );
+      }
+
+      await tx.detalle_pedido.create({
+        data: {
+          id_pedido: pedido.id,
+          id_producto,
+          cantidad,
+          precio_unitario: producto.precio,
+          numero_serie: raw.numero_serie || null
+        }
+      });
+    }
+
+    const detalles = await tx.detalle_pedido.findMany({ where: { id_pedido: pedido.id } });
+    const totals = calcularTotalesDetalle(detalles);
+    await tx.pedidos.update({
+      where: { id: pedido.id },
+      data: {
+        subtotal: totals.subtotal,
+        iva: totals.iva,
+        total: totals.total
+      }
+    });
+
+    const full = await tx.pedidos.findFirst({
+      where: { id: pedido.id },
+      include: {
+        clientes: { select: { nombre: true } },
+        detalle_pedido: {
+          include: { productos: { select: { id: true, nombre: true } } }
+        },
+        envios: {
+          select: {
+            id: true,
+            estado: true,
+            tipo_envio: true,
+            fecha_envio: true,
+            direccion: true,
+            activo: true
+          }
+        }
+      }
+    });
+    return enriquecerPedidoRespuesta(full);
+  });
+
+  await registrarAuditoria({
+    entidad: 'pedidos',
+    id_registro: created!.id,
+    accion: 'CREATE',
+    ...auditUser,
+    datos_despues: created
+  });
+
   return created;
 };
 
@@ -90,11 +342,11 @@ export const update = async (id: number, data: any, auditUser: any = {}) => {
   const estadoNuevo = data.estado || actual.estado;
   validarTransicionPedido(actual.estado, data.estado);
 
-  if (data.id_cliente || data.id_empleado) {
-    await assertClienteEmpleadoActivos(
-      Number(data.id_cliente || actual.id_cliente),
-      Number(data.id_empleado || actual.id_empleado)
-    );
+  if (data.id_cliente !== undefined) {
+    await assertClienteActivo(Number(data.id_cliente));
+  }
+  if (data.id_empleado !== undefined && data.id_empleado !== null && data.id_empleado !== '') {
+    await assertEmpleadoActivoSiHay(Number(data.id_empleado));
   }
 
   const result = await prisma.$transaction(async (tx) => {
@@ -103,7 +355,12 @@ export const update = async (id: number, data: any, auditUser: any = {}) => {
 
     if (data.fecha !== undefined) patch.fecha = toDateRequired(data.fecha, 'fecha inválida');
     if (data.id_cliente !== undefined) patch.id_cliente = Number(data.id_cliente);
-    if (data.id_empleado !== undefined) patch.id_empleado = Number(data.id_empleado);
+    if (data.id_empleado !== undefined) {
+      patch.id_empleado =
+        data.id_empleado === null || data.id_empleado === ''
+          ? null
+          : Number(data.id_empleado);
+    }
 
     // Confirmar o facturar: descontar stock una sola vez
     if (
@@ -255,6 +512,17 @@ export const addDetalle = async (id_pedido: number, data: any, auditUser: any = 
       cantidad: Number(cantidad),
       precio_unitario,
       numero_serie: numero_serie || null
+    }
+  });
+
+  const todos = await prisma.detalle_pedido.findMany({ where: { id_pedido } });
+  const totals = calcularTotalesDetalle(todos);
+  await prisma.pedidos.update({
+    where: { id: id_pedido },
+    data: {
+      subtotal: totals.subtotal,
+      iva: totals.iva,
+      total: totals.total
     }
   });
 

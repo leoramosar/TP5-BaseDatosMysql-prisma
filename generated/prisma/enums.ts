@@ -11,10 +11,32 @@
 
 export const Role = {
   ADMIN: 'ADMIN',
+  EMPLOYEE: 'EMPLOYEE',
+  CUSTOMER: 'CUSTOMER',
+  GUEST: 'GUEST',
   USER: 'USER'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const account_status = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected',
+  suspended: 'suspended'
+} as const
+
+export type account_status = (typeof account_status)[keyof typeof account_status]
+
+
+export const approval_status = {
+  pending: 'pending',
+  approved: 'approved',
+  rejected: 'rejected'
+} as const
+
+export type approval_status = (typeof approval_status)[keyof typeof approval_status]
 
 
 export const envios_estado = {

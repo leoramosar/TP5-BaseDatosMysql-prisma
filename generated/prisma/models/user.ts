@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model user
- * 
+ * Identidad de login (nombre/apellido viven acá; no se vuelven a pedir en cliente/empleado)
  */
 export type userModel = runtime.Types.Result.DefaultSelection<Prisma.$userPayload>
 
@@ -28,18 +28,26 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   id: number | null
+  id_cliente: number | null
+  id_empleado: number | null
 }
 
 export type UserSumAggregateOutputType = {
   id: number | null
+  id_cliente: number | null
+  id_empleado: number | null
 }
 
 export type UserMinAggregateOutputType = {
   id: number | null
   nombre: string | null
+  apellido: string | null
   email: string | null
   password: string | null
   rol: $Enums.Role | null
+  account_status: $Enums.account_status | null
+  id_cliente: number | null
+  id_empleado: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -48,9 +56,13 @@ export type UserMinAggregateOutputType = {
 export type UserMaxAggregateOutputType = {
   id: number | null
   nombre: string | null
+  apellido: string | null
   email: string | null
   password: string | null
   rol: $Enums.Role | null
+  account_status: $Enums.account_status | null
+  id_cliente: number | null
+  id_empleado: number | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -59,9 +71,13 @@ export type UserMaxAggregateOutputType = {
 export type UserCountAggregateOutputType = {
   id: number
   nombre: number
+  apellido: number
   email: number
   password: number
   rol: number
+  account_status: number
+  id_cliente: number
+  id_empleado: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -71,18 +87,26 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   id?: true
+  id_cliente?: true
+  id_empleado?: true
 }
 
 export type UserSumAggregateInputType = {
   id?: true
+  id_cliente?: true
+  id_empleado?: true
 }
 
 export type UserMinAggregateInputType = {
   id?: true
   nombre?: true
+  apellido?: true
   email?: true
   password?: true
   rol?: true
+  account_status?: true
+  id_cliente?: true
+  id_empleado?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -91,9 +115,13 @@ export type UserMinAggregateInputType = {
 export type UserMaxAggregateInputType = {
   id?: true
   nombre?: true
+  apellido?: true
   email?: true
   password?: true
   rol?: true
+  account_status?: true
+  id_cliente?: true
+  id_empleado?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -102,9 +130,13 @@ export type UserMaxAggregateInputType = {
 export type UserCountAggregateInputType = {
   id?: true
   nombre?: true
+  apellido?: true
   email?: true
   password?: true
   rol?: true
+  account_status?: true
+  id_cliente?: true
+  id_empleado?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -200,9 +232,13 @@ export type userGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: number
   nombre: string
+  apellido: string
   email: string | null
   password: string | null
   rol: $Enums.Role
+  account_status: $Enums.account_status
+  id_cliente: number | null
+  id_empleado: number | null
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -234,45 +270,67 @@ export type userWhereInput = {
   NOT?: Prisma.userWhereInput | Prisma.userWhereInput[]
   id?: Prisma.IntFilter<"user"> | number
   nombre?: Prisma.StringFilter<"user"> | string
+  apellido?: Prisma.StringFilter<"user"> | string
   email?: Prisma.StringNullableFilter<"user"> | string | null
   password?: Prisma.StringNullableFilter<"user"> | string | null
   rol?: Prisma.EnumRoleFilter<"user"> | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFilter<"user"> | $Enums.account_status
+  id_cliente?: Prisma.IntNullableFilter<"user"> | number | null
+  id_empleado?: Prisma.IntNullableFilter<"user"> | number | null
   activo?: Prisma.BoolFilter<"user"> | boolean
   createdAt?: Prisma.DateTimeFilter<"user"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"user"> | Date | string
+  clientes?: Prisma.XOR<Prisma.ClientesNullableScalarRelationFilter, Prisma.clientesWhereInput> | null
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
 }
 
 export type userOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  apellido?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   rol?: Prisma.SortOrder
+  account_status?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  clientes?: Prisma.clientesOrderByWithRelationInput
+  empleados?: Prisma.empleadosOrderByWithRelationInput
 }
 
 export type userWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   email?: string
+  id_cliente?: number
+  id_empleado?: number
   AND?: Prisma.userWhereInput | Prisma.userWhereInput[]
   OR?: Prisma.userWhereInput[]
   NOT?: Prisma.userWhereInput | Prisma.userWhereInput[]
   nombre?: Prisma.StringFilter<"user"> | string
+  apellido?: Prisma.StringFilter<"user"> | string
   password?: Prisma.StringNullableFilter<"user"> | string | null
   rol?: Prisma.EnumRoleFilter<"user"> | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFilter<"user"> | $Enums.account_status
   activo?: Prisma.BoolFilter<"user"> | boolean
   createdAt?: Prisma.DateTimeFilter<"user"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"user"> | Date | string
-}, "id" | "email">
+  clientes?: Prisma.XOR<Prisma.ClientesNullableScalarRelationFilter, Prisma.clientesWhereInput> | null
+  empleados?: Prisma.XOR<Prisma.EmpleadosNullableScalarRelationFilter, Prisma.empleadosWhereInput> | null
+}, "id" | "email" | "id_cliente" | "id_empleado">
 
 export type userOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  apellido?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   rol?: Prisma.SortOrder
+  account_status?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrderInput | Prisma.SortOrder
+  id_empleado?: Prisma.SortOrderInput | Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -289,9 +347,13 @@ export type userScalarWhereWithAggregatesInput = {
   NOT?: Prisma.userScalarWhereWithAggregatesInput | Prisma.userScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"user"> | number
   nombre?: Prisma.StringWithAggregatesFilter<"user"> | string
+  apellido?: Prisma.StringWithAggregatesFilter<"user"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   password?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   rol?: Prisma.EnumRoleWithAggregatesFilter<"user"> | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusWithAggregatesFilter<"user"> | $Enums.account_status
+  id_cliente?: Prisma.IntNullableWithAggregatesFilter<"user"> | number | null
+  id_empleado?: Prisma.IntNullableWithAggregatesFilter<"user"> | number | null
   activo?: Prisma.BoolWithAggregatesFilter<"user"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"user"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"user"> | Date | string
@@ -299,20 +361,28 @@ export type userScalarWhereWithAggregatesInput = {
 
 export type userCreateInput = {
   nombre: string
+  apellido?: string
   email?: string | null
   password?: string | null
   rol?: $Enums.Role
+  account_status?: $Enums.account_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  clientes?: Prisma.clientesCreateNestedOneWithoutUserInput
+  empleados?: Prisma.empleadosCreateNestedOneWithoutUserInput
 }
 
 export type userUncheckedCreateInput = {
   id?: number
   nombre: string
+  apellido?: string
   email?: string | null
   password?: string | null
   rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  id_cliente?: number | null
+  id_empleado?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -320,20 +390,28 @@ export type userUncheckedCreateInput = {
 
 export type userUpdateInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clientes?: Prisma.clientesUpdateOneWithoutUserNestedInput
+  empleados?: Prisma.empleadosUpdateOneWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  id_cliente?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -342,9 +420,13 @@ export type userUncheckedUpdateInput = {
 export type userCreateManyInput = {
   id?: number
   nombre: string
+  apellido?: string
   email?: string | null
   password?: string | null
   rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  id_cliente?: number | null
+  id_empleado?: number | null
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -352,9 +434,11 @@ export type userCreateManyInput = {
 
 export type userUpdateManyMutationInput = {
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -363,20 +447,33 @@ export type userUpdateManyMutationInput = {
 export type userUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  id_cliente?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.userWhereInput | null
+  isNot?: Prisma.userWhereInput | null
+}
+
 export type userCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  apellido?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  account_status?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -384,14 +481,20 @@ export type userCountOrderByAggregateInput = {
 
 export type userAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
 }
 
 export type userMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  apellido?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  account_status?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -400,9 +503,13 @@ export type userMaxOrderByAggregateInput = {
 export type userMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nombre?: Prisma.SortOrder
+  apellido?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   rol?: Prisma.SortOrder
+  account_status?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -410,10 +517,220 @@ export type userMinOrderByAggregateInput = {
 
 export type userSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  id_cliente?: Prisma.SortOrder
+  id_empleado?: Prisma.SortOrder
+}
+
+export type userCreateNestedOneWithoutClientesInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutClientesInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUncheckedCreateNestedOneWithoutClientesInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutClientesInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneWithoutClientesNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutClientesInput
+  upsert?: Prisma.userUpsertWithoutClientesInput
+  disconnect?: Prisma.userWhereInput | boolean
+  delete?: Prisma.userWhereInput | boolean
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutClientesInput, Prisma.userUpdateWithoutClientesInput>, Prisma.userUncheckedUpdateWithoutClientesInput>
+}
+
+export type userUncheckedUpdateOneWithoutClientesNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutClientesInput
+  upsert?: Prisma.userUpsertWithoutClientesInput
+  disconnect?: Prisma.userWhereInput | boolean
+  delete?: Prisma.userWhereInput | boolean
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutClientesInput, Prisma.userUpdateWithoutClientesInput>, Prisma.userUncheckedUpdateWithoutClientesInput>
+}
+
+export type userCreateNestedOneWithoutEmpleadosInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutEmpleadosInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUncheckedCreateNestedOneWithoutEmpleadosInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutEmpleadosInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneWithoutEmpleadosNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutEmpleadosInput
+  upsert?: Prisma.userUpsertWithoutEmpleadosInput
+  disconnect?: Prisma.userWhereInput | boolean
+  delete?: Prisma.userWhereInput | boolean
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutEmpleadosInput, Prisma.userUpdateWithoutEmpleadosInput>, Prisma.userUncheckedUpdateWithoutEmpleadosInput>
+}
+
+export type userUncheckedUpdateOneWithoutEmpleadosNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutEmpleadosInput
+  upsert?: Prisma.userUpsertWithoutEmpleadosInput
+  disconnect?: Prisma.userWhereInput | boolean
+  delete?: Prisma.userWhereInput | boolean
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutEmpleadosInput, Prisma.userUpdateWithoutEmpleadosInput>, Prisma.userUncheckedUpdateWithoutEmpleadosInput>
 }
 
 export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
+}
+
+export type Enumaccount_statusFieldUpdateOperationsInput = {
+  set?: $Enums.account_status
+}
+
+export type userCreateWithoutClientesInput = {
+  nombre: string
+  apellido?: string
+  email?: string | null
+  password?: string | null
+  rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  empleados?: Prisma.empleadosCreateNestedOneWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutClientesInput = {
+  id?: number
+  nombre: string
+  apellido?: string
+  email?: string | null
+  password?: string | null
+  rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  id_empleado?: number | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type userCreateOrConnectWithoutClientesInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+}
+
+export type userUpsertWithoutClientesInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutClientesInput, Prisma.userUncheckedUpdateWithoutClientesInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutClientesInput, Prisma.userUncheckedCreateWithoutClientesInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutClientesInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutClientesInput, Prisma.userUncheckedUpdateWithoutClientesInput>
+}
+
+export type userUpdateWithoutClientesInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  empleados?: Prisma.empleadosUpdateOneWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutClientesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  id_empleado?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type userCreateWithoutEmpleadosInput = {
+  nombre: string
+  apellido?: string
+  email?: string | null
+  password?: string | null
+  rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clientes?: Prisma.clientesCreateNestedOneWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutEmpleadosInput = {
+  id?: number
+  nombre: string
+  apellido?: string
+  email?: string | null
+  password?: string | null
+  rol?: $Enums.Role
+  account_status?: $Enums.account_status
+  id_cliente?: number | null
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type userCreateOrConnectWithoutEmpleadosInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+}
+
+export type userUpsertWithoutEmpleadosInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutEmpleadosInput, Prisma.userUncheckedUpdateWithoutEmpleadosInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutEmpleadosInput, Prisma.userUncheckedCreateWithoutEmpleadosInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutEmpleadosInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutEmpleadosInput, Prisma.userUncheckedUpdateWithoutEmpleadosInput>
+}
+
+export type userUpdateWithoutEmpleadosInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clientes?: Prisma.clientesUpdateOneWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutEmpleadosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  apellido?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rol?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  account_status?: Prisma.Enumaccount_statusFieldUpdateOperationsInput | $Enums.account_status
+  id_cliente?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -421,58 +738,99 @@ export type EnumRoleFieldUpdateOperationsInput = {
 export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  apellido?: boolean
   email?: boolean
   password?: boolean
   rol?: boolean
+  account_status?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type userSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  apellido?: boolean
   email?: boolean
   password?: boolean
   rol?: boolean
+  account_status?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   nombre?: boolean
+  apellido?: boolean
   email?: boolean
   password?: boolean
   rol?: boolean
+  account_status?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type userSelectScalar = {
   id?: boolean
   nombre?: boolean
+  apellido?: boolean
   email?: boolean
   password?: boolean
   rol?: boolean
+  account_status?: boolean
+  id_cliente?: boolean
+  id_empleado?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "email" | "password" | "rol" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "apellido" | "email" | "password" | "rol" | "account_status" | "id_cliente" | "id_empleado" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
+}
+export type userIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
+}
+export type userIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clientes?: boolean | Prisma.user$clientesArgs<ExtArgs>
+  empleados?: boolean | Prisma.user$empleadosArgs<ExtArgs>
+}
 
 export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "user"
-  objects: {}
+  objects: {
+    clientes: Prisma.$clientesPayload<ExtArgs> | null
+    empleados: Prisma.$empleadosPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     nombre: string
+    apellido: string
     email: string | null
     password: string | null
     rol: $Enums.Role
+    account_status: $Enums.account_status
+    id_cliente: number | null
+    id_empleado: number | null
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -870,6 +1228,8 @@ readonly fields: userFieldRefs;
  */
 export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  clientes<T extends Prisma.user$clientesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$clientesArgs<ExtArgs>>): Prisma.Prisma__clientesClient<runtime.Types.Result.GetResult<Prisma.$clientesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  empleados<T extends Prisma.user$empleadosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$empleadosArgs<ExtArgs>>): Prisma.Prisma__empleadosClient<runtime.Types.Result.GetResult<Prisma.$empleadosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -901,9 +1261,13 @@ export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface userFieldRefs {
   readonly id: Prisma.FieldRef<"user", 'Int'>
   readonly nombre: Prisma.FieldRef<"user", 'String'>
+  readonly apellido: Prisma.FieldRef<"user", 'String'>
   readonly email: Prisma.FieldRef<"user", 'String'>
   readonly password: Prisma.FieldRef<"user", 'String'>
   readonly rol: Prisma.FieldRef<"user", 'Role'>
+  readonly account_status: Prisma.FieldRef<"user", 'account_status'>
+  readonly id_cliente: Prisma.FieldRef<"user", 'Int'>
+  readonly id_empleado: Prisma.FieldRef<"user", 'Int'>
   readonly activo: Prisma.FieldRef<"user", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"user", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"user", 'DateTime'>
@@ -924,6 +1288,10 @@ export type userFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.userOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  /**
    * Filter, which user to fetch.
    */
   where: Prisma.userWhereUniqueInput
@@ -942,6 +1310,10 @@ export type userFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.userOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  /**
    * Filter, which user to fetch.
    */
   where: Prisma.userWhereUniqueInput
@@ -959,6 +1331,10 @@ export type userFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the user
    */
   omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
   /**
    * Filter, which user to fetch.
    */
@@ -1008,6 +1384,10 @@ export type userFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.userOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  /**
    * Filter, which user to fetch.
    */
   where?: Prisma.userWhereInput
@@ -1055,6 +1435,10 @@ export type userFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the user
    */
   omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
   /**
    * Filter, which users to fetch.
    */
@@ -1104,6 +1488,10 @@ export type userCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.userOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  /**
    * The data needed to create a user.
    */
   data: Prisma.XOR<Prisma.userCreateInput, Prisma.userUncheckedCreateInput>
@@ -1137,6 +1525,10 @@ export type userCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.userCreateManyInput | Prisma.userCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1151,6 +1543,10 @@ export type userUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the user
    */
   omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
   /**
    * The data needed to update a user.
    */
@@ -1203,6 +1599,10 @@ export type userUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many users to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1217,6 +1617,10 @@ export type userUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the user
    */
   omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
   /**
    * The filter to search for the user to update in case it exists.
    */
@@ -1244,6 +1648,10 @@ export type userDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.userOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  /**
    * Filter which user to delete.
    */
   where: Prisma.userWhereUniqueInput
@@ -1264,6 +1672,44 @@ export type userDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * user.clientes
+ */
+export type user$clientesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the clientes
+   */
+  select?: Prisma.clientesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the clientes
+   */
+  omit?: Prisma.clientesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.clientesInclude<ExtArgs> | null
+  where?: Prisma.clientesWhereInput
+}
+
+/**
+ * user.empleados
+ */
+export type user$empleadosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the empleados
+   */
+  select?: Prisma.empleadosSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the empleados
+   */
+  omit?: Prisma.empleadosOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.empleadosInclude<ExtArgs> | null
+  where?: Prisma.empleadosWhereInput
+}
+
+/**
  * user without action
  */
 export type userDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1275,4 +1721,8 @@ export type userDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the user
    */
   omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
 }

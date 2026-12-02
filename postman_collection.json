@@ -1,888 +1,1080 @@
 {
   "info": {
-    "name": "Distribuidora API",
-    "description": "Colección de pruebas para la API REST de la distribuidora",
+    "_postman_id": "distribuidora-prisma-api",
+    "name": "Distribuidora Prisma API",
+    "description": "Colección de pruebas de la API REST (roles, pedidos, envíos despacho/retiro, sucursales, permisos).\n\n## Preparación\n1. `npm install`\n2. Configurar `.env` con `DATABASE_URL`\n3. `npm run prisma:generate`\n4. `npm run prisma:push`\n5. `npm run prisma:seed`  ← deja IDs limpios (1,2,3…) y usuarios demo\n6. `npm start` → http://localhost:3000\n\n## Usuarios seed (password: password123)\n- ADMIN: emmanuel@test.com\n- EMPLOYEE: juan.vendedor@distribuidora.com.ar\n- CUSTOMER: compras@coto.com.ar\n- GUEST: guest@kiosco.com.ar\n\n## Cómo correr\n1. Importar `postman_collection.json` y `postman_environment.json`\n2. Seleccionar environment **Distribuidora Local**\n3. Correr la carpeta **00 - Auth** primero (guarda tokens automáticamente)\n4. Luego **Collection Runner** sobre el resto, o carpeta por carpeta\n\nLos scripts de Login guardan `token` / `tokenAdmin` / `tokenCustomer` / `tokenEmployee`. El resto usa `Authorization: Bearer {{token}}`.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:3000",
-      "type": "string"
-    },
-    {
-      "key": "token",
-      "value": "",
-      "type": "string"
-    }
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "tokenAdmin", "value": "" },
+    { "key": "tokenCustomer", "value": "" },
+    { "key": "tokenEmployee", "value": "" },
+    { "key": "pedidoId", "value": "" },
+    { "key": "envioId", "value": "" },
+    { "key": "productoId", "value": "1" },
+    { "key": "clienteId", "value": "1" },
+    { "key": "empleadoId", "value": "1" },
+    { "key": "companiaId", "value": "1" },
+    { "key": "sucursalId", "value": "1" },
+    { "key": "localidadId", "value": "1" },
+    { "key": "fechaHoy", "value": "{{$isoTimestamp}}" }
   ],
   "item": [
     {
-      "name": "Usuarios",
+      "name": "00 - Auth",
+      "description": "Correr primero. Guarda tokens en variables de colección/environment.",
       "item": [
         {
-          "name": "Registrar",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test\",\n  \"email\": \"test@test.com\",\n  \"password\": \"password123\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/usuarios/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "register"]
-            }
-          }
-        },
-        {
-          "name": "Registrar - Sin email (400)",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test\",\n  \"password\": \"password123\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/usuarios/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "register"]
-            }
-          }
-        },
-        {
-          "name": "Login",
+          "name": "Login ADMIN",
           "event": [
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code === 200) {",
-                  "  const response = pm.response.json();",
-                  "  pm.collectionVariables.set('token', response.token);",
-                  "  console.log('Token guardado:', response.token);",
-                  "}"
-                ],
-                "type": "text/javascript"
+                  "pm.test('Login ADMIN 200', function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test('Devuelve token', function () { pm.expect(j.token).to.be.a('string'); });",
+                  "pm.collectionVariables.set('token', j.token);",
+                  "pm.collectionVariables.set('tokenAdmin', j.token);",
+                  "if (pm.environment.get('baseUrl') !== undefined) {",
+                  "  pm.environment.set('token', j.token);",
+                  "  pm.environment.set('tokenAdmin', j.token);",
+                  "}",
+                  "pm.test('Rol ADMIN', function () { pm.expect(j.usuario.rol).to.eql('ADMIN'); });"
+                ]
               }
             }
           ],
           "request": {
+            "auth": { "type": "noauth" },
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"emmanuel@test.com\",\n  \"password\": \"password123\"\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/usuarios/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["usuarios", "login"]
+            "url": "{{baseUrl}}/usuarios/login"
+          }
+        },
+        {
+          "name": "Login CUSTOMER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login CUSTOMER 200', function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('tokenCustomer', j.token);",
+                  "if (pm.environment.get('baseUrl') !== undefined) pm.environment.set('tokenCustomer', j.token);",
+                  "pm.test('Rol CUSTOMER', function () { pm.expect(j.usuario.rol).to.eql('CUSTOMER'); });",
+                  "if (j.usuario.id_cliente) {",
+                  "  pm.collectionVariables.set('clienteId', String(j.usuario.id_cliente));",
+                  "}"
+                ]
+              }
             }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"compras@coto.com.ar\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/usuarios/login"
+          }
+        },
+        {
+          "name": "Login EMPLOYEE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login EMPLOYEE 200', function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('tokenEmployee', j.token);",
+                  "if (pm.environment.get('baseUrl') !== undefined) pm.environment.set('tokenEmployee', j.token);",
+                  "pm.test('Rol EMPLOYEE', function () { pm.expect(j.usuario.rol).to.eql('EMPLOYEE'); });",
+                  "if (j.usuario.id_empleado) {",
+                  "  pm.collectionVariables.set('empleadoId', String(j.usuario.id_empleado));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan.vendedor@distribuidora.com.ar\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/usuarios/login"
+          }
+        },
+        {
+          "name": "Login GUEST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login GUEST 200', function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test('Rol GUEST', function () { pm.expect(j.usuario.rol).to.eql('GUEST'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"guest@kiosco.com.ar\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/usuarios/login"
+          }
+        },
+        {
+          "name": "Me (ADMIN)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const t = pm.collectionVariables.get('tokenAdmin') || pm.collectionVariables.get('token');",
+                  "pm.collectionVariables.set('token', t);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Me 200', function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test('Es ADMIN', function () { pm.expect(j.rol).to.eql('ADMIN'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/usuarios/me"
           }
         }
       ]
     },
     {
-      "name": "Categorias",
+      "name": "01 - Catalogo y maestros",
       "item": [
         {
-          "name": "Listar",
+          "name": "Listar permisos",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Permisos 200', function () { pm.response.to.have.status(200); });",
+                "pm.test('Hay módulos', function () { pm.expect(pm.response.json().length).to.be.above(5); });"
+              ]
+            }
+          }],
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/categorias",
-              "host": ["{{baseUrl}}"],
-              "path": ["categorias"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/permisos"
           }
         },
         {
-          "name": "Crear",
+          "name": "Listar productos",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Productos 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "const p = arr.find(x => x.stock > 5 && x.activo !== false);",
+                "if (p) pm.collectionVariables.set('productoId', String(p.id));",
+                "pm.test('Hay productos', function () { pm.expect(arr.length).to.be.above(0); });"
+              ]
+            }
+          }],
           "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Lácteos\",\n  \"descripcion\": \"Leches, yogures y quesos\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/categorias",
-              "host": ["{{baseUrl}}"],
-              "path": ["categorias"]
-            }
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/productos"
           }
         },
         {
-          "name": "Crear - Sin nombre (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"descripcion\": \"Sin nombre\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/categorias",
-              "host": ["{{baseUrl}}"],
-              "path": ["categorias"]
-            }
-          }
+          "name": "Listar categorias",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/categorias" }
         },
         {
-          "name": "Actualizar",
-          "request": {
-            "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Bebidas sin alcohol\",\n  \"descripcion\": \"Gaseosas, aguas y jugos\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/categorias/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["categorias", "1"]
+          "name": "Listar clientes",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Clientes 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "if (arr[0]) pm.collectionVariables.set('clienteId', String(arr[0].id));"
+              ]
             }
-          }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/clientes" }
         },
         {
-          "name": "Eliminar",
+          "name": "Listar empleados",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Empleados 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "if (arr[0]) pm.collectionVariables.set('empleadoId', String(arr[0].id));"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/empleados" }
+        },
+        {
+          "name": "Listar companias",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Companias 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "if (arr[0]) pm.collectionVariables.set('companiaId', String(arr[0].id));"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/companias" }
+        },
+        {
+          "name": "Listar localidades",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Localidades 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "if (arr[0]) pm.collectionVariables.set('localidadId', String(arr[0].id));"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/localidades" }
+        },
+        {
+          "name": "Listar proveedores",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/proveedores" }
+        },
+        {
+          "name": "Listar paises",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/paises" }
+        }
+      ]
+    },
+    {
+      "name": "02 - Sucursales",
+      "item": [
+        {
+          "name": "Listar sucursales",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Sucursales 200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "const prin = arr.find(s => s.es_principal) || arr[0];",
+                "if (prin) pm.collectionVariables.set('sucursalId', String(prin.id));",
+                "pm.test('Hay principal', function () {",
+                "  pm.expect(arr.some(s => s.es_principal)).to.be.true;",
+                "});"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/sucursales" }
+        },
+        {
+          "name": "No borrar sucursal principal",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Rechaza borrar principal', function () {",
+                "  pm.expect(pm.response.code).to.be.oneOf([400, 403]);",
+                "});"
+              ]
+            }
+          }],
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/categorias/4",
-              "host": ["{{baseUrl}}"],
-              "path": ["categorias", "4"]
+            "header": [],
+            "url": "{{baseUrl}}/sucursales/{{sucursalId}}"
+          }
+        },
+        {
+          "name": "EMPLOYEE sin permiso no crea sucursal",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('403 sin permiso', function () { pm.expect(pm.response.code).to.eql(403); });"
+              ]
             }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenEmployee}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Hack\",\n  \"direccion\": \"x\",\n  \"id_localidad\": {{localidadId}}\n}"
+            },
+            "url": "{{baseUrl}}/sucursales"
           }
         }
       ]
     },
     {
-      "name": "Proveedores",
+      "name": "03 - Pedidos (flujo completo)",
       "item": [
         {
-          "name": "Listar",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"]
+          "name": "CUSTOMER crea pedido con items",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.collectionVariables.get('tokenCustomer'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pedido creado 201', function () { pm.response.to.have.status(201); });",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('pedidoId', String(j.id));",
+                  "pm.test('Estado pendiente', function () { pm.expect(j.estado).to.eql('pendiente'); });",
+                  "pm.test('Tiene total e IVA', function () {",
+                  "  pm.expect(j.total).to.not.be.null;",
+                  "  pm.expect(j.iva).to.not.be.null;",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        {
-          "name": "Crear",
+          ],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
             "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"PepsiCo\",\n  \"cuit\": \"30-99999999-9\",\n  \"telefono\": \"1145559999\",\n  \"email\": \"info@pepsi.com\",\n  \"direccion\": \"Av. Siempreviva 742\"\n}"
+              "raw": "{\n  \"items\": [\n    { \"id_producto\": {{productoId}}, \"cantidad\": 2 }\n  ]\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"]
-            }
+            "url": "{{baseUrl}}/pedidos"
           }
         },
         {
-          "name": "Crear - Sin CUIT (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"PepsiCo\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores"]
+          "name": "CUSTOMER no puede confirmar",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('403', function () { pm.expect(pm.response.code).to.eql(403); });"
+              ]
             }
-          }
-        },
-        {
-          "name": "Actualizar",
+          }],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
             "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Coca-Cola FEMSA\",\n  \"cuit\": \"30-12345678-1\",\n  \"telefono\": \"1145550000\",\n  \"email\": \"nuevo@coca.com\",\n  \"direccion\": \"Av. Rivadavia 1500\"\n}"
+              "raw": "{\n  \"estado\": \"confirmado\"\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "1"]
-            }
+            "url": "{{baseUrl}}/pedidos/{{pedidoId}}"
           }
         },
         {
-          "name": "Eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/proveedores/3",
-              "host": ["{{baseUrl}}"],
-              "path": ["proveedores", "3"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Productos",
-      "item": [
-        {
-          "name": "Listar con JOIN",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por categoría",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/productos?categoria=Bebidas",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"],
-              "query": [{ "key": "categoria", "value": "Bebidas" }]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por precio máximo",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/productos?precio_max=2000",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"],
-              "query": [{ "key": "precio_max", "value": "2000" }]
-            }
-          }
-        },
-        {
-          "name": "Stock por categoría",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/productos/stock-por-categoria",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "stock-por-categoria"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Pepsi 2.25L\",\n  \"precio\": 3200,\n  \"stock\": 80,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
+          "name": "ADMIN confirma pedido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.collectionVariables.get('tokenAdmin'));"
+                ]
+              }
             },
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Confirmado', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().estado).to.eql('confirmado');",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        {
-          "name": "Crear - Precio negativo (400)",
+          ],
           "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test Negativo\",\n  \"precio\": -100,\n  \"stock\": 10,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
             },
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Stock negativo (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test Stock\",\n  \"precio\": 1000,\n  \"stock\": -5,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/productos",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos"]
-            }
-          }
-        },
-        {
-          "name": "Actualizar",
-          "request": {
             "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Coca-Cola 2.25L\",\n  \"precio\": 3800,\n  \"stock\": 120,\n  \"id_categoria\": 1,\n  \"id_proveedor\": 1\n}"
+              "raw": "{\n  \"estado\": \"confirmado\"\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/productos/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "1"]
-            }
+            "url": "{{baseUrl}}/pedidos/{{pedidoId}}"
           }
         },
         {
-          "name": "Eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/productos/6",
-              "host": ["{{baseUrl}}"],
-              "path": ["productos", "6"]
+          "name": "ADMIN agrega detalle",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Detalle OK', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+              ]
             }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_producto\": {{productoId}},\n  \"cantidad\": 1,\n  \"precio_unitario\": 100\n}"
+            },
+            "url": "{{baseUrl}}/pedidos/{{pedidoId}}/detalle"
+          }
+        },
+        {
+          "name": "Listar pedidos (ADMIN)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Listar mis pedidos (CUSTOMER)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });",
+                "const arr = pm.response.json();",
+                "const cid = Number(pm.collectionVariables.get('clienteId'));",
+                "pm.test('Solo propios', function () {",
+                "  arr.forEach(p => pm.expect(p.id_cliente).to.eql(cid));",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Items vacíos → 400",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400', function () { pm.expect(pm.response.code).to.eql(400); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": []\n}"
+            },
+            "url": "{{baseUrl}}/pedidos"
           }
         }
       ]
     },
     {
-      "name": "Clientes",
+      "name": "04 - Envios despacho y retiro",
       "item": [
         {
-          "name": "Listar",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/clientes",
-              "host": ["{{baseUrl}}"],
-              "path": ["clientes"]
+          "name": "No crear envío si pedido pendiente",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('token', pm.collectionVariables.get('tokenAdmin'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Crea pedido staff vacío y espera 400 al enviar",
+                  "pm.test('Rechazado o no aplica', function () {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([400, 404]);",
+                  "});"
+                ]
+              }
             }
-          }
-        },
-        {
-          "name": "Total por cliente",
+          ],
           "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/clientes/total-por-cliente",
-              "host": ["{{baseUrl}}"],
-              "path": ["clientes", "total-por-cliente"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
-          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
             "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Kiosco Central\",\n  \"cuit\": \"20-33333333-3\",\n  \"telefono\": \"1144443333\",\n  \"email\": \"kiosco@mail.com\",\n  \"direccion\": \"Av. Callao 800\"\n}"
+              "raw": "{\n  \"id_pedido\": 99999,\n  \"tipo_envio\": \"despacho\",\n  \"id_compania\": {{companiaId}},\n  \"fecha_envio\": \"2026-12-02\",\n  \"estado\": \"preparando\"\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/clientes",
-              "host": ["{{baseUrl}}"],
-              "path": ["clientes"]
-            }
+            "url": "{{baseUrl}}/envios"
           }
         },
         {
-          "name": "Crear - Sin nombre (400)",
+          "name": "Despacho sin compañía → 400",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400 requiere compañía', function () {",
+                "  pm.expect(pm.response.code).to.eql(400);",
+                "  pm.expect(pm.response.json().error.toLowerCase()).to.include('compania');",
+                "});"
+              ]
+            }
+          }],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
             "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cuit\": \"20-99999999-9\"\n}"
+              "raw": "{\n  \"id_pedido\": {{pedidoId}},\n  \"tipo_envio\": \"despacho\",\n  \"fecha_envio\": \"2026-12-02\",\n  \"estado\": \"preparando\"\n}"
             },
-            "url": {
-              "raw": "{{baseUrl}}/clientes",
-              "host": ["{{baseUrl}}"],
-              "path": ["clientes"]
+            "url": "{{baseUrl}}/envios"
+          }
+        },
+        {
+          "name": "Despacho + retirado → 400",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400 incoherente', function () { pm.expect(pm.response.code).to.eql(400); });"
+              ]
             }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": {{pedidoId}},\n  \"tipo_envio\": \"despacho\",\n  \"id_compania\": {{companiaId}},\n  \"fecha_envio\": \"2026-12-02\",\n  \"estado\": \"retirado\"\n}"
+            },
+            "url": "{{baseUrl}}/envios"
+          }
+        },
+        {
+          "name": "Crear envío despacho",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Envío creado', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });",
+                "const j = pm.response.json();",
+                "pm.collectionVariables.set('envioId', String(j.id));",
+                "pm.test('Tipo despacho', function () { pm.expect(j.tipo_envio).to.eql('despacho'); });",
+                "pm.test('Tiene dirección', function () { pm.expect(j.direccion).to.be.a('string').and.not.empty; });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": {{pedidoId}},\n  \"tipo_envio\": \"despacho\",\n  \"id_compania\": {{companiaId}},\n  \"fecha_envio\": \"2026-12-02\",\n  \"estado\": \"preparando\"\n}"
+            },
+            "url": "{{baseUrl}}/envios"
+          }
+        },
+        {
+          "name": "Cambiar despacho → retiro",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });",
+                "const j = pm.response.json();",
+                "pm.test('Ahora retiro', function () { pm.expect(j.tipo_envio).to.eql('retiro'); });",
+                "pm.test('Sin compañía', function () { pm.expect(j.id_compania).to.eql(null); });",
+                "pm.test('Con sucursal', function () { pm.expect(j.id_sucursal).to.not.eql(null); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_envio\": \"retiro\",\n  \"id_sucursal\": {{sucursalId}},\n  \"estado\": \"preparando\"\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "Cambiar retiro → despacho (restaura dir cliente)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });",
+                "const j = pm.response.json();",
+                "pm.test('Ahora despacho', function () { pm.expect(j.tipo_envio).to.eql('despacho'); });",
+                "pm.test('Sin sucursal', function () { pm.expect(j.id_sucursal).to.eql(null); });",
+                "pm.test('Dirección cliente', function () { pm.expect(j.direccion).to.be.ok; });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_envio\": \"despacho\",\n  \"id_compania\": {{companiaId}},\n  \"estado\": \"preparando\"\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "Avanzar a en_camino",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('en_camino', function () {",
+                "  pm.response.to.have.status(200);",
+                "  pm.expect(pm.response.json().estado).to.eql('en_camino');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"en_camino\"\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "No retroceder a preparando",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400', function () { pm.expect(pm.response.code).to.eql(400); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"preparando\"\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "Entregar",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('entregado', function () {",
+                "  pm.response.to.have.status(200);",
+                "  pm.expect(pm.response.json().estado).to.eql('entregado');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"entregado\"\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "No cambiar tipo si entregado",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400', function () { pm.expect(pm.response.code).to.eql(400); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_envio\": \"retiro\",\n  \"id_sucursal\": {{sucursalId}}\n}"
+            },
+            "url": "{{baseUrl}}/envios/{{envioId}}"
+          }
+        },
+        {
+          "name": "No 2 envíos mismo pedido",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('400 duplicado', function () {",
+                "  pm.expect(pm.response.code).to.eql(400);",
+                "  const err = (pm.response.json().error || '').toLowerCase();",
+                "  pm.expect(err.includes('ya tiene') || err.includes('duplicado') || err.includes('editar')).to.be.true;",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_pedido\": {{pedidoId}},\n  \"tipo_envio\": \"retiro\",\n  \"id_sucursal\": {{sucursalId}},\n  \"fecha_envio\": \"2026-12-02\",\n  \"estado\": \"preparando\"\n}"
+            },
+            "url": "{{baseUrl}}/envios"
+          }
+        },
+        {
+          "name": "Listar envíos",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/envios"
+          }
+        },
+        {
+          "name": "CUSTOMER ve sus envíos",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200', function () { pm.response.to.have.status(200); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/envios"
           }
         }
       ]
     },
     {
-      "name": "Empleados",
+      "name": "05 - Perfil cliente y permisos",
       "item": [
         {
-          "name": "Listar",
+          "name": "CUSTOMER actualiza Mis datos",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('OK', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+              ]
+            }
+          }],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion\": \"Av. Córdoba 3200, Palermo\",\n  \"id_localidad\": {{localidadId}},\n  \"telefono\": \"1145550101\"\n}"
+            },
+            "url": "{{baseUrl}}/usuarios/mi-cliente"
+          }
+        },
+        {
+          "name": "ADMIN no usa mi-cliente",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('403/400', function () { pm.expect(pm.response.code).to.be.oneOf([400, 403]); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion\": \"X\",\n  \"id_localidad\": {{localidadId}}\n}"
+            },
+            "url": "{{baseUrl}}/usuarios/mi-cliente"
+          }
+        },
+        {
+          "name": "CUSTOMER no lista empleados",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('403', function () { pm.expect(pm.response.code).to.eql(403); });"
+              ]
+            }
+          }],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenCustomer}}", "type": "string" }]
+            },
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/empleados"
           }
         },
         {
-          "name": "Salarios por puesto",
+          "name": "EMPLOYEE sin compras → 403",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('403', function () { pm.expect(pm.response.code).to.eql(403); });"
+              ]
+            }
+          }],
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenEmployee}}", "type": "string" }]
+            },
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/empleados/salarios-por-puesto",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados", "salarios-por-puesto"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/compras"
           }
         },
         {
-          "name": "Crear",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellido\": \"López\",\n  \"puesto\": \"Repartidor\",\n  \"salario\": 780000,\n  \"fecha_ingreso\": \"2025-01-15\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
+          "name": "Token inválido → 401",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('401', function () { pm.expect(pm.response.code).to.eql(401); });"
+              ]
             }
-          }
-        },
-        {
-          "name": "Crear - Salario negativo (400)",
+          }],
           "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test\",\n  \"apellido\": \"Test\",\n  \"puesto\": \"Test\",\n  \"salario\": -1000,\n  \"fecha_ingreso\": \"2025-01-01\"\n}"
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "token.basura", "type": "string" }]
             },
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Fecha inválida (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test\",\n  \"apellido\": \"Test\",\n  \"puesto\": \"Test\",\n  \"salario\": 1000,\n  \"fecha_ingreso\": \"no-es-fecha\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/empleados",
-              "host": ["{{baseUrl}}"],
-              "path": ["empleados"]
-            }
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/pedidos"
           }
         }
       ]
     },
     {
-      "name": "Companias",
+      "name": "06 - Compras stock auditoria",
       "item": [
         {
-          "name": "Listar",
+          "name": "Listar compras (ADMIN)",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/companias",
-              "host": ["{{baseUrl}}"],
-              "path": ["companias"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/compras"
           }
         },
         {
-          "name": "Envíos por compañía",
+          "name": "Movimientos stock",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
+            },
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/companias/envios-por-compania",
-              "host": ["{{baseUrl}}"],
-              "path": ["companias", "envios-por-compania"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/movimientos-stock"
           }
         },
         {
-          "name": "Crear",
+          "name": "Auditoría",
           "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"OCA\",\n  \"telefono\": \"0800-999-9999\",\n  \"costo_base\": 3000\n}"
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }]
             },
-            "url": {
-              "raw": "{{baseUrl}}/companias",
-              "host": ["{{baseUrl}}"],
-              "path": ["companias"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Costo negativo (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Test\",\n  \"telefono\": \"123\",\n  \"costo_base\": -500\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/companias",
-              "host": ["{{baseUrl}}"],
-              "path": ["companias"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Pedidos",
-      "item": [
-        {
-          "name": "Listar con JOIN",
-          "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por estado (válido)",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos?estado=pendiente",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"],
-              "query": [{ "key": "estado", "value": "pendiente" }]
-            }
-          }
-        },
-        {
-          "name": "Filtrar por estado (inválido, 400)",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos?estado=entregado",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"],
-              "query": [{ "key": "estado", "value": "entregado" }]
-            }
-          }
-        },
-        {
-          "name": "Obtener con detalle",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos", "1"]
-            }
-          }
-        },
-        {
-          "name": "Total por mes",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos/total-por-mes",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos", "total-por-mes"]
-            }
-          }
-        },
-        {
-          "name": "IVA por mes",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/pedidos/iva-por-mes",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos", "iva-por-mes"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fecha\": \"2025-09-01\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1,\n  \"estado\": \"pendiente\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Estado inválido (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fecha\": \"2025-09-01\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1,\n  \"estado\": \"entregado\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Fecha inválida (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fecha\": \"no-es-fecha\",\n  \"id_cliente\": 1,\n  \"id_empleado\": 1\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos"]
-            }
-          }
-        },
-        {
-          "name": "Agregar detalle",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_producto\": 2,\n  \"cantidad\": 5,\n  \"precio_unitario\": 1200\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos/1/detalle",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos", "1", "detalle"]
-            }
-          }
-        },
-        {
-          "name": "Agregar detalle - Sin id_producto (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cantidad\": 5,\n  \"precio_unitario\": 1200\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/pedidos/1/detalle",
-              "host": ["{{baseUrl}}"],
-              "path": ["pedidos", "1", "detalle"]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Envios",
-      "item": [
-        {
-          "name": "Listar con JOIN",
-          "request": {
-            "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
-            "url": {
-              "raw": "{{baseUrl}}/envios",
-              "host": ["{{baseUrl}}"],
-              "path": ["envios"]
-            }
-          }
-        },
-        {
-          "name": "Crear",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_pedido\": 4,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 123\",\n  \"fecha_envio\": \"2025-08-01\",\n  \"estado\": \"preparando\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/envios",
-              "host": ["{{baseUrl}}"],
-              "path": ["envios"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Estado inválido (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 456\",\n  \"estado\": \"volando\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/envios",
-              "host": ["{{baseUrl}}"],
-              "path": ["envios"]
-            }
-          }
-        },
-        {
-          "name": "Crear - Fecha inválida (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 1,\n  \"direccion\": \"Calle Test 456\",\n  \"fecha_envio\": \"no-es-fecha\",\n  \"estado\": \"preparando\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/envios",
-              "host": ["{{baseUrl}}"],
-              "path": ["envios"]
-            }
-          }
-        },
-        {
-          "name": "Crear - en_camino (válido)",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{token}}" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id_pedido\": 5,\n  \"id_compania\": 2,\n  \"direccion\": \"Calle Test 456\",\n  \"fecha_envio\": \"2025-08-02\",\n  \"estado\": \"en_camino\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/envios",
-              "host": ["{{baseUrl}}"],
-              "path": ["envios"]
-            }
+            "header": [],
+            "url": "{{baseUrl}}/auditoria"
           }
         }
       ]

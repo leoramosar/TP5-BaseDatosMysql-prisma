@@ -380,10 +380,6 @@ export type CategoriasNullableScalarRelationFilter = {
   isNot?: Prisma.categoriasWhereInput | null
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type categoriasCreateNestedOneWithoutProductosInput = {
   create?: Prisma.XOR<Prisma.categoriasCreateWithoutProductosInput, Prisma.categoriasUncheckedCreateWithoutProductosInput>
   connectOrCreate?: Prisma.categoriasCreateOrConnectWithoutProductosInput

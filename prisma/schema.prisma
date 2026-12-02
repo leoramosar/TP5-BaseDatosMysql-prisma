@@ -31,8 +31,31 @@ model localidad {
   proveedores      proveedores[]
   companias_envios companias_envios[]
   envios           envios[]
+  sucursales       sucursales[]
 
   @@unique([nombre, id_pais])
+}
+
+/// Depósitos / locales de la distribuidora (retiro en sucursal)
+model sucursales {
+  id           Int      @id @default(autoincrement())
+  nombre       String   @db.VarChar(100)
+  direccion    String   @db.VarChar(200)
+  telefono     String?  @db.VarChar(30)
+  email        String?  @db.VarChar(100)
+  horario      String?  @db.VarChar(120)
+  id_localidad Int
+  /// Solo una debería ser principal (se valida en código)
+  es_principal Boolean  @default(false)
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  localidad localidad @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  envios    envios[]
+
+  @@index([id_localidad])
+  @@index([es_principal])
 }
 
 model categorias {
@@ -45,21 +68,28 @@ model categorias {
   productos   productos[]
 }
 
+/// Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
+/// Persona de contacto (nombre/apellido/email login) vive en `users`.
 model clientes {
-  id           Int        @id @default(autoincrement())
-  nombre       String     @db.VarChar(100)
-  cuit         String?    @unique(map: "clientes_cuit_key") @db.VarChar(20)
-  telefono     String?    @db.VarChar(30)
-  email        String?    @unique(map: "clientes_email_key") @db.VarChar(100)
-  direccion    String?    @db.VarChar(200)
-  id_localidad Int?
-  activo       Boolean    @default(true)
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @default(now()) @updatedAt
-  pedidos      pedidos[]
-  localidad    localidad? @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  id              Int              @id @default(autoincrement())
+  /// Razón social o nombre comercial (NO es el nombre personal del user)
+  nombre          String           @db.VarChar(100)
+  cuit            String?          @unique(map: "clientes_cuit_key") @db.VarChar(20)
+  telefono        String?          @db.VarChar(30)
+  /// Email comercial opcional (el de login está en users.email)
+  email           String?          @unique(map: "clientes_email_key") @db.VarChar(100)
+  direccion       String?          @db.VarChar(200)
+  id_localidad    Int?
+  approval_status approval_status  @default(pending)
+  activo          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @default(now()) @updatedAt
+  pedidos         pedidos[]
+  localidad       localidad?       @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user            user?
 
   @@index([id_localidad])
+  @@index([approval_status])
 }
 
 model companias_envios {
@@ -93,30 +123,67 @@ model detalle_pedido {
   @@index([id_producto], map: "id_producto")
 }
 
+/// Empleado laboral. Nombre/apellido/email salen de `users` (1:1).
+/// Acá solo datos de RRHH / contrato.
 model empleados {
   id               Int                    @id @default(autoincrement())
-  nombre           String                 @db.VarChar(100)
-  apellido         String                 @db.VarChar(100)
   puesto           String                 @db.VarChar(60)
   salario          Decimal                @db.Decimal(10, 2)
   fecha_ingreso    DateTime               @db.Date
-  fecha_nacimiento DateTime               @db.Date
-  edad             Int
+  fecha_nacimiento DateTime?              @db.Date
   tipo_contrato    tipo_contrato_empleado @default(efectivo)
   id_localidad     Int?
+  /// ADMIN ya cargó contrato / salario / puesto
+  alta_rrhh        Boolean                @default(false)
+  /// El empleado ya completó nacimiento / localidad
+  perfil_completo  Boolean                @default(false)
   activo           Boolean                @default(true)
   createdAt        DateTime               @default(now())
   updatedAt        DateTime               @default(now()) @updatedAt
-  pedidos          pedidos[]
-  localidad        localidad?             @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  pedidos           pedidos[]
+  compras           compras[]
+  localidad         localidad?             @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user              user?
+  empleado_permisos empleado_permisos[]
 
   @@index([id_localidad])
+  @@index([alta_rrhh])
+}
+
+/// Módulos del menú (permisos configurables)
+model permisos {
+  id          Int      @id @default(autoincrement())
+  codigo      String   @unique @db.VarChar(40)
+  nombre      String   @db.VarChar(80)
+  descripcion String?  @db.VarChar(200)
+  ruta_menu   String?  @db.VarChar(80)
+  orden       Int      @default(0)
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  empleado_permisos empleado_permisos[]
+}
+
+/// Qué módulos puede ver cada empleado
+model empleado_permisos {
+  id_empleado Int
+  id_permiso  Int
+  createdAt   DateTime @default(now())
+
+  empleados empleados @relation(fields: [id_empleado], references: [id], onDelete: Cascade)
+  permisos  permisos  @relation(fields: [id_permiso], references: [id], onDelete: Cascade)
+
+  @@id([id_empleado, id_permiso])
+  @@index([id_permiso])
 }
 
 model envios {
   id           Int           @id @default(autoincrement())
   id_pedido    Int           @unique(map: "id_pedido")
   id_compania  Int?
+  /// Sucursal de retiro (solo tipo retiro)
+  id_sucursal  Int?
   direccion    String        @db.VarChar(200)
   id_localidad Int?
   fecha_envio  DateTime?     @db.Date
@@ -128,17 +195,22 @@ model envios {
 
   pedidos          pedidos           @relation(fields: [id_pedido], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_1")
   companias_envios companias_envios? @relation(fields: [id_compania], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "envios_ibfk_2")
+  sucursales       sucursales?       @relation(fields: [id_sucursal], references: [id], onDelete: Restrict, onUpdate: Cascade)
   localidad        localidad?        @relation(fields: [id_localidad], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([id_compania], map: "id_compania")
+  @@index([id_sucursal])
   @@index([id_localidad])
+  @@index([estado])
+  @@index([tipo_envio])
 }
 
 model pedidos {
   id             Int            @id @default(autoincrement())
   fecha          DateTime       @db.Date
   id_cliente     Int
-  id_empleado    Int
+  /// Opcional: ADMIN puede cargar pedido sin ficha de empleado
+  id_empleado    Int?
   estado         pedidos_estado @default(pendiente)
   stock_descontado Boolean      @default(false)
 
@@ -153,13 +225,15 @@ model pedidos {
   envios         envios?
   movimientos_stock movimientos_stock[]
 
-  clientes  clientes  @relation(fields: [id_cliente], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_1")
-  empleados empleados @relation(fields: [id_empleado], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_2")
+  clientes  clientes   @relation(fields: [id_cliente], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_1")
+  empleados empleados? @relation(fields: [id_empleado], references: [id], onUpdate: Cascade, onDelete: Restrict, map: "pedidos_ibfk_2")
   createdAt DateTime  @default(now())
   updatedAt DateTime  @default(now()) @updatedAt
 
   @@index([id_cliente], map: "id_cliente")
   @@index([id_empleado], map: "id_empleado")
+  @@index([estado])
+  @@index([fecha])
 }
 
 model productos {
@@ -186,6 +260,8 @@ model productos {
 
   @@index([id_categoria], map: "id_categoria")
   @@index([id_proveedor], map: "id_proveedor")
+  @@index([activo])
+  @@index([stock])
 }
 
 model proveedores {
@@ -206,20 +282,28 @@ model proveedores {
   @@index([id_localidad])
 }
 
+/// Identidad de login (nombre/apellido viven acá; no se vuelven a pedir en cliente/empleado)
 model user {
-  id        Int      @id @default(autoincrement())
-  nombre    String   @db.VarChar(100)
-  email     String?  @unique(map: "users_email_key") @db.VarChar(150)
-  password  String?  @db.VarChar(255)
-  rol       Role     @default(USER)
-  activo    Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  id             Int            @id @default(autoincrement())
+  nombre         String         @db.VarChar(100)
+  apellido       String         @default("") @db.VarChar(100)
+  email          String?        @unique(map: "users_email_key") @db.VarChar(150)
+  password       String?        @db.VarChar(255)
+  rol            Role           @default(GUEST)
+  account_status account_status @default(pending)
+  id_cliente     Int?           @unique
+  id_empleado    Int?           @unique
+  activo         Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @default(now()) @updatedAt
+
+  clientes  clientes?  @relation(fields: [id_cliente], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  empleados empleados? @relation(fields: [id_empleado], references: [id], onDelete: SetNull, onUpdate: Cascade)
 
   @@map("users")
 }
 
-/// Historial de cambios (auditoría)
+/// Historial de cambios (auditoría). usuario_id referencia lógica a users.id (sin FK rígida para no perder historial si se borra el user).
 model auditoria {
   id            Int      @id @default(autoincrement())
   entidad       String   @db.VarChar(60)
@@ -233,6 +317,7 @@ model auditoria {
 
   @@index([entidad, id_registro])
   @@index([createdAt])
+  @@index([usuario_id])
 }
 
 /// Movimientos de stock (entrada compra / salida venta / ajuste)
@@ -262,6 +347,8 @@ model compras {
   id           Int            @id @default(autoincrement())
   fecha        DateTime       @db.Date
   id_proveedor Int
+  /// Quién registró / recibió la compra (opcional)
+  id_empleado  Int?
   estado       compras_estado @default(pendiente)
   total        Decimal?       @db.Decimal(12, 2)
   activo       Boolean        @default(true)
@@ -269,10 +356,13 @@ model compras {
   updatedAt    DateTime       @default(now()) @updatedAt
 
   proveedores       proveedores         @relation(fields: [id_proveedor], references: [id], onDelete: Restrict)
+  empleados         empleados?          @relation(fields: [id_empleado], references: [id], onDelete: SetNull)
   detalle_compra    detalle_compra[]
   movimientos_stock movimientos_stock[]
 
   @@index([id_proveedor])
+  @@index([id_empleado])
+  @@index([estado])
 }
 
 model detalle_compra {
@@ -290,9 +380,27 @@ model detalle_compra {
   @@index([id_producto])
 }
 
+/// Rol de acceso al sistema (RBAC)
 enum Role {
   ADMIN
-  USER
+  EMPLOYEE
+  CUSTOMER
+  GUEST
+}
+
+/// Estado de la cuenta de login
+enum account_status {
+  pending
+  approved
+  rejected
+  suspended
+}
+
+/// Aprobación comercial del cliente (B2B wholesale)
+enum approval_status {
+  pending
+  approved
+  rejected
 }
 
 enum envios_estado {

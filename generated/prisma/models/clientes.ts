@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model clientes
- * 
+ * Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
+ * Persona de contacto (nombre/apellido/email login) vive en `users`.
  */
 export type clientesModel = runtime.Types.Result.DefaultSelection<Prisma.$clientesPayload>
 
@@ -44,6 +45,7 @@ export type ClientesMinAggregateOutputType = {
   email: string | null
   direccion: string | null
   id_localidad: number | null
+  approval_status: $Enums.approval_status | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -57,6 +59,7 @@ export type ClientesMaxAggregateOutputType = {
   email: string | null
   direccion: string | null
   id_localidad: number | null
+  approval_status: $Enums.approval_status | null
   activo: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -70,6 +73,7 @@ export type ClientesCountAggregateOutputType = {
   email: number
   direccion: number
   id_localidad: number
+  approval_status: number
   activo: number
   createdAt: number
   updatedAt: number
@@ -95,6 +99,7 @@ export type ClientesMinAggregateInputType = {
   email?: true
   direccion?: true
   id_localidad?: true
+  approval_status?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -108,6 +113,7 @@ export type ClientesMaxAggregateInputType = {
   email?: true
   direccion?: true
   id_localidad?: true
+  approval_status?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -121,6 +127,7 @@ export type ClientesCountAggregateInputType = {
   email?: true
   direccion?: true
   id_localidad?: true
+  approval_status?: true
   activo?: true
   createdAt?: true
   updatedAt?: true
@@ -221,6 +228,7 @@ export type ClientesGroupByOutputType = {
   email: string | null
   direccion: string | null
   id_localidad: number | null
+  approval_status: $Enums.approval_status
   activo: boolean
   createdAt: Date
   updatedAt: Date
@@ -257,11 +265,13 @@ export type clientesWhereInput = {
   email?: Prisma.StringNullableFilter<"clientes"> | string | null
   direccion?: Prisma.StringNullableFilter<"clientes"> | string | null
   id_localidad?: Prisma.IntNullableFilter<"clientes"> | number | null
+  approval_status?: Prisma.Enumapproval_statusFilter<"clientes"> | $Enums.approval_status
   activo?: Prisma.BoolFilter<"clientes"> | boolean
   createdAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
 }
 
 export type clientesOrderByWithRelationInput = {
@@ -272,11 +282,13 @@ export type clientesOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pedidos?: Prisma.pedidosOrderByRelationAggregateInput
   localidad?: Prisma.localidadOrderByWithRelationInput
+  user?: Prisma.userOrderByWithRelationInput
 }
 
 export type clientesWhereUniqueInput = Prisma.AtLeast<{
@@ -290,11 +302,13 @@ export type clientesWhereUniqueInput = Prisma.AtLeast<{
   telefono?: Prisma.StringNullableFilter<"clientes"> | string | null
   direccion?: Prisma.StringNullableFilter<"clientes"> | string | null
   id_localidad?: Prisma.IntNullableFilter<"clientes"> | number | null
+  approval_status?: Prisma.Enumapproval_statusFilter<"clientes"> | $Enums.approval_status
   activo?: Prisma.BoolFilter<"clientes"> | boolean
   createdAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
   pedidos?: Prisma.PedidosListRelationFilter
   localidad?: Prisma.XOR<Prisma.LocalidadNullableScalarRelationFilter, Prisma.localidadWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
 }, "id" | "cuit" | "email">
 
 export type clientesOrderByWithAggregationInput = {
@@ -305,6 +319,7 @@ export type clientesOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   direccion?: Prisma.SortOrderInput | Prisma.SortOrder
   id_localidad?: Prisma.SortOrderInput | Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -326,6 +341,7 @@ export type clientesScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"clientes"> | string | null
   direccion?: Prisma.StringNullableWithAggregatesFilter<"clientes"> | string | null
   id_localidad?: Prisma.IntNullableWithAggregatesFilter<"clientes"> | number | null
+  approval_status?: Prisma.Enumapproval_statusWithAggregatesFilter<"clientes"> | $Enums.approval_status
   activo?: Prisma.BoolWithAggregatesFilter<"clientes"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"clientes"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"clientes"> | Date | string
@@ -337,11 +353,13 @@ export type clientesCreateInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutClientesInput
   localidad?: Prisma.localidadCreateNestedOneWithoutClientesInput
+  user?: Prisma.userCreateNestedOneWithoutClientesInput
 }
 
 export type clientesUncheckedCreateInput = {
@@ -352,10 +370,12 @@ export type clientesUncheckedCreateInput = {
   email?: string | null
   direccion?: string | null
   id_localidad?: number | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutClientesInput
+  user?: Prisma.userUncheckedCreateNestedOneWithoutClientesInput
 }
 
 export type clientesUpdateInput = {
@@ -364,11 +384,13 @@ export type clientesUpdateInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutClientesNestedInput
   localidad?: Prisma.localidadUpdateOneWithoutClientesNestedInput
+  user?: Prisma.userUpdateOneWithoutClientesNestedInput
 }
 
 export type clientesUncheckedUpdateInput = {
@@ -379,10 +401,12 @@ export type clientesUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutClientesNestedInput
+  user?: Prisma.userUncheckedUpdateOneWithoutClientesNestedInput
 }
 
 export type clientesCreateManyInput = {
@@ -393,6 +417,7 @@ export type clientesCreateManyInput = {
   email?: string | null
   direccion?: string | null
   id_localidad?: number | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -404,6 +429,7 @@ export type clientesUpdateManyMutationInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -417,6 +443,7 @@ export type clientesUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -440,6 +467,7 @@ export type clientesCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -458,6 +486,7 @@ export type clientesMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -471,6 +500,7 @@ export type clientesMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   direccion?: Prisma.SortOrder
   id_localidad?: Prisma.SortOrder
+  approval_status?: Prisma.SortOrder
   activo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -484,6 +514,11 @@ export type clientesSumOrderByAggregateInput = {
 export type ClientesScalarRelationFilter = {
   is?: Prisma.clientesWhereInput
   isNot?: Prisma.clientesWhereInput
+}
+
+export type ClientesNullableScalarRelationFilter = {
+  is?: Prisma.clientesWhereInput | null
+  isNot?: Prisma.clientesWhereInput | null
 }
 
 export type clientesCreateNestedManyWithoutLocalidadInput = {
@@ -528,6 +563,10 @@ export type clientesUncheckedUpdateManyWithoutLocalidadNestedInput = {
   deleteMany?: Prisma.clientesScalarWhereInput | Prisma.clientesScalarWhereInput[]
 }
 
+export type Enumapproval_statusFieldUpdateOperationsInput = {
+  set?: $Enums.approval_status
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -550,16 +589,34 @@ export type clientesUpdateOneRequiredWithoutPedidosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.clientesUpdateToOneWithWhereWithoutPedidosInput, Prisma.clientesUpdateWithoutPedidosInput>, Prisma.clientesUncheckedUpdateWithoutPedidosInput>
 }
 
+export type clientesCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.clientesCreateWithoutUserInput, Prisma.clientesUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.clientesCreateOrConnectWithoutUserInput
+  connect?: Prisma.clientesWhereUniqueInput
+}
+
+export type clientesUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.clientesCreateWithoutUserInput, Prisma.clientesUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.clientesCreateOrConnectWithoutUserInput
+  upsert?: Prisma.clientesUpsertWithoutUserInput
+  disconnect?: Prisma.clientesWhereInput | boolean
+  delete?: Prisma.clientesWhereInput | boolean
+  connect?: Prisma.clientesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.clientesUpdateToOneWithWhereWithoutUserInput, Prisma.clientesUpdateWithoutUserInput>, Prisma.clientesUncheckedUpdateWithoutUserInput>
+}
+
 export type clientesCreateWithoutLocalidadInput = {
   nombre: string
   cuit?: string | null
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosCreateNestedManyWithoutClientesInput
+  user?: Prisma.userCreateNestedOneWithoutClientesInput
 }
 
 export type clientesUncheckedCreateWithoutLocalidadInput = {
@@ -569,10 +626,12 @@ export type clientesUncheckedCreateWithoutLocalidadInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutClientesInput
+  user?: Prisma.userUncheckedCreateNestedOneWithoutClientesInput
 }
 
 export type clientesCreateOrConnectWithoutLocalidadInput = {
@@ -612,6 +671,7 @@ export type clientesScalarWhereInput = {
   email?: Prisma.StringNullableFilter<"clientes"> | string | null
   direccion?: Prisma.StringNullableFilter<"clientes"> | string | null
   id_localidad?: Prisma.IntNullableFilter<"clientes"> | number | null
+  approval_status?: Prisma.Enumapproval_statusFilter<"clientes"> | $Enums.approval_status
   activo?: Prisma.BoolFilter<"clientes"> | boolean
   createdAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"clientes"> | Date | string
@@ -623,10 +683,12 @@ export type clientesCreateWithoutPedidosInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   localidad?: Prisma.localidadCreateNestedOneWithoutClientesInput
+  user?: Prisma.userCreateNestedOneWithoutClientesInput
 }
 
 export type clientesUncheckedCreateWithoutPedidosInput = {
@@ -637,9 +699,11 @@ export type clientesUncheckedCreateWithoutPedidosInput = {
   email?: string | null
   direccion?: string | null
   id_localidad?: number | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  user?: Prisma.userUncheckedCreateNestedOneWithoutClientesInput
 }
 
 export type clientesCreateOrConnectWithoutPedidosInput = {
@@ -664,10 +728,12 @@ export type clientesUpdateWithoutPedidosInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   localidad?: Prisma.localidadUpdateOneWithoutClientesNestedInput
+  user?: Prisma.userUpdateOneWithoutClientesNestedInput
 }
 
 export type clientesUncheckedUpdateWithoutPedidosInput = {
@@ -678,9 +744,85 @@ export type clientesUncheckedUpdateWithoutPedidosInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.userUncheckedUpdateOneWithoutClientesNestedInput
+}
+
+export type clientesCreateWithoutUserInput = {
+  nombre: string
+  cuit?: string | null
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  approval_status?: $Enums.approval_status
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosCreateNestedManyWithoutClientesInput
+  localidad?: Prisma.localidadCreateNestedOneWithoutClientesInput
+}
+
+export type clientesUncheckedCreateWithoutUserInput = {
+  id?: number
+  nombre: string
+  cuit?: string | null
+  telefono?: string | null
+  email?: string | null
+  direccion?: string | null
+  id_localidad?: number | null
+  approval_status?: $Enums.approval_status
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pedidos?: Prisma.pedidosUncheckedCreateNestedManyWithoutClientesInput
+}
+
+export type clientesCreateOrConnectWithoutUserInput = {
+  where: Prisma.clientesWhereUniqueInput
+  create: Prisma.XOR<Prisma.clientesCreateWithoutUserInput, Prisma.clientesUncheckedCreateWithoutUserInput>
+}
+
+export type clientesUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.clientesUpdateWithoutUserInput, Prisma.clientesUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.clientesCreateWithoutUserInput, Prisma.clientesUncheckedCreateWithoutUserInput>
+  where?: Prisma.clientesWhereInput
+}
+
+export type clientesUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.clientesWhereInput
+  data: Prisma.XOR<Prisma.clientesUpdateWithoutUserInput, Prisma.clientesUncheckedUpdateWithoutUserInput>
+}
+
+export type clientesUpdateWithoutUserInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUpdateManyWithoutClientesNestedInput
+  localidad?: Prisma.localidadUpdateOneWithoutClientesNestedInput
+}
+
+export type clientesUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  cuit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id_localidad?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutClientesNestedInput
 }
 
 export type clientesCreateManyLocalidadInput = {
@@ -690,6 +832,7 @@ export type clientesCreateManyLocalidadInput = {
   telefono?: string | null
   email?: string | null
   direccion?: string | null
+  approval_status?: $Enums.approval_status
   activo?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -701,10 +844,12 @@ export type clientesUpdateWithoutLocalidadInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUpdateManyWithoutClientesNestedInput
+  user?: Prisma.userUpdateOneWithoutClientesNestedInput
 }
 
 export type clientesUncheckedUpdateWithoutLocalidadInput = {
@@ -714,10 +859,12 @@ export type clientesUncheckedUpdateWithoutLocalidadInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pedidos?: Prisma.pedidosUncheckedUpdateManyWithoutClientesNestedInput
+  user?: Prisma.userUncheckedUpdateOneWithoutClientesNestedInput
 }
 
 export type clientesUncheckedUpdateManyWithoutLocalidadInput = {
@@ -727,6 +874,7 @@ export type clientesUncheckedUpdateManyWithoutLocalidadInput = {
   telefono?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   direccion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approval_status?: Prisma.Enumapproval_statusFieldUpdateOperationsInput | $Enums.approval_status
   activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -771,11 +919,13 @@ export type clientesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   email?: boolean
   direccion?: boolean
   id_localidad?: boolean
+  approval_status?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   pedidos?: boolean | Prisma.clientes$pedidosArgs<ExtArgs>
   localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
+  user?: boolean | Prisma.clientes$userArgs<ExtArgs>
   _count?: boolean | Prisma.ClientesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clientes"]>
 
@@ -787,6 +937,7 @@ export type clientesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   direccion?: boolean
   id_localidad?: boolean
+  approval_status?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -801,6 +952,7 @@ export type clientesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   email?: boolean
   direccion?: boolean
   id_localidad?: boolean
+  approval_status?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -815,15 +967,17 @@ export type clientesSelectScalar = {
   email?: boolean
   direccion?: boolean
   id_localidad?: boolean
+  approval_status?: boolean
   activo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type clientesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["clientes"]>
+export type clientesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "cuit" | "telefono" | "email" | "direccion" | "id_localidad" | "approval_status" | "activo" | "createdAt" | "updatedAt", ExtArgs["result"]["clientes"]>
 export type clientesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pedidos?: boolean | Prisma.clientes$pedidosArgs<ExtArgs>
   localidad?: boolean | Prisma.clientes$localidadArgs<ExtArgs>
+  user?: boolean | Prisma.clientes$userArgs<ExtArgs>
   _count?: boolean | Prisma.ClientesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type clientesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -838,15 +992,23 @@ export type $clientesPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     pedidos: Prisma.$pedidosPayload<ExtArgs>[]
     localidad: Prisma.$localidadPayload<ExtArgs> | null
+    user: Prisma.$userPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    /**
+     * Razón social o nombre comercial (NO es el nombre personal del user)
+     */
     nombre: string
     cuit: string | null
     telefono: string | null
+    /**
+     * Email comercial opcional (el de login está en users.email)
+     */
     email: string | null
     direccion: string | null
     id_localidad: number | null
+    approval_status: $Enums.approval_status
     activo: boolean
     createdAt: Date
     updatedAt: Date
@@ -1246,6 +1408,7 @@ export interface Prisma__clientesClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   pedidos<T extends Prisma.clientes$pedidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clientes$pedidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pedidosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   localidad<T extends Prisma.clientes$localidadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clientes$localidadArgs<ExtArgs>>): Prisma.Prisma__localidadClient<runtime.Types.Result.GetResult<Prisma.$localidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.clientes$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.clientes$userArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1282,6 +1445,7 @@ export interface clientesFieldRefs {
   readonly email: Prisma.FieldRef<"clientes", 'String'>
   readonly direccion: Prisma.FieldRef<"clientes", 'String'>
   readonly id_localidad: Prisma.FieldRef<"clientes", 'Int'>
+  readonly approval_status: Prisma.FieldRef<"clientes", 'approval_status'>
   readonly activo: Prisma.FieldRef<"clientes", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"clientes", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"clientes", 'DateTime'>
@@ -1726,6 +1890,25 @@ export type clientes$localidadArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.localidadInclude<ExtArgs> | null
   where?: Prisma.localidadWhereInput
+}
+
+/**
+ * clientes.user
+ */
+export type clientes$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the user
+   */
+  select?: Prisma.userSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the user
+   */
+  omit?: Prisma.userOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.userInclude<ExtArgs> | null
+  where?: Prisma.userWhereInput
 }
 
 /**

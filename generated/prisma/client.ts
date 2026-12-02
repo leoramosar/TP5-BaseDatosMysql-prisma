@@ -52,13 +52,19 @@ export type pais = Prisma.paisModel
  */
 export type localidad = Prisma.localidadModel
 /**
+ * Model sucursales
+ * Depósitos / locales de la distribuidora (retiro en sucursal)
+ */
+export type sucursales = Prisma.sucursalesModel
+/**
  * Model categorias
  * 
  */
 export type categorias = Prisma.categoriasModel
 /**
  * Model clientes
- * 
+ * Cliente comercial (B2B). `nombre` = razón social / nombre de fantasia.
+ * Persona de contacto (nombre/apellido/email login) vive en `users`.
  */
 export type clientes = Prisma.clientesModel
 /**
@@ -73,9 +79,20 @@ export type companias_envios = Prisma.companias_enviosModel
 export type detalle_pedido = Prisma.detalle_pedidoModel
 /**
  * Model empleados
- * 
+ * Empleado laboral. Nombre/apellido/email salen de `users` (1:1).
+ * Acá solo datos de RRHH / contrato.
  */
 export type empleados = Prisma.empleadosModel
+/**
+ * Model permisos
+ * Módulos del menú (permisos configurables)
+ */
+export type permisos = Prisma.permisosModel
+/**
+ * Model empleado_permisos
+ * Qué módulos puede ver cada empleado
+ */
+export type empleado_permisos = Prisma.empleado_permisosModel
 /**
  * Model envios
  * 
@@ -98,7 +115,7 @@ export type productos = Prisma.productosModel
 export type proveedores = Prisma.proveedoresModel
 /**
  * Model user
- * 
+ * Identidad de login (nombre/apellido viven acá; no se vuelven a pedir en cliente/empleado)
  */
 export type user = Prisma.userModel
 /**

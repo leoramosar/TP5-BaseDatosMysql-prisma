@@ -7,6 +7,12 @@ import { registrarAuditoria } from '../helpers/auditoria.js';
 
 const includeListado: Prisma.comprasInclude = {
   proveedores: { select: { id: true, nombre: true } },
+  empleados: {
+    select: {
+      id: true,
+      user: { select: { nombre: true, apellido: true } }
+    }
+  },
   detalle_compra: {
     include: {
       productos: { select: { id: true, nombre: true } }
@@ -16,6 +22,12 @@ const includeListado: Prisma.comprasInclude = {
 
 const includeDetalle: Prisma.comprasInclude = {
   proveedores: true,
+  empleados: {
+    select: {
+      id: true,
+      user: { select: { nombre: true, apellido: true } }
+    }
+  },
   detalle_compra: { include: { productos: true } }
 };
 
@@ -41,10 +53,22 @@ export const create = async (data: any, auditUser: any = {}) => {
     throw Object.assign(new Error('Proveedor inactivo o inexistente'), { status: 400 });
   }
 
+  let id_empleado: number | null = null;
+  if (data.id_empleado != null && data.id_empleado !== '') {
+    id_empleado = Number(data.id_empleado);
+    const emp = await prisma.empleados.findUnique({ where: { id: id_empleado } });
+    if (!emp || !emp.activo) {
+      throw Object.assign(new Error('Empleado inactivo o inexistente'), { status: 400 });
+    }
+  } else if (auditUser?.id_empleado) {
+    id_empleado = Number(auditUser.id_empleado);
+  }
+
   const created = await prisma.compras.create({
     data: {
       fecha: toDateRequired(data.fecha, 'fecha inválida'),
       id_proveedor,
+      id_empleado,
       estado: compras_estado.pendiente
     }
   });

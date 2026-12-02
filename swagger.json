@@ -28,7 +28,7 @@
     "/usuarios/register": {
       "post": {
         "tags": ["Usuarios"],
-        "summary": "Registrar usuario",
+        "summary": "Registro simple → GUEST pending (ADMIN aprueba luego)",
         "security": [],
         "requestBody": {
           "required": true,
@@ -43,22 +43,23 @@
                 }
               },
               "example": {
-                "nombre": "Emmanuel",
-                "email": "emmanuel@test.com",
+                "nombre": "Juan",
+                "apellido": "Perez",
+                "email": "juan@mail.com",
                 "password": "password123"
               }
             }
           }
         },
         "responses": {
-          "201": { "description": "Usuario creado" }
+          "201": { "description": "GUEST pending" }
         }
       }
     },
     "/usuarios/login": {
       "post": {
         "tags": ["Usuarios"],
-        "summary": "Login",
+        "summary": "Login (GUEST pending puede entrar pero no comprar)",
         "security": [],
         "requestBody": {
           "required": true,
@@ -79,8 +80,81 @@
           }
         },
         "responses": {
-          "200": { "description": "Devuelve el token" }
+          "200": { "description": "Devuelve el token y rol" }
         }
+      }
+    },
+    "/usuarios/me": {
+      "get": {
+        "tags": ["Usuarios"],
+        "summary": "Perfil del usuario autenticado",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/usuarios/pending": {
+      "get": {
+        "tags": ["Usuarios"],
+        "summary": "Listar GUEST pendientes (ADMIN)",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/usuarios/{id}/aprobar-cliente": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Aprobar GUEST → CUSTOMER approved (ADMIN)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Cliente aprobado" } }
+      }
+    },
+    "/usuarios/{id}/rechazar": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Rechazar solicitud (ADMIN)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Rechazado" } }
+      }
+    },
+    "/usuarios/{id}/aprobar-empleado": {
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Aprobar GUEST → EMPLOYEE (crea empleado automático)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Empleado creado y vinculado" } }
+      }
+    },
+    "/empleados/nuevos": {
+      "get": {
+        "tags": ["Empleados"],
+        "summary": "Empleados sin alta RRHH (ADMIN)",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/empleados/{id}/completar-alta": {
+      "post": {
+        "tags": ["Empleados"],
+        "summary": "Completar contrato/salario/rol (ADMIN)",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Alta RRHH ok" } }
+      }
+    },
+    "/empleados/mi-perfil": {
+      "get": {
+        "tags": ["Empleados"],
+        "summary": "Perfil del empleado logueado",
+        "responses": { "200": { "description": "ok" } }
+      },
+      "put": {
+        "tags": ["Empleados"],
+        "summary": "Completar datos personales del empleado",
+        "responses": { "200": { "description": "ok" } }
       }
     },
     "/paises": {

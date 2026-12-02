@@ -234,6 +234,7 @@ export type localidadWhereInput = {
   proveedores?: Prisma.ProveedoresListRelationFilter
   companias_envios?: Prisma.Companias_enviosListRelationFilter
   envios?: Prisma.EnviosListRelationFilter
+  sucursales?: Prisma.SucursalesListRelationFilter
 }
 
 export type localidadOrderByWithRelationInput = {
@@ -249,6 +250,7 @@ export type localidadOrderByWithRelationInput = {
   proveedores?: Prisma.proveedoresOrderByRelationAggregateInput
   companias_envios?: Prisma.companias_enviosOrderByRelationAggregateInput
   envios?: Prisma.enviosOrderByRelationAggregateInput
+  sucursales?: Prisma.sucursalesOrderByRelationAggregateInput
 }
 
 export type localidadWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +270,7 @@ export type localidadWhereUniqueInput = Prisma.AtLeast<{
   proveedores?: Prisma.ProveedoresListRelationFilter
   companias_envios?: Prisma.Companias_enviosListRelationFilter
   envios?: Prisma.EnviosListRelationFilter
+  sucursales?: Prisma.SucursalesListRelationFilter
 }, "id" | "nombre_id_pais">
 
 export type localidadOrderByWithAggregationInput = {
@@ -307,6 +310,7 @@ export type localidadCreateInput = {
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateInput = {
@@ -321,6 +325,7 @@ export type localidadUncheckedCreateInput = {
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUpdateInput = {
@@ -334,6 +339,7 @@ export type localidadUpdateInput = {
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateInput = {
@@ -348,6 +354,7 @@ export type localidadUncheckedUpdateInput = {
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateManyInput = {
@@ -427,6 +434,11 @@ export type localidadSumOrderByAggregateInput = {
   id_pais?: Prisma.SortOrder
 }
 
+export type LocalidadScalarRelationFilter = {
+  is?: Prisma.localidadWhereInput
+  isNot?: Prisma.localidadWhereInput
+}
+
 export type LocalidadNullableScalarRelationFilter = {
   is?: Prisma.localidadWhereInput | null
   isNot?: Prisma.localidadWhereInput | null
@@ -472,6 +484,20 @@ export type localidadUncheckedUpdateManyWithoutPaisNestedInput = {
   update?: Prisma.localidadUpdateWithWhereUniqueWithoutPaisInput | Prisma.localidadUpdateWithWhereUniqueWithoutPaisInput[]
   updateMany?: Prisma.localidadUpdateManyWithWhereWithoutPaisInput | Prisma.localidadUpdateManyWithWhereWithoutPaisInput[]
   deleteMany?: Prisma.localidadScalarWhereInput | Prisma.localidadScalarWhereInput[]
+}
+
+export type localidadCreateNestedOneWithoutSucursalesInput = {
+  create?: Prisma.XOR<Prisma.localidadCreateWithoutSucursalesInput, Prisma.localidadUncheckedCreateWithoutSucursalesInput>
+  connectOrCreate?: Prisma.localidadCreateOrConnectWithoutSucursalesInput
+  connect?: Prisma.localidadWhereUniqueInput
+}
+
+export type localidadUpdateOneRequiredWithoutSucursalesNestedInput = {
+  create?: Prisma.XOR<Prisma.localidadCreateWithoutSucursalesInput, Prisma.localidadUncheckedCreateWithoutSucursalesInput>
+  connectOrCreate?: Prisma.localidadCreateOrConnectWithoutSucursalesInput
+  upsert?: Prisma.localidadUpsertWithoutSucursalesInput
+  connect?: Prisma.localidadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.localidadUpdateToOneWithWhereWithoutSucursalesInput, Prisma.localidadUpdateWithoutSucursalesInput>, Prisma.localidadUncheckedUpdateWithoutSucursalesInput>
 }
 
 export type localidadCreateNestedOneWithoutClientesInput = {
@@ -564,6 +590,7 @@ export type localidadCreateWithoutPaisInput = {
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutPaisInput = {
@@ -577,6 +604,7 @@ export type localidadUncheckedCreateWithoutPaisInput = {
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutPaisInput = {
@@ -617,6 +645,76 @@ export type localidadScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"localidad"> | Date | string
 }
 
+export type localidadCreateWithoutSucursalesInput = {
+  nombre: string
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  pais: Prisma.paisCreateNestedOneWithoutLocalidadesInput
+  clientes?: Prisma.clientesCreateNestedManyWithoutLocalidadInput
+  empleados?: Prisma.empleadosCreateNestedManyWithoutLocalidadInput
+  proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
+  companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
+  envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+}
+
+export type localidadUncheckedCreateWithoutSucursalesInput = {
+  id?: number
+  nombre: string
+  id_pais: number
+  activo?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  clientes?: Prisma.clientesUncheckedCreateNestedManyWithoutLocalidadInput
+  empleados?: Prisma.empleadosUncheckedCreateNestedManyWithoutLocalidadInput
+  proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
+  companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+}
+
+export type localidadCreateOrConnectWithoutSucursalesInput = {
+  where: Prisma.localidadWhereUniqueInput
+  create: Prisma.XOR<Prisma.localidadCreateWithoutSucursalesInput, Prisma.localidadUncheckedCreateWithoutSucursalesInput>
+}
+
+export type localidadUpsertWithoutSucursalesInput = {
+  update: Prisma.XOR<Prisma.localidadUpdateWithoutSucursalesInput, Prisma.localidadUncheckedUpdateWithoutSucursalesInput>
+  create: Prisma.XOR<Prisma.localidadCreateWithoutSucursalesInput, Prisma.localidadUncheckedCreateWithoutSucursalesInput>
+  where?: Prisma.localidadWhereInput
+}
+
+export type localidadUpdateToOneWithWhereWithoutSucursalesInput = {
+  where?: Prisma.localidadWhereInput
+  data: Prisma.XOR<Prisma.localidadUpdateWithoutSucursalesInput, Prisma.localidadUncheckedUpdateWithoutSucursalesInput>
+}
+
+export type localidadUpdateWithoutSucursalesInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pais?: Prisma.paisUpdateOneRequiredWithoutLocalidadesNestedInput
+  clientes?: Prisma.clientesUpdateManyWithoutLocalidadNestedInput
+  empleados?: Prisma.empleadosUpdateManyWithoutLocalidadNestedInput
+  proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
+  companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
+  envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+}
+
+export type localidadUncheckedUpdateWithoutSucursalesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  id_pais?: Prisma.IntFieldUpdateOperationsInput | number
+  activo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clientes?: Prisma.clientesUncheckedUpdateManyWithoutLocalidadNestedInput
+  empleados?: Prisma.empleadosUncheckedUpdateManyWithoutLocalidadNestedInput
+  proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
+  companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+}
+
 export type localidadCreateWithoutClientesInput = {
   nombre: string
   activo?: boolean
@@ -627,6 +725,7 @@ export type localidadCreateWithoutClientesInput = {
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutClientesInput = {
@@ -640,6 +739,7 @@ export type localidadUncheckedCreateWithoutClientesInput = {
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutClientesInput = {
@@ -668,6 +768,7 @@ export type localidadUpdateWithoutClientesInput = {
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutClientesInput = {
@@ -681,6 +782,7 @@ export type localidadUncheckedUpdateWithoutClientesInput = {
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateWithoutCompanias_enviosInput = {
@@ -693,6 +795,7 @@ export type localidadCreateWithoutCompanias_enviosInput = {
   empleados?: Prisma.empleadosCreateNestedManyWithoutLocalidadInput
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutCompanias_enviosInput = {
@@ -706,6 +809,7 @@ export type localidadUncheckedCreateWithoutCompanias_enviosInput = {
   empleados?: Prisma.empleadosUncheckedCreateNestedManyWithoutLocalidadInput
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutCompanias_enviosInput = {
@@ -734,6 +838,7 @@ export type localidadUpdateWithoutCompanias_enviosInput = {
   empleados?: Prisma.empleadosUpdateManyWithoutLocalidadNestedInput
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutCompanias_enviosInput = {
@@ -747,6 +852,7 @@ export type localidadUncheckedUpdateWithoutCompanias_enviosInput = {
   empleados?: Prisma.empleadosUncheckedUpdateManyWithoutLocalidadNestedInput
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateWithoutEmpleadosInput = {
@@ -759,6 +865,7 @@ export type localidadCreateWithoutEmpleadosInput = {
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutEmpleadosInput = {
@@ -772,6 +879,7 @@ export type localidadUncheckedCreateWithoutEmpleadosInput = {
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutEmpleadosInput = {
@@ -800,6 +908,7 @@ export type localidadUpdateWithoutEmpleadosInput = {
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutEmpleadosInput = {
@@ -813,6 +922,7 @@ export type localidadUncheckedUpdateWithoutEmpleadosInput = {
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateWithoutEnviosInput = {
@@ -825,6 +935,7 @@ export type localidadCreateWithoutEnviosInput = {
   empleados?: Prisma.empleadosCreateNestedManyWithoutLocalidadInput
   proveedores?: Prisma.proveedoresCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutEnviosInput = {
@@ -838,6 +949,7 @@ export type localidadUncheckedCreateWithoutEnviosInput = {
   empleados?: Prisma.empleadosUncheckedCreateNestedManyWithoutLocalidadInput
   proveedores?: Prisma.proveedoresUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutEnviosInput = {
@@ -866,6 +978,7 @@ export type localidadUpdateWithoutEnviosInput = {
   empleados?: Prisma.empleadosUpdateManyWithoutLocalidadNestedInput
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutEnviosInput = {
@@ -879,6 +992,7 @@ export type localidadUncheckedUpdateWithoutEnviosInput = {
   empleados?: Prisma.empleadosUncheckedUpdateManyWithoutLocalidadNestedInput
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateWithoutProveedoresInput = {
@@ -891,6 +1005,7 @@ export type localidadCreateWithoutProveedoresInput = {
   empleados?: Prisma.empleadosCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadUncheckedCreateWithoutProveedoresInput = {
@@ -904,6 +1019,7 @@ export type localidadUncheckedCreateWithoutProveedoresInput = {
   empleados?: Prisma.empleadosUncheckedCreateNestedManyWithoutLocalidadInput
   companias_envios?: Prisma.companias_enviosUncheckedCreateNestedManyWithoutLocalidadInput
   envios?: Prisma.enviosUncheckedCreateNestedManyWithoutLocalidadInput
+  sucursales?: Prisma.sucursalesUncheckedCreateNestedManyWithoutLocalidadInput
 }
 
 export type localidadCreateOrConnectWithoutProveedoresInput = {
@@ -932,6 +1048,7 @@ export type localidadUpdateWithoutProveedoresInput = {
   empleados?: Prisma.empleadosUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutProveedoresInput = {
@@ -945,6 +1062,7 @@ export type localidadUncheckedUpdateWithoutProveedoresInput = {
   empleados?: Prisma.empleadosUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadCreateManyPaisInput = {
@@ -965,6 +1083,7 @@ export type localidadUpdateWithoutPaisInput = {
   proveedores?: Prisma.proveedoresUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateWithoutPaisInput = {
@@ -978,6 +1097,7 @@ export type localidadUncheckedUpdateWithoutPaisInput = {
   proveedores?: Prisma.proveedoresUncheckedUpdateManyWithoutLocalidadNestedInput
   companias_envios?: Prisma.companias_enviosUncheckedUpdateManyWithoutLocalidadNestedInput
   envios?: Prisma.enviosUncheckedUpdateManyWithoutLocalidadNestedInput
+  sucursales?: Prisma.sucursalesUncheckedUpdateManyWithoutLocalidadNestedInput
 }
 
 export type localidadUncheckedUpdateManyWithoutPaisInput = {
@@ -999,6 +1119,7 @@ export type LocalidadCountOutputType = {
   proveedores: number
   companias_envios: number
   envios: number
+  sucursales: number
 }
 
 export type LocalidadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1007,6 +1128,7 @@ export type LocalidadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   proveedores?: boolean | LocalidadCountOutputTypeCountProveedoresArgs
   companias_envios?: boolean | LocalidadCountOutputTypeCountCompanias_enviosArgs
   envios?: boolean | LocalidadCountOutputTypeCountEnviosArgs
+  sucursales?: boolean | LocalidadCountOutputTypeCountSucursalesArgs
 }
 
 /**
@@ -1054,6 +1176,13 @@ export type LocalidadCountOutputTypeCountEnviosArgs<ExtArgs extends runtime.Type
   where?: Prisma.enviosWhereInput
 }
 
+/**
+ * LocalidadCountOutputType without action
+ */
+export type LocalidadCountOutputTypeCountSucursalesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sucursalesWhereInput
+}
+
 
 export type localidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1068,6 +1197,7 @@ export type localidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   proveedores?: boolean | Prisma.localidad$proveedoresArgs<ExtArgs>
   companias_envios?: boolean | Prisma.localidad$companias_enviosArgs<ExtArgs>
   envios?: boolean | Prisma.localidad$enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.localidad$sucursalesArgs<ExtArgs>
   _count?: boolean | Prisma.LocalidadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["localidad"]>
 
@@ -1108,6 +1238,7 @@ export type localidadInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   proveedores?: boolean | Prisma.localidad$proveedoresArgs<ExtArgs>
   companias_envios?: boolean | Prisma.localidad$companias_enviosArgs<ExtArgs>
   envios?: boolean | Prisma.localidad$enviosArgs<ExtArgs>
+  sucursales?: boolean | Prisma.localidad$sucursalesArgs<ExtArgs>
   _count?: boolean | Prisma.LocalidadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type localidadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1126,6 +1257,7 @@ export type $localidadPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     proveedores: Prisma.$proveedoresPayload<ExtArgs>[]
     companias_envios: Prisma.$companias_enviosPayload<ExtArgs>[]
     envios: Prisma.$enviosPayload<ExtArgs>[]
+    sucursales: Prisma.$sucursalesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1534,6 +1666,7 @@ export interface Prisma__localidadClient<T, Null = never, ExtArgs extends runtim
   proveedores<T extends Prisma.localidad$proveedoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.localidad$proveedoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$proveedoresPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   companias_envios<T extends Prisma.localidad$companias_enviosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.localidad$companias_enviosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$companias_enviosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   envios<T extends Prisma.localidad$enviosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.localidad$enviosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$enviosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sucursales<T extends Prisma.localidad$sucursalesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.localidad$sucursalesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sucursalesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2087,6 +2220,30 @@ export type localidad$enviosArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.EnviosScalarFieldEnum | Prisma.EnviosScalarFieldEnum[]
+}
+
+/**
+ * localidad.sucursales
+ */
+export type localidad$sucursalesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the sucursales
+   */
+  select?: Prisma.sucursalesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the sucursales
+   */
+  omit?: Prisma.sucursalesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.sucursalesInclude<ExtArgs> | null
+  where?: Prisma.sucursalesWhereInput
+  orderBy?: Prisma.sucursalesOrderByWithRelationInput | Prisma.sucursalesOrderByWithRelationInput[]
+  cursor?: Prisma.sucursalesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SucursalesScalarFieldEnum | Prisma.SucursalesScalarFieldEnum[]
 }
 
 /**

@@ -30,11 +30,16 @@ export async function registrarAuditoria(input: AuditInput) {
   }
 }
 
-export function userFromReq(req: any): { usuario_id?: number; usuario_email?: string } {
+export function userFromReq(req: any): {
+  usuario_id?: number;
+  usuario_email?: string;
+  id_empleado?: number | null;
+} {
   const u = req?.user;
   if (!u) return {};
   return {
     usuario_id: u.id != null ? Number(u.id) : undefined,
-    usuario_email: u.email || undefined
+    usuario_email: u.email || undefined,
+    id_empleado: u.id_empleado != null ? Number(u.id_empleado) : null
   };
 }

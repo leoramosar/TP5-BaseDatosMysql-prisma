@@ -399,11 +399,14 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   pais: 'pais',
   localidad: 'localidad',
+  sucursales: 'sucursales',
   categorias: 'categorias',
   clientes: 'clientes',
   companias_envios: 'companias_envios',
   detalle_pedido: 'detalle_pedido',
   empleados: 'empleados',
+  permisos: 'permisos',
+  empleado_permisos: 'empleado_permisos',
   envios: 'envios',
   pedidos: 'pedidos',
   productos: 'productos',
@@ -428,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "pais" | "localidad" | "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "envios" | "pedidos" | "productos" | "proveedores" | "user" | "auditoria" | "movimientos_stock" | "compras" | "detalle_compra"
+    modelProps: "pais" | "localidad" | "sucursales" | "categorias" | "clientes" | "companias_envios" | "detalle_pedido" | "empleados" | "permisos" | "empleado_permisos" | "envios" | "pedidos" | "productos" | "proveedores" | "user" | "auditoria" | "movimientos_stock" | "compras" | "detalle_compra"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -577,6 +580,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.localidadCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LocalidadCountAggregateOutputType> | number
+        }
+      }
+    }
+    sucursales: {
+      payload: Prisma.$sucursalesPayload<ExtArgs>
+      fields: Prisma.sucursalesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.sucursalesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.sucursalesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        findFirst: {
+          args: Prisma.sucursalesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.sucursalesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        findMany: {
+          args: Prisma.sucursalesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>[]
+        }
+        create: {
+          args: Prisma.sucursalesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        createMany: {
+          args: Prisma.sucursalesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.sucursalesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>[]
+        }
+        delete: {
+          args: Prisma.sucursalesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        update: {
+          args: Prisma.sucursalesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        deleteMany: {
+          args: Prisma.sucursalesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.sucursalesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.sucursalesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>[]
+        }
+        upsert: {
+          args: Prisma.sucursalesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sucursalesPayload>
+        }
+        aggregate: {
+          args: Prisma.SucursalesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSucursales>
+        }
+        groupBy: {
+          args: Prisma.sucursalesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SucursalesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.sucursalesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SucursalesCountAggregateOutputType> | number
         }
       }
     }
@@ -947,6 +1024,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.empleadosCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.EmpleadosCountAggregateOutputType> | number
+        }
+      }
+    }
+    permisos: {
+      payload: Prisma.$permisosPayload<ExtArgs>
+      fields: Prisma.permisosFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.permisosFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.permisosFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        findFirst: {
+          args: Prisma.permisosFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.permisosFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        findMany: {
+          args: Prisma.permisosFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>[]
+        }
+        create: {
+          args: Prisma.permisosCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        createMany: {
+          args: Prisma.permisosCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.permisosCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>[]
+        }
+        delete: {
+          args: Prisma.permisosDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        update: {
+          args: Prisma.permisosUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        deleteMany: {
+          args: Prisma.permisosDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.permisosUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.permisosUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>[]
+        }
+        upsert: {
+          args: Prisma.permisosUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$permisosPayload>
+        }
+        aggregate: {
+          args: Prisma.PermisosAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePermisos>
+        }
+        groupBy: {
+          args: Prisma.permisosGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermisosGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.permisosCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PermisosCountAggregateOutputType> | number
+        }
+      }
+    }
+    empleado_permisos: {
+      payload: Prisma.$empleado_permisosPayload<ExtArgs>
+      fields: Prisma.empleado_permisosFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.empleado_permisosFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.empleado_permisosFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        findFirst: {
+          args: Prisma.empleado_permisosFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.empleado_permisosFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        findMany: {
+          args: Prisma.empleado_permisosFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>[]
+        }
+        create: {
+          args: Prisma.empleado_permisosCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        createMany: {
+          args: Prisma.empleado_permisosCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.empleado_permisosCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>[]
+        }
+        delete: {
+          args: Prisma.empleado_permisosDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        update: {
+          args: Prisma.empleado_permisosUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        deleteMany: {
+          args: Prisma.empleado_permisosDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.empleado_permisosUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.empleado_permisosUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>[]
+        }
+        upsert: {
+          args: Prisma.empleado_permisosUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$empleado_permisosPayload>
+        }
+        aggregate: {
+          args: Prisma.Empleado_permisosAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEmpleado_permisos>
+        }
+        groupBy: {
+          args: Prisma.empleado_permisosGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Empleado_permisosGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.empleado_permisosCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Empleado_permisosCountAggregateOutputType> | number
         }
       }
     }
@@ -1678,6 +1903,23 @@ export const LocalidadScalarFieldEnum = {
 export type LocalidadScalarFieldEnum = (typeof LocalidadScalarFieldEnum)[keyof typeof LocalidadScalarFieldEnum]
 
 
+export const SucursalesScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  direccion: 'direccion',
+  telefono: 'telefono',
+  email: 'email',
+  horario: 'horario',
+  id_localidad: 'id_localidad',
+  es_principal: 'es_principal',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SucursalesScalarFieldEnum = (typeof SucursalesScalarFieldEnum)[keyof typeof SucursalesScalarFieldEnum]
+
+
 export const CategoriasScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
@@ -1698,6 +1940,7 @@ export const ClientesScalarFieldEnum = {
   email: 'email',
   direccion: 'direccion',
   id_localidad: 'id_localidad',
+  approval_status: 'approval_status',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1735,15 +1978,14 @@ export type Detalle_pedidoScalarFieldEnum = (typeof Detalle_pedidoScalarFieldEnu
 
 export const EmpleadosScalarFieldEnum = {
   id: 'id',
-  nombre: 'nombre',
-  apellido: 'apellido',
   puesto: 'puesto',
   salario: 'salario',
   fecha_ingreso: 'fecha_ingreso',
   fecha_nacimiento: 'fecha_nacimiento',
-  edad: 'edad',
   tipo_contrato: 'tipo_contrato',
   id_localidad: 'id_localidad',
+  alta_rrhh: 'alta_rrhh',
+  perfil_completo: 'perfil_completo',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1752,10 +1994,35 @@ export const EmpleadosScalarFieldEnum = {
 export type EmpleadosScalarFieldEnum = (typeof EmpleadosScalarFieldEnum)[keyof typeof EmpleadosScalarFieldEnum]
 
 
+export const PermisosScalarFieldEnum = {
+  id: 'id',
+  codigo: 'codigo',
+  nombre: 'nombre',
+  descripcion: 'descripcion',
+  ruta_menu: 'ruta_menu',
+  orden: 'orden',
+  activo: 'activo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PermisosScalarFieldEnum = (typeof PermisosScalarFieldEnum)[keyof typeof PermisosScalarFieldEnum]
+
+
+export const Empleado_permisosScalarFieldEnum = {
+  id_empleado: 'id_empleado',
+  id_permiso: 'id_permiso',
+  createdAt: 'createdAt'
+} as const
+
+export type Empleado_permisosScalarFieldEnum = (typeof Empleado_permisosScalarFieldEnum)[keyof typeof Empleado_permisosScalarFieldEnum]
+
+
 export const EnviosScalarFieldEnum = {
   id: 'id',
   id_pedido: 'id_pedido',
   id_compania: 'id_compania',
+  id_sucursal: 'id_sucursal',
   direccion: 'direccion',
   id_localidad: 'id_localidad',
   fecha_envio: 'fecha_envio',
@@ -1827,9 +2094,13 @@ export type ProveedoresScalarFieldEnum = (typeof ProveedoresScalarFieldEnum)[key
 export const UserScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
+  apellido: 'apellido',
   email: 'email',
   password: 'password',
   rol: 'rol',
+  account_status: 'account_status',
+  id_cliente: 'id_cliente',
+  id_empleado: 'id_empleado',
   activo: 'activo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1975,6 +2246,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'approval_status'
+ */
+export type Enumapproval_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'approval_status'>
+    
+
+
+/**
+ * Reference to a field of type 'approval_status[]'
+ */
+export type ListEnumapproval_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'approval_status[]'>
+    
+
+
+/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -2055,6 +2340,20 @@ export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Role[]'
  */
 export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+/**
+ * Reference to a field of type 'account_status'
+ */
+export type Enumaccount_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'account_status'>
+    
+
+
+/**
+ * Reference to a field of type 'account_status[]'
+ */
+export type ListEnumaccount_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'account_status[]'>
     
 
 
@@ -2252,11 +2551,14 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   pais?: Prisma.paisOmit
   localidad?: Prisma.localidadOmit
+  sucursales?: Prisma.sucursalesOmit
   categorias?: Prisma.categoriasOmit
   clientes?: Prisma.clientesOmit
   companias_envios?: Prisma.companias_enviosOmit
   detalle_pedido?: Prisma.detalle_pedidoOmit
   empleados?: Prisma.empleadosOmit
+  permisos?: Prisma.permisosOmit
+  empleado_permisos?: Prisma.empleado_permisosOmit
   envios?: Prisma.enviosOmit
   pedidos?: Prisma.pedidosOmit
   productos?: Prisma.productosOmit
